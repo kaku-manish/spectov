@@ -1,0 +1,342 @@
+================================================================================
+MEMORYMESH — CONFLICT-AWARE LONG-TERM AI MEMORY
+PROJECT PROGRESS REPORT (UP TO PHASE 3 + LIVE SERVICE INTEGRATION)
+================================================================================
+
+Problem Statement ID : SNH-AI-03
+Project Name         : MemoryMesh
+Application Version  : 0.1.0
+Current Milestone    : Phase 3 Complete + Live Services Connected & Verified
+Report Date          : 2026-11-26
+Workspace Root       : d:\spectov
+Repository Scope     : Local workspace configured (git initialized)
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+
+MemoryMesh is a full-stack conflict-aware long-term memory platform for AI
+agents. Its architecture pairs Neo4j as the authoritative factual knowledge
+graph with ChromaDB as a derived semantic vector index and Google Gemini for
+structured natural-language fact extraction.
+
+As of 2026-11-26, Phases 1, 2, and 3 are implemented and verified, and live
+cloud connectivity is operational across Google Gemini AI, Neo4j AuraDB, and
+local persistent ChromaDB storage:
+
+  - Phase 1 (Completed): Monorepo scaffolding, Pydantic + dotenv configuration,
+    structured JSON logging, sanitized error handlers, FastAPI lifecycle,
+    service health probes (Gemini, Neo4j, ChromaDB), and dark-themed React +
+    Tailwind UI shell with System Status monitoring.
+  - Phase 2 (Completed): Authoritative Neo4j graph schema (6 uniqueness
+    constraints, 12 property indexes), entity/context normalization, source
+    provenance tracking, temporal SUPERSEDES versioning, manual conflict
+    registration, DEPENDS_ON dependency edges, immutable MemoryEvent audit logs,
+    interactive React Flow Memory Graph, Explorer, Timeline, Conflict Center,
+    Dashboard, and idempotent synthetic dataset seeder.
+  - Phase 3 (Completed): Gemini-powered multi-fact & relationship extraction
+    with prompt-injection delimiter guards, property alias normalization,
+    precision-preserving temporal parsing, multi-stage entity resolution,
+    CPU SentenceTransformer embeddings (all-MiniLM-L6-v2, 384 dims), ChromaDB
+    semantic retrieval & backfill/reconciliation CLIs, read-only AI extraction
+    preview with idempotent user confirmation, and Dual-Mode Add Memory &
+    Memory Explorer interfaces.
+  - Live Integration & Hardening (Completed 2026-11-26): Configured backend/.env
+    and frontend/.env, added Windows OS certificate store injection
+    (truststore) for Neo4j AuraDB TLS, resolved AuraDB home-database routing,
+    configured Gemini gemini-3.5-flash-lite with httpx2 network classification
+    and transient HTTP 503 health retry, and initialized live Neo4j AuraDB
+    constraints and indexes.
+
+--------------------------------------------------------------------------------
+2. VERIFIED TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+
+Backend (Python 3.11.9 | backend/requirements.txt):
+  - Web Framework        : fastapi==0.165.0, uvicorn==0.54.0
+  - Validation & Config  : pydantic==2.14.4, python-dotenv==1.2.4
+  - AI Integration       : google-genai==3.6.1
+  - Graph Database       : neo4j==6.4.1, truststore==0.10.5
+  - Vector Database      : chromadb==1.5.9
+  - Embeddings & NLP     : sentence-transformers==6.3.0, numpy==2.4.6,
+                           python-dateutil==4.0.0
+  - HTTP & Testing       : httpx==0.28.1, pytest==9.2.0
+
+Frontend (Node.js | frontend/package.json):
+  - UI & Routing         : react@^19.0.0, react-dom@^19.0.0,
+                           react-router-dom@^7.1.5
+  - Build & Styling      : vite@^6.1.0, tailwindcss@^4.0.0,
+                           @tailwindcss/vite@^4.0.0
+  - Graph & Icons & API  : @xyflow/react@^13.0.3, lucide-react@^0.475.0,
+                           axios@^1.7.9
+
+--------------------------------------------------------------------------------
+3. PHASE-BY-PHASE ACCOMPLISHMENTS
+--------------------------------------------------------------------------------
+
+[PHASE 1] Project Initialization, Configuration & Service Connectivity
+  - Created modular monorepo layout (backend/, frontend/, data/, docs/).
+  - Built validated runtime settings in backend/config.py supporting clean empty
+    variable normalization, ChromaDB path resolution, semantic threshold
+    validation, timezone validation (Asia/Kolkata default), and CORS origins.
+  - Implemented structured JSON logging (backend/utils/logger.py), secret
+    redaction (sanitize_error_message), and domain exception handlers
+    (backend/utils/exceptions.py).
+  - Built service wrappers for Gemini (backend/services/gemini_service.py),
+    Neo4j (backend/database/neo4j_db.py), and ChromaDB
+    (backend/database/chroma_db.py) with clean startup/shutdown even when
+    external credentials are absent.
+  - Built responsive dark-navy/charcoal frontend layout with 9 sidebar routes
+    and live polling / refresh via System Status (/status).
+
+[PHASE 2] Memory Database Architecture, Graph Schema & Core Management UI
+  - Established Neo4j as the authoritative source of truth and ChromaDB
+    (memory_embeddings collection, cosine space) as a derived semantic index.
+  - Implemented idempotent Neo4j schema creation in backend/database/schema_init.py:
+      * 6 uniqueness constraints: Entity.entity_id, Memory.memory_id,
+        Source.source_id, Context.context_id, Conflict.conflict_id,
+        MemoryEvent.event_id.
+      * 12 property indexes on Entity, Memory, Context, Source, Conflict, and
+        MemoryEvent fields.
+  - Built repository data-access layer under backend/repositories/:
+      * entity_repository.py, source_repository.py, memory_repository.py,
+        conflict_repository.py, graph_repository.py, _decoders.py.
+  - Implemented core services under backend/services/:
+      * entity_service.py (canonical normalization, aliases, DEPENDS_ON edges)
+      * source_service.py (source provenance registry & verification status)
+      * memory_service.py (CRUD, metadata patching, archiving, temporal
+        SUPERSEDES versioning with cycle detection)
+      * graph_service.py (subgraph traversal, manual conflicts, timelines,
+        live dashboard metrics)
+      * audit_service.py (transactional MemoryEvent logging)
+      * vector_index_service.py (vector upsert, backfill & reconciliation hooks)
+  - Built Phase 2 Frontend Pages:
+      * DashboardPage (/) — live service indicators, database metrics, quick nav
+      * AddMemoryPage (/add-memory) — manual structured creation & source modal
+      * MemoryExplorerPage (/explorer) — filterable table, inspect, edit,
+        supersede, archive, history & audit events
+      * MemoryGraphPage (/graph) — interactive @xyflow/react graph viewer &
+        dependency creation
+      * ConflictCenterPage (/conflicts) — manual conflict inspection & linking
+      * MemoryTimelinePage (/timeline) — per-entity chronological progression
+  - Created data/sample_memories.json (7 sources, 10 entities, 6 dependencies,
+    30 memories, 6 supersedes links, 2 conflicts, 32 NL test scenarios) plus
+    backend/scripts/initialize_database.py and backend/scripts/seed_database.py.
+
+[PHASE 3] AI Extraction, Entity Resolution & Semantic Matching
+  - Added dedicated Gemini system prompt (backend/prompts/memory_extraction.txt)
+    and ExtractionEngine (backend/engines/extraction.py) wrapping untrusted
+    user text in <USER_STATEMENT_DATA> tags to guard against prompt injection.
+  - Implemented specialized Phase 3 NLP & matching engines under backend/engines/:
+      * property_normalization.py (snake_case normalization + alias mapping)
+      * context_extraction.py (explicit context normalization without guessing)
+      * temporal_extraction.py (exact day dates, partial month/year precision,
+        relative dates resolved via APP_TIMEZONE, ambiguous date flagging)
+      * entity_resolution.py (exact -> alias -> lexical -> embedding matching;
+        never auto-merges ambiguous entities)
+      * semantic_matching.py (cosine distance to similarity score & candidate
+        classification into exact_match_candidate, semantic_duplicate_candidate,
+        differing_value_candidate, different_context_candidate,
+        related_candidate, ambiguous_entity_candidate)
+  - Implemented CPU-based embedding generation via
+    backend/services/embedding_service.py (sentence-transformers/all-MiniLM-L6-v2,
+    384 dimensions, thread-safe normalization).
+  - Implemented SemanticSearchService (backend/services/semantic_search_service.py)
+    combining ChromaDB vector retrieval with Neo4j factual hydration and
+    MemoryAnalysisService (backend/services/memory_analysis_service.py) for
+    read-only preview (POST /api/memory/analyze) and idempotent confirmation
+    (POST /api/memory/confirm, storing confirmed facts as pending_review).
+  - Added CLI maintenance scripts:
+      * backend/scripts/backfill_embeddings.py
+      * backend/scripts/reconcile_vector_index.py
+  - Extended AddMemoryPage with Dual Mode (AI Natural Language default + Manual
+    Structured Entry), interactive fact/entity/relationship review, and
+    RelatedMemoryComparison; extended MemoryExplorerPage with Keyword & Semantic
+    search modes; added index & embedding health telemetry to SystemStatusPage.
+
+[LIVE CONNECTIVITY & STABILITY UPDATES] (2026-11-26)
+  - Configured backend/.env and frontend/.env (excluded from Git via .gitignore).
+  - Updated Neo4jDatabase (backend/database/neo4j_db.py) to invoke
+    truststore.inject_into_ssl() once during driver initialization so
+    neo4j+s:// TLS verification succeeds against AuraDB on Windows Python 3.11.
+  - Updated Neo4jDatabase and Settings (backend/config.py) so neo4j_database
+    defaults to None (driver home database) when blank, fixing DatabaseNotFound
+    errors on Neo4j AuraDB instances (a8592f19).
+  - Updated Gemini default model to gemini-3.5-flash-lite in config.py,
+    gemini_service.py, and backend/.env after verifying live API availability
+    (gemini-2.5-flash returned 404 for new keys; gemini-3.5-flash through
+    gemini-3.8-flash experienced frequent HTTP 503 high-demand errors).
+  - Updated GeminiService (backend/services/gemini_service.py) to catch
+    httpx2.HTTPError alongside httpx.HTTPError and retry once on transient
+    HTTP 503 during connectivity health checks.
+  - Initialized live Neo4j AuraDB schema (6 constraints, 12 indexes) and
+    ChromaDB persistent storage.
+
+--------------------------------------------------------------------------------
+4. IMPLEMENTED BACKEND API ENDPOINTS (40 OPERATIONS ACROSS 34 PATHS)
+--------------------------------------------------------------------------------
+
+Root & System Status (backend/main.py, backend/routes/health.py):
+  GET    /
+  GET    /api/health
+  GET    /api/status
+  GET    /api/status/gemini
+  GET    /api/status/neo4j
+  GET    /api/status/chromadb
+  GET    /api/status/embeddings
+  GET    /api/index/status
+  POST   /api/index/backfill
+
+AI Analysis & Semantic Search (backend/routes/analysis.py, search.py):
+  POST   /api/memory/analyze
+  POST   /api/memory/confirm
+  GET    /api/analysis/{analysis_id}
+  POST   /api/search/semantic
+  POST   /api/search/related
+
+Memories & Versioning (backend/routes/memory.py):
+  POST   /api/memory/add
+  GET    /api/memory/all
+  GET    /api/memory/{memory_id}
+  PATCH  /api/memory/{memory_id}
+  DELETE /api/memory/{memory_id}
+  POST   /api/memory/{memory_id}/supersede
+  GET    /api/memory/{memory_id}/history
+  GET    /api/memory/{memory_id}/events
+
+Entities, Dependencies & Resolution (backend/routes/entity.py):
+  POST   /api/entities
+  GET    /api/entities
+  GET    /api/entities/{entity_id}
+  POST   /api/entities/resolve
+  POST   /api/entities/{entity_id}/dependencies
+  GET    /api/entities/{entity_id}/dependencies
+
+Sources (backend/routes/source.py):
+  POST   /api/sources
+  GET    /api/sources
+  GET    /api/sources/{source_id}
+  GET    /api/sources/{source_id}/memories
+
+Conflicts, Graph, Timeline & Dashboard (conflict.py, graph.py, timeline.py):
+  POST   /api/conflicts
+  GET    /api/conflicts
+  GET    /api/conflicts/{conflict_id}
+  GET    /api/graph
+  GET    /api/graph/{entity_id}
+  GET    /api/vector/reconcile
+  GET    /api/timeline/{entity_id}
+  GET    /api/dashboard
+
+--------------------------------------------------------------------------------
+5. FRONTEND ROUTES & UI INVENTORY (frontend/src/)
+--------------------------------------------------------------------------------
+
+Implemented Interactive Pages:
+  /             DashboardPage.jsx       (live metrics, service health, status feed)
+  /add-memory   AddMemoryPage.jsx       (AI NL extraction preview/confirm + Manual)
+  /explorer     MemoryExplorerPage.jsx  (Keyword search + ChromaDB Semantic search)
+  /graph        MemoryGraphPage.jsx     (@xyflow/react knowledge graph & links)
+  /conflicts    ConflictCenterPage.jsx  (manual conflict registry & side-by-side view)
+  /timeline     MemoryTimelinePage.jsx  (chronological entity state progression)
+  /status       SystemStatusPage.jsx    (live checks + embedding backfill trigger)
+
+Future-Phase / Metadata Pages:
+  /ask          PlaceholderPage.jsx     (Ask MemoryMesh — Phase 4 planned)
+  /settings     SettingsPage.jsx        (read-only runtime metadata + future controls)
+
+Reusable Components & Support Modules:
+  - Components : BrandLogo, Sidebar, PageHeader, MetricCard, ServiceCard,
+                 StatusBadge, MemoryStatusBadge, RelatedMemoryComparison
+  - Layout     : AppLayout.jsx
+  - Hooks      : useSystemStatus.js
+  - Services   : apiClient.js, statusService.js, memoryService.js
+  - Utils      : formatters.js, navigation.js
+
+--------------------------------------------------------------------------------
+6. AUTOMATED TESTS, LIVE VERIFICATION & BUILD RESULTS (VERIFIED 2026-11-26)
+--------------------------------------------------------------------------------
+
+1) Backend Automated Test Suite (pytest):
+   Command : backend\.venv\Scripts\pytest.exe -c backend\pytest.ini backend\tests -v
+             (executed with sandbox disabled because FastAPI TestClient
+              loopback socketpair blocks inside the Windows sandbox)
+   Result  : 49 passed in 18.81s (0 failed, 0 skipped)
+   Suites  :
+     - test_config.py (5 tests)
+     - test_embedding_service.py (2 tests, real all-MiniLM-L6-v2 CPU model)
+     - test_entity_resolution.py (2 tests)
+     - test_extraction.py (5 tests)
+     - test_health_and_status.py (5 tests)
+     - test_memory_analysis.py (1 test)
+     - test_phase2_api_and_services.py (3 tests)
+     - test_phase2_schemas_and_chroma.py (6 tests)
+     - test_phase2_seed_idempotency.py (2 tests)
+     - test_semantic_search.py (3 tests)
+     - test_services_unit.py (13 tests)
+     - test_temporal_extraction.py (2 tests)
+
+2) Live Service Connectivity Verification:
+   Command : backend\.venv\Scripts\python.exe -m backend.tests.verify_live_connections
+   Result  :
+     - gemini   : Connected (model: gemini-3.5-flash-lite, latency: 5496.1 ms)
+     - neo4j    : Connected (host: a8592f19.databases.neo4j.io, latency: 1151.37 ms)
+     - chromadb : Connected (collection: memory_embeddings, vectors: 0, latency: 2.24 ms)
+
+3) Live Neo4j Schema Initialization:
+   Command : backend\.venv\Scripts\python.exe -m backend.scripts.initialize_database
+   Result  : initialized=True, constraints_applied=6, indexes_applied=12
+
+4) Live FastAPI App & Gemini Extraction Probe:
+   Check   : FastAPI TestClient(create_app()) against live backend/.env services
+   Result  :
+     - GET /api/status    -> overall_status="healthy"
+                             (backend=Connected, gemini=Connected,
+                              neo4j=Connected, chromadb=Connected)
+     - GET /api/dashboard -> HTTP 200
+     - Gemini extraction  -> [('Server A', 'programming_language_version',
+                               'Python 3.12', {'environment': 'production'})]
+                             (verified recovery after transient HTTP 503 retry)
+
+5) Frontend Production Build:
+   Command : npm.cmd --prefix frontend run build
+   Result  : Vite v6.4.6 built in 4.92s (1705 modules transformed) ->
+             dist/index.html (0.61 kB), dist/assets/*.css (72.05 kB),
+             dist/assets/*.js (736.67 kB).
+
+--------------------------------------------------------------------------------
+7. CURRENT LIMITATIONS & REMAINING WORK (PHASE 4+)
+--------------------------------------------------------------------------------
+
+- By design through Phase 3, MemoryMesh does NOT yet perform automatic
+  contradiction adjudication or final resolution verdicts
+  (ADD / UPDATE / MERGE / REPLACE / REJECT / COEXIST), automated factual
+  confidence scoring, or automatic replacement of current memories.
+- AI-extracted facts confirmed by users are persisted with status
+  "pending_review" for downstream Phase 4 reasoning.
+- Live Neo4j AuraDB currently contains schema constraints/indexes only (0 seeded
+  memory records unless backend.scripts.seed_database is executed intentionally).
+- Frontend pages "Ask MemoryMesh" (/ask) and policy controls on "Settings"
+  (/settings) remain Phase 4 / future-phase deliverables.
+- README.md still lists legacy example GEMINI_MODEL=gemini-2.5-flash; active
+  runtime configuration in backend/config.py, backend/services/gemini_service.py,
+  and backend/.env already uses gemini-3.5-flash-lite.
+
+--------------------------------------------------------------------------------
+8. QUICK-START COMMANDS (WINDOWS POWERSHELL FROM d:\spectov)
+--------------------------------------------------------------------------------
+
+Start Backend API:
+  .\backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+Start Frontend Dev Server:
+  npm.cmd --prefix frontend run dev
+
+Optional Seed & Embedding Backfill:
+  .\backend\.venv\Scripts\python.exe -m backend.scripts.seed_database
+  .\backend\.venv\Scripts\python.exe -m backend.scripts.backfill_embeddings
+  .\backend\.venv\Scripts\python.exe -m backend.scripts.reconcile_vector_index
+
+================================================================================
+END OF REPORT
+================================================================================

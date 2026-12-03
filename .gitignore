@@ -1,0 +1,53 @@
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+backend/.venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+
+# Database & vector storage
+storage/
+backend/storage/
+chroma_db/
+*.sqlite
+*.sqlite3
+*.db
+
+# Frontend dependencies & build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Sensitive credentials & keys
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+secrets/
+
+# Logs & OS/Editor metadata
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
