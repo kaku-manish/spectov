@@ -38,7 +38,7 @@ Execute Steps 1–8 sequentially in the left panel; watch **Stage 2 Reasoning Pr
    - *Demonstrates:* Version evolution (`UPDATE`): closes Python `3.10` as `historical` (`valid_until=2026-06-01`) and activates Python `3.12` linked by `SUPERSEDES`.
 4. **Step 4 — Introduce Contradictory Information** (`Analyze Step` -> `Confirm & Apply`)
    - *Claim:* `"Server Demo currently uses Python 3.11 in production."` (Source: `DEMO-SRC-MONITOR`)
-   - *Demonstrates:* Real Phase 4 contradiction analysis against `3.12` registering an open conflict (`DISPUTE`).
+   - *Demonstrates:* Real Phase 4 contradiction analysis against `3.12`: deterministic temporal extraction (`temporal_precision="none"`) yields `DISPUTE` (`TEMPORAL_OVERLAP` Conflict node), while live Gemini (`gemini-3.5-flash-lite`) extracting `"currently"` with `temporal_precision="unknown"` & `valid_from=null` triggers Step 3 (`STEP3_AMBIGUOUS_TEMPORAL_DATE`) to conservatively `FLAG` (`pending_review`, `contradicts=True`) — in both cases preserving active `Python 3.12` intact (`0` silent overwrites).
 5. **Step 5 — Introduce Context Difference** (`Analyze Step` -> `Confirm & Apply`)
    - *Claim:* `"Server Demo uses Python 3.11 in development."` (`environment=development`, Source: `DEMO-SRC-DEPLOY`)
    - *Demonstrates:* Context-scoped separation (`COEXIST`) alongside production `3.12`.

@@ -79,7 +79,7 @@ def main() -> int:
     )
 
     hist_gkey_commits = subprocess.check_output(
-        ["git", "log", "--all", "-S", "AIzaSy", "--oneline"],
+        ["git", "log", "--all", "-G", r"AIza[0-9A-Za-z_-]{20,}", "--oneline"],
         cwd=str(ROOT),
         text=True,
     ).strip()
