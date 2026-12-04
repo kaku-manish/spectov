@@ -1,0 +1,235 @@
+{
+  "run_id": "P7-EXT-2026-12-04T03:37:26",
+  "executed_at": "2026-12-04T03:37:26.776103+00:00",
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:37:26.838717+00:00"
+  },
+  "mocked_extraction": {
+    "mode": "deterministic_mocked_gemini",
+    "cases_evaluated": 5,
+    "total_expected_facts": 7,
+    "entity_extraction_accuracy": 1.0,
+    "property_extraction_accuracy": 1.0,
+    "value_extraction_accuracy": 1.0,
+    "context_extraction_accuracy": 1.0,
+    "temporal_extraction_accuracy": 0.4286,
+    "complete_case_exact_match": 0.4,
+    "relationship_precision": 1.0,
+    "relationship_recall": 1.0,
+    "malformed_json_guard_caught": true,
+    "latency": {
+      "n": 5,
+      "min_ms": 0.51,
+      "mean_ms": 1.134,
+      "median_ms": 0.99,
+      "p95_ms": 2.3,
+      "max_ms": 2.3
+    }
+  },
+  "live_gemini_extraction": {
+    "executed": true,
+    "mode": "live_gemini",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_file": "backend/prompts/memory_extraction.txt",
+    "cases_attempted": 6,
+    "quota_or_model_errors": [],
+    "error_count": 0,
+    "entity_accuracy": 0.8,
+    "property_accuracy": 0.8,
+    "value_accuracy": 0.8,
+    "exact_fact_accuracy": 0.4,
+    "relationship_accuracy": 1.0,
+    "latency": {
+      "n": 6,
+      "min_ms": 1498.65,
+      "mean_ms": 2882.132,
+      "median_ms": 2929.91,
+      "p95_ms": 4338.25,
+      "max_ms": 4338.25
+    },
+    "cases": [
+      {
+        "id": "EXT-L01",
+        "passed": false,
+        "extracted": [
+          {
+            "fact_id": "FACT-4511EFD4",
+            "entity": "Core Engine H1",
+            "entity_type": "software_component",
+            "property": "java_version",
+            "raw_property": "java_version",
+            "value": "21",
+            "raw_value": "21",
+            "data_type": "string",
+            "previous_value": null,
+            "context": {
+              "environment": "production"
+            },
+            "event_type": "state_assertion",
+            "event_time": null,
+            "valid_from": null,
+            "valid_until": null,
+            "temporal_expression": "starting July 15, 2026",
+            "temporal_precision": "unknown",
+            "assertion_type": "affirmed",
+            "raw_text": "Core Engine H1 uses Java 21 in production starting July 15, 2026.",
+            "evidence_text": "Core Engine H1 uses Java 21 in production starting July 15, 2026.",
+            "missing_fields": [
+              "valid_from"
+            ],
+            "ambiguities": [],
+            "property_cardinality": "single_valued"
+          }
+        ],
+        "latency_ms": 4338.25
+      },
+      {
+        "id": "EXT-L02",
+        "passed": true,
+        "latency_ms": 1890.51
+      },
+      {
+        "id": "EXT-L03",
+        "passed": true,
+        "extracted": [
+          {
+            "fact_id": "FACT-9402B712",
+            "entity": "Elena Vance",
+            "entity_type": "person",
+            "property": "employee_role",
+            "raw_property": "employee_role",
+            "value": "Director of Data",
+            "raw_value": "Director of Data",
+            "data_type": "string",
+            "previous_value": null,
+            "context": {
+              "department": "engineering"
+            },
+            "event_type": "state_assertion",
+            "event_time": "2026-12-01",
+            "valid_from": "2026-12-01",
+            "valid_until": null,
+            "temporal_expression": "2026-12-01",
+            "temporal_precision": "day",
+            "assertion_type": "affirmed",
+            "raw_text": "Elena Vance works as Director of Data in the engineering department.",
+            "evidence_text": "Elena Vance works as Director of Data in the engineering department.",
+            "missing_fields": [],
+            "ambiguities": [],
+            "property_cardinality": "single_valued"
+          }
+        ],
+        "latency_ms": 1498.65
+      },
+      {
+        "id": "EXT-L04",
+        "passed": true,
+        "extracted": [
+          {
+            "fact_id": "FACT-1EB78B1A",
+            "entity": "Project Sequoia",
+            "entity_type": "project",
+            "property": "project_deadline",
+            "raw_property": "project_deadline",
+            "value": "2026-12-15",
+            "raw_value": "2026-12-15",
+            "data_type": "date",
+            "previous_value": null,
+            "context": {},
+            "event_type": "assignment",
+            "event_time": "2026-12-15",
+            "valid_from": "2026-12-15",
+            "valid_until": null,
+            "temporal_expression": "2026-12-15",
+            "temporal_precision": "day",
+            "assertion_type": "affirmed",
+            "raw_text": "Project Sequoia has completion deadline 2026-12-15.",
+            "evidence_text": "Project Sequoia has completion deadline 2026-12-15.",
+            "missing_fields": [],
+            "ambiguities": [],
+            "property_cardinality": "single_valued"
+          }
+        ],
+        "latency_ms": 2785.69
+      },
+      {
+        "id": "EXT-L05",
+        "passed": false,
+        "extracted": [
+          {
+            "fact_id": "FACT-1AA980DC",
+            "entity": "Ravi",
+            "entity_type": "developer",
+            "property": "preferred_language",
+            "raw_property": "preferred_programming_language",
+            "value": "Go",
+            "raw_value": "Go",
+            "data_type": "string",
+            "previous_value": null,
+            "context": {
+              "domain": "microservices"
+            },
+            "event_type": "state_assertion",
+            "event_time": "2026-12-01",
+            "valid_from": "2026-12-01",
+            "valid_until": null,
+            "temporal_expression": "2026-12-01",
+            "temporal_precision": "day",
+            "assertion_type": "affirmed",
+            "raw_text": "Developer Ravi prefers Go for microservices.",
+            "evidence_text": "Developer Ravi prefers Go for microservices.",
+            "missing_fields": [],
+            "ambiguities": [],
+            "property_cardinality": "multi_valued"
+          }
+        ],
+        "latency_ms": 3074.13
+      },
+      {
+        "id": "EXT-L06",
+        "passed": false,
+        "extracted": [
+          {
+            "fact_id": "FACT-D57A2485",
+            "entity": "Coolant Unit H3",
+            "entity_type": "product",
+            "property": "stock_status",
+            "raw_property": "stock_status",
+            "value": "out of stock",
+            "raw_value": "out of stock",
+            "data_type": "string",
+            "previous_value": null,
+            "context": {
+              "depot": "Chicago depot"
+            },
+            "event_type": "state_assertion",
+            "event_time": "2026-12-01",
+            "valid_from": "2026-12-01",
+            "valid_until": null,
+            "temporal_expression": "2026-12-01",
+            "temporal_precision": "day",
+            "assertion_type": "affirmed",
+            "raw_text": "Coolant Unit H3 is out of stock in Chicago depot.",
+            "evidence_text": "Coolant Unit H3 is out of stock in Chicago depot.",
+            "missing_fields": [],
+            "ambiguities": [],
+            "property_cardinality": "unknown"
+          }
+        ],
+        "latency_ms": 3705.56
+      }
+    ]
+  }
+}

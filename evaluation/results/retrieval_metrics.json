@@ -1,0 +1,141 @@
+{
+  "run_id": "P7-RET-2026-12-04T03:44:05",
+  "executed_at": "2026-12-04T03:44:05.965234+00:00",
+  "dataset_version": "phase7-v1.0",
+  "corpus_memories": 350,
+  "total_questions": 120,
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:44:06.020191+00:00"
+  },
+  "overall_accuracy": 1.0,
+  "mrr": 1.0,
+  "metrics_by_k": {
+    "k=1": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "hit_rate_at_k": 1.0
+    },
+    "k=3": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.9458,
+      "hit_rate_at_k": 1.0
+    },
+    "k=5": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.9444,
+      "hit_rate_at_k": 1.0
+    },
+    "k=10": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.9444,
+      "hit_rate_at_k": 1.0
+    }
+  },
+  "by_split": {
+    "dev": {
+      "count": 72,
+      "accuracy": 1.0
+    },
+    "validation": {
+      "count": 24,
+      "accuracy": 1.0
+    },
+    "held_out": {
+      "count": 24,
+      "accuracy": 1.0
+    }
+  },
+  "by_category": {
+    "conflict_aware": {
+      "count": 8,
+      "accuracy": 1.0
+    },
+    "context_scoped": {
+      "count": 22,
+      "accuracy": 1.0
+    },
+    "current_fact": {
+      "count": 24,
+      "accuracy": 1.0
+    },
+    "dependency_impact": {
+      "count": 4,
+      "accuracy": 1.0
+    },
+    "historical_boundary_exclusive_end": {
+      "count": 22,
+      "accuracy": 1.0
+    },
+    "historical_point_in_time": {
+      "count": 24,
+      "accuracy": 1.0
+    },
+    "insufficient_evidence": {
+      "count": 9,
+      "accuracy": 1.0
+    },
+    "multi_turn_followup": {
+      "count": 7,
+      "accuracy": 1.0
+    }
+  },
+  "latency": {
+    "n": 120,
+    "min_ms": 19.75,
+    "mean_ms": 30.547,
+    "median_ms": 30.83,
+    "p95_ms": 36.2,
+    "max_ms": 41.42
+  },
+  "ablation_study": [
+    {
+      "configuration": "1. Vector Retrieval Only (ChromaDB top-5)",
+      "accuracy": 0.0917,
+      "passed": 11,
+      "total": 120
+    },
+    {
+      "configuration": "2. Hybrid Retrieval (Vector + Graph, unfiltered)",
+      "accuracy": 0.075,
+      "passed": 9,
+      "total": 120
+    },
+    {
+      "configuration": "3. Hybrid + Temporal Validity Filter",
+      "accuracy": 0.2583,
+      "passed": 31,
+      "total": 120
+    },
+    {
+      "configuration": "4. Hybrid + Context Scoping Filter",
+      "accuracy": 0.2583,
+      "passed": 31,
+      "total": 120
+    },
+    {
+      "configuration": "5. Hybrid + Conflict-Aware Filter",
+      "accuracy": 0.175,
+      "passed": 21,
+      "total": 120
+    },
+    {
+      "configuration": "6. Full MemoryMesh Phase 5 Pipeline",
+      "accuracy": 1.0,
+      "passed": 120,
+      "total": 120
+    }
+  ],
+  "failed_questions": []
+}

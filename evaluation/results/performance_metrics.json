@@ -1,0 +1,336 @@
+{
+  "run_id": "P7-PERF-2026-12-04T03:47:21",
+  "executed_at": "2026-12-04T03:47:21.179284+00:00",
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:47:21.694806+00:00"
+  },
+  "stage_profiling": {
+    "cold_start": {
+      "embedding_model_load_ms": 247.96,
+      "first_vector_query_ms": 22.09,
+      "first_qa_execution_ms": 24.53
+    },
+    "warm_steady_state_n25": {
+      "extraction_mocked": {
+        "n": 25,
+        "min_ms": 0.57,
+        "mean_ms": 0.642,
+        "median_ms": 0.61,
+        "p95_ms": 0.78,
+        "max_ms": 0.95
+      },
+      "entity_resolution": {
+        "n": 25,
+        "min_ms": 2.78,
+        "mean_ms": 3.274,
+        "median_ms": 3.28,
+        "p95_ms": 3.68,
+        "max_ms": 3.76
+      },
+      "embedding_single": {
+        "n": 25,
+        "min_ms": 10.3,
+        "mean_ms": 13.131,
+        "median_ms": 13.21,
+        "p95_ms": 15.23,
+        "max_ms": 15.43
+      },
+      "chroma_search": {
+        "n": 25,
+        "min_ms": 3.91,
+        "mean_ms": 4.562,
+        "median_ms": 4.56,
+        "p95_ms": 5.11,
+        "max_ms": 5.16
+      },
+      "graph_traversal": {
+        "n": 25,
+        "min_ms": 6.68,
+        "mean_ms": 7.672,
+        "median_ms": 7.62,
+        "p95_ms": 8.45,
+        "max_ms": 8.63
+      },
+      "contradiction_and_decision": {
+        "n": 25,
+        "min_ms": 151.45,
+        "mean_ms": 177.986,
+        "median_ms": 175.86,
+        "p95_ms": 206.75,
+        "max_ms": 207.96
+      },
+      "decision_apply_transaction": {
+        "n": 25,
+        "min_ms": 85.61,
+        "mean_ms": 97.452,
+        "median_ms": 100.13,
+        "p95_ms": 105.59,
+        "max_ms": 111.8
+      },
+      "retrieval_pipeline": {
+        "n": 25,
+        "min_ms": 25.25,
+        "mean_ms": 36.461,
+        "median_ms": 36.51,
+        "p95_ms": 41.02,
+        "max_ms": 52.99
+      },
+      "answer_generation": {
+        "n": 25,
+        "min_ms": 0.12,
+        "mean_ms": 0.166,
+        "median_ms": 0.17,
+        "p95_ms": 0.18,
+        "max_ms": 0.19
+      },
+      "end_to_end_ingestion": {
+        "n": 25,
+        "min_ms": 241.85,
+        "mean_ms": 276.08,
+        "median_ms": 272.55,
+        "p95_ms": 302.16,
+        "max_ms": 310.89
+      },
+      "end_to_end_qa": {
+        "n": 25,
+        "min_ms": 25.37,
+        "mean_ms": 36.626,
+        "median_ms": 36.7,
+        "p95_ms": 41.19,
+        "max_ms": 53.15
+      }
+    }
+  },
+  "scalability_tiers": [
+    {
+      "dataset_size": 100,
+      "chroma_vector_count": 100,
+      "single_ingest_throughput_rec_per_s": 22.8,
+      "batch_vector_index_throughput_rec_per_s": 250.61,
+      "semantic_search_latency": {
+        "n": 15,
+        "min_ms": 14.12,
+        "mean_ms": 15.295,
+        "median_ms": 15.1,
+        "p95_ms": 18.16,
+        "max_ms": 18.16
+      },
+      "graph_entity_query_latency": {
+        "n": 15,
+        "min_ms": 1.66,
+        "mean_ms": 1.791,
+        "median_ms": 1.72,
+        "p95_ms": 2.13,
+        "max_ms": 2.13
+      },
+      "retrieval_pipeline_latency": {
+        "n": 15,
+        "min_ms": 18.07,
+        "mean_ms": 19.599,
+        "median_ms": 19.35,
+        "p95_ms": 23.38,
+        "max_ms": 23.38
+      },
+      "process_rss_mb": null
+    },
+    {
+      "dataset_size": 500,
+      "chroma_vector_count": 500,
+      "single_ingest_throughput_rec_per_s": 22.99,
+      "batch_vector_index_throughput_rec_per_s": 357.61,
+      "semantic_search_latency": {
+        "n": 15,
+        "min_ms": 15.16,
+        "mean_ms": 16.489,
+        "median_ms": 15.75,
+        "p95_ms": 20.91,
+        "max_ms": 20.91
+      },
+      "graph_entity_query_latency": {
+        "n": 15,
+        "min_ms": 7.57,
+        "mean_ms": 7.825,
+        "median_ms": 7.75,
+        "p95_ms": 8.73,
+        "max_ms": 8.73
+      },
+      "retrieval_pipeline_latency": {
+        "n": 15,
+        "min_ms": 30.11,
+        "mean_ms": 32.227,
+        "median_ms": 31.54,
+        "p95_ms": 37.72,
+        "max_ms": 37.72
+      },
+      "process_rss_mb": null
+    },
+    {
+      "dataset_size": 1000,
+      "chroma_vector_count": 1000,
+      "single_ingest_throughput_rec_per_s": 24.09,
+      "batch_vector_index_throughput_rec_per_s": 345.41,
+      "semantic_search_latency": {
+        "n": 15,
+        "min_ms": 13.27,
+        "mean_ms": 15.514,
+        "median_ms": 15.72,
+        "p95_ms": 17.08,
+        "max_ms": 17.08
+      },
+      "graph_entity_query_latency": {
+        "n": 15,
+        "min_ms": 14.97,
+        "mean_ms": 15.541,
+        "median_ms": 15.39,
+        "p95_ms": 16.99,
+        "max_ms": 16.99
+      },
+      "retrieval_pipeline_latency": {
+        "n": 15,
+        "min_ms": 49.11,
+        "mean_ms": 53.603,
+        "median_ms": 51.95,
+        "p95_ms": 63.7,
+        "max_ms": 63.7
+      },
+      "process_rss_mb": null
+    },
+    {
+      "dataset_size": 2500,
+      "chroma_vector_count": 2500,
+      "single_ingest_throughput_rec_per_s": 24.16,
+      "batch_vector_index_throughput_rec_per_s": 343.24,
+      "semantic_search_latency": {
+        "n": 15,
+        "min_ms": 13.84,
+        "mean_ms": 16.785,
+        "median_ms": 16.14,
+        "p95_ms": 22.88,
+        "max_ms": 22.88
+      },
+      "graph_entity_query_latency": {
+        "n": 15,
+        "min_ms": 37.05,
+        "mean_ms": 37.797,
+        "median_ms": 37.63,
+        "p95_ms": 38.8,
+        "max_ms": 38.8
+      },
+      "retrieval_pipeline_latency": {
+        "n": 15,
+        "min_ms": 93.34,
+        "mean_ms": 100.715,
+        "median_ms": 100.12,
+        "p95_ms": 114.78,
+        "max_ms": 114.78
+      },
+      "process_rss_mb": null
+    }
+  ],
+  "concurrency_load_test": [
+    {
+      "concurrent_users": 1,
+      "total_requests": 40,
+      "wall_time_s": 2.612,
+      "requests_per_second": 15.31,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency": {
+        "n": 40,
+        "min_ms": 9.39,
+        "mean_ms": 65.22,
+        "median_ms": 35.05,
+        "p95_ms": 210.34,
+        "max_ms": 263.68
+      },
+      "per_endpoint_mean_ms": {
+        "/api/memory/all": 10.02,
+        "/api/graph": 29.28,
+        "/api/search/semantic": 212.94,
+        "/api/reasoning/evaluate": 35.08,
+        "/api/query": 38.78
+      }
+    },
+    {
+      "concurrent_users": 5,
+      "total_requests": 40,
+      "wall_time_s": 2.569,
+      "requests_per_second": 15.57,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency": {
+        "n": 40,
+        "min_ms": 9.9,
+        "mean_ms": 296.299,
+        "median_ms": 303.625,
+        "p95_ms": 847.11,
+        "max_ms": 941.93
+      },
+      "per_endpoint_mean_ms": {
+        "/api/memory/all": 20.71,
+        "/api/graph": 32.59,
+        "/api/search/semantic": 758.2,
+        "/api/reasoning/evaluate": 330.0,
+        "/api/query": 339.98
+      }
+    },
+    {
+      "concurrent_users": 10,
+      "total_requests": 40,
+      "wall_time_s": 2.565,
+      "requests_per_second": 15.6,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency": {
+        "n": 40,
+        "min_ms": 11.23,
+        "mean_ms": 509.284,
+        "median_ms": 494.975,
+        "p95_ms": 1409.95,
+        "max_ms": 1464.71
+      },
+      "per_endpoint_mean_ms": {
+        "/api/memory/all": 46.23,
+        "/api/graph": 53.67,
+        "/api/search/semantic": 1273.46,
+        "/api/reasoning/evaluate": 567.57,
+        "/api/query": 605.48
+      }
+    },
+    {
+      "concurrent_users": 20,
+      "total_requests": 40,
+      "wall_time_s": 4.493,
+      "requests_per_second": 8.9,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "latency": {
+        "n": 40,
+        "min_ms": 15.83,
+        "mean_ms": 1146.69,
+        "median_ms": 1004.895,
+        "p95_ms": 3237.21,
+        "max_ms": 3360.07
+      },
+      "per_endpoint_mean_ms": {
+        "/api/memory/all": 253.18,
+        "/api/graph": 282.96,
+        "/api/search/semantic": 2937.29,
+        "/api/reasoning/evaluate": 1109.62,
+        "/api/query": 1150.41
+      }
+    }
+  ]
+}

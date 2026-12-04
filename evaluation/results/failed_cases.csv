@@ -1,0 +1,12 @@
+case_id,pipeline,split,domain,category,expected,predicted,identified_cause
+P7-ING-008,contradiction,dev,it_infrastructure,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-030,contradiction,dev,it_infrastructure,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-046,contradiction,dev,it_infrastructure,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-062,contradiction,dev,human_resources,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-084,contradiction,dev,human_resources,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-100,contradiction,dev,human_resources,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-116,contradiction,dev,project_management,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-140,contradiction,validation,it_infrastructure,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-159,contradiction,validation,human_resources,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-184,contradiction,held_out,it_infrastructure,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)
+P7-ING-203,contradiction,held_out,human_resources,factual_correction_replace,DIRECT_CONTRADICTION (True),SOURCE_DISAGREEMENT (True),Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)

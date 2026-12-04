@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertCircle, ArrowUpRight, Clock, History, ShieldCheck } from 'lucide-react';
 import ConfidenceBreakdown from '../components/ConfidenceBreakdown';
 import MemoryStatusBadge from '../components/MemoryStatusBadge';
@@ -8,14 +9,19 @@ import { getMemoryConfidence } from '../services/reasoningService';
 import { formatContextSummary, formatDateTime, sanitizeClientError } from '../utils/formatters';
 
 export default function MemoryTimelinePage() {
+  const [searchParams] = useSearchParams();
+  const requestedEntityId = searchParams.get('entity_id') || '';
   const [entities, setEntities] = useState([]);
-  const [selectedEntityId, setSelectedEntityId] = useState('');
+  const [selectedEntityId, setSelectedEntityId] = useState(requestedEntityId);
   const [contextFilter, setContextFilter] = useState('');
   const [timeline, setTimeline] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [confidenceByMemory, setConfidenceByMemory] = useState({});
   const [loadingConfId, setLoadingConfId] = useState(null);
+  const [propertyFilter, setPropertyFilter] = useState('');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
 
   async function handleInspectConfidence(memoryId) {
     if (confidenceByMemory[memoryId]) {
@@ -43,7 +49,9 @@ export default function MemoryTimelinePage() {
       .then((res) => {
         const items = res.items || [];
         setEntities(items);
-        if (items.length > 0) {
+        if (requestedEntityId) {
+          setSelectedEntityId(requestedEntityId);
+        } else if (items.length > 0) {
           setSelectedEntityId(items[0].entity_id);
         } else {
           setLoading(false);
@@ -53,7 +61,7 @@ export default function MemoryTimelinePage() {
         setError(sanitizeClientError(err, 'Unable to load entities from Neo4j.'));
         setLoading(false);
       });
-  }, []);
+  }, [requestedEntityId]);
 
   useEffect(() => {
     if (!selectedEntityId) return;
@@ -121,6 +129,35 @@ export default function MemoryTimelinePage() {
             ))}
           </select>
         </div>
+
+        <div className="flex items-center gap-2">
+          <label className="text-xs font-medium text-slate-400">Property:</label>
+          <input
+            type="text"
+            value={propertyFilter}
+            onChange={(e) => setPropertyFilter(e.target.value)}
+            placeholder="e.g., python_version"
+            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <input
+            type="date"
+            aria-label="Timeline valid from"
+            value={dateFrom}
+            onChange={(e) => setDateFrom(e.target.value)}
+            className="rounded-xl border border-slate-800 bg-slate-950 px-2.5 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+          />
+          <span className="text-xs text-slate-500">→</span>
+          <input
+            type="date"
+            aria-label="Timeline valid until"
+            value={dateTo}
+            onChange={(e) => setDateTo(e.target.value)}
+            className="rounded-xl border border-slate-800 bg-slate-950 px-2.5 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+          />
+        </div>
       </section>
 
       {error && (
@@ -146,8 +183,26 @@ export default function MemoryTimelinePage() {
         </div>
       ) : (
         <div className="relative space-y-5 pl-6 before:absolute before:top-2 before:bottom-2 before:left-2.5 before:w-px before:bg-slate-800">
-          {timeline.entries.map((entry) => {
+          {timeline.entries
+            .filter((entry) => {
+              const mem = entry.memory;
+              if (
+                propertyFilter.trim() &&
+                !String(mem.property || '')
+                  .toLowerCase()
+                  .includes(propertyFilter.trim().toLowerCase())
+              ) {
+                return false;
+              }
+              const vf = String(mem.valid_from || mem.recorded_at || '').slice(0, 10);
+              if (dateFrom && vf && vf < dateFrom) return false;
+              if (dateTo && vf && vf > dateTo) return false;
+              return true;
+            })
+            .map((entry) => {
             const mem = entry.memory;
+            const isCorrectedFalse =
+              mem.status === 'archived' && Boolean(mem.metadata?.correction_reason);
             const highlightBorder =
               mem.status === 'current'
                 ? 'border-emerald-500/35'
@@ -190,7 +245,23 @@ export default function MemoryTimelinePage() {
                     </div>
                     <p className="mt-1.5 text-sm text-slate-300">{mem.raw_text}</p>
                   </div>
-                  <MemoryStatusBadge status={mem.status} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <MemoryStatusBadge status={mem.status} />
+                    {isCorrectedFalse ? (
+                      <span className="rounded-full border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 text-[10px] font-medium text-rose-300">
+                        Corrected False Claim
+                      </span>
+                    ) : mem.status === 'historical' ? (
+                      <span className="rounded-full border border-blue-500/35 bg-blue-500/15 px-2 py-0.5 text-[10px] font-medium text-blue-300">
+                        Valid Historical Fact
+                      </span>
+                    ) : null}
+                    {mem.temporal_precision && mem.temporal_precision !== 'none' && (
+                      <span className="rounded border border-[#253247] bg-[#080f1e] px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                        precision: {mem.temporal_precision}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-3 text-xs text-slate-400 sm:grid-cols-3">

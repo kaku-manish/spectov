@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   Archive,
@@ -18,9 +18,13 @@ import {
 } from 'lucide-react';
 import MemoryStatusBadge from '../components/MemoryStatusBadge';
 import PageHeader from '../components/PageHeader';
+import ConfidenceIndicator from '../components/common/ConfidenceIndicator';
+import DataTable from '../components/common/DataTable';
+import SourceBadge from '../components/common/SourceBadge';
 import {
   archiveMemory,
   fetchMemories,
+  fetchMemoryById,
   fetchMemoryEvents,
   fetchMemoryHistory,
   fetchSources,
@@ -46,7 +50,11 @@ const STATUS_OPTIONS = [
 ];
 
 export default function MemoryExplorerPage({ systemState }) {
+  const [searchParams] = useSearchParams();
   const [searchMode, setSearchMode] = useState('keyword'); // 'keyword' | 'semantic'
+  const [viewMode, setViewMode] = useState('table'); // 'table' | 'cards'
+  const [sortKey, setSortKey] = useState('recorded_at');
+  const [sortDir, setSortDir] = useState('desc');
   const [memories, setMemories] = useState([]);
   const [total, setTotal] = useState(0);
   const [sources, setSources] = useState([]);
@@ -126,6 +134,24 @@ export default function MemoryExplorerPage({ systemState }) {
       loadMemories();
     }
   }, [loadMemories, searchMode]);
+
+  useEffect(() => {
+    const requestedMemoryId = searchParams.get('memory_id');
+    if (!requestedMemoryId) return;
+    let cancelled = false;
+    fetchMemoryById(requestedMemoryId)
+      .then((mem) => {
+        if (!cancelled && mem) {
+          inspectMemory(mem);
+        }
+      })
+      .catch(() => {
+        // Ignore unavailable deep-link ID cleanly
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams]);
 
   async function handleSemanticSearch(e) {
     e?.preventDefault?.();
@@ -306,6 +332,15 @@ export default function MemoryExplorerPage({ systemState }) {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Semantic Search
             </button>
+            {searchMode === 'keyword' && (
+              <button
+                type="button"
+                onClick={() => setViewMode((v) => (v === 'table' ? 'cards' : 'table'))}
+                className="ml-1 rounded-lg border border-[#253247] bg-[#111d30] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-500/40"
+              >
+                {viewMode === 'table' ? 'Cards View' : 'Table View'}
+              </button>
+            )}
           </div>
         }
       />
@@ -467,6 +502,129 @@ export default function MemoryExplorerPage({ systemState }) {
                     seed dataset.
                   </p>
                 </div>
+              ) : viewMode === 'table' ? (
+                <DataTable
+                  loading={loading}
+                  rowKey="memory_id"
+                  selectedRowId={selected?.memory_id}
+                  onRowClick={(mem) => inspectMemory(mem)}
+                  sortKey={sortKey}
+                  sortDir={sortDir}
+                  onSort={(key) => {
+                    if (sortKey === key) {
+                      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+                    } else {
+                      setSortKey(key);
+                      setSortDir('asc');
+                    }
+                  }}
+                  columns={[
+                    {
+                      key: 'memory_id',
+                      label: 'Memory ID',
+                      sortable: true,
+                      render: (m) => (
+                        <span className="font-mono text-[11px] font-medium text-cyan-300">
+                          {m.memory_id}
+                        </span>
+                      ),
+                    },
+                    {
+                      key: 'entity',
+                      label: 'Entity',
+                      sortable: true,
+                      render: (m) => <span className="font-semibold text-white">{m.entity}</span>,
+                    },
+                    {
+                      key: 'property',
+                      label: 'Property',
+                      sortable: true,
+                      render: (m) => <span className="font-mono text-blue-300">{m.property}</span>,
+                    },
+                    {
+                      key: 'value',
+                      label: 'Value',
+                      render: (m) => (
+                        <span className="max-w-[160px] truncate font-mono text-slate-200 inline-block">
+                          {m.value}
+                        </span>
+                      ),
+                    },
+                    {
+                      key: 'context',
+                      label: 'Context',
+                      render: (m) => (
+                        <span className="text-purple-300">
+                          {formatContextSummary(m.context)}
+                        </span>
+                      ),
+                    },
+                    {
+                      key: 'status',
+                      label: 'Status',
+                      sortable: true,
+                      render: (m) => <MemoryStatusBadge status={m.status} size="sm" />,
+                    },
+                    {
+                      key: 'confidence',
+                      label: 'Strength',
+                      sortable: true,
+                      render: (m) => <ConfidenceIndicator score={m.confidence} compact />,
+                    },
+                    {
+                      key: 'source_name',
+                      label: 'Source',
+                      render: (m) => (
+                        <SourceBadge
+                          sourceName={m.source_name || m.source_id}
+                          sourceType={m.source_type}
+                          verified={Boolean(m.source_verified)}
+                          reliability={m.source_reliability}
+                        />
+                      ),
+                    },
+                    {
+                      key: 'valid_from',
+                      label: 'Validity',
+                      sortable: true,
+                      render: (m) => (
+                        <span className="whitespace-nowrap font-mono text-[11px] text-slate-400">
+                          {m.valid_from || '—'} → {m.valid_until || '∞'}
+                        </span>
+                      ),
+                    },
+                    {
+                      key: 'actions',
+                      label: 'Actions',
+                      render: (m) => (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              inspectMemory(m);
+                            }}
+                            className="rounded border border-[#253247] bg-[#080f1e] px-2 py-0.5 text-[11px] text-cyan-300 hover:border-cyan-500/40"
+                          >
+                            Inspect
+                          </button>
+                          <Link
+                            to={`/graph?entity_id=${encodeURIComponent(m.entity_id || '')}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="rounded border border-[#253247] bg-[#080f1e] px-2 py-0.5 text-[11px] text-slate-300 hover:border-cyan-500/40"
+                          >
+                            Graph
+                          </Link>
+                        </div>
+                      ),
+                    },
+                  ]}
+                  rows={[...memories].sort((a, b) => {
+                    const av = String(a[sortKey] ?? '');
+                    const bv = String(b[sortKey] ?? '');
+                    return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+                  })}
+                />
               ) : (
                 <div className="space-y-3">
                   {memories.map((mem) => {

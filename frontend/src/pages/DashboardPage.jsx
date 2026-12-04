@@ -23,7 +23,17 @@ import BrandLogo from '../components/BrandLogo';
 import MemoryStatusBadge from '../components/MemoryStatusBadge';
 import MetricCard from '../components/MetricCard';
 import Phase4DashboardSection from '../components/Phase4DashboardSection';
+import Phase5DashboardSection from '../components/Phase5DashboardSection';
 import StatusBadge from '../components/StatusBadge';
+import {
+  Bar,
+  BarChart,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import {
   SERVICE_STATUS,
   formatDateTime,
@@ -91,7 +101,7 @@ export default function DashboardPage({ systemState }) {
   const appVersion = health?.version ? `v${health.version}` : 'Unavailable';
   const currentPhase =
     health?.phase ||
-    'Phase 3.1 — Stabilization and Validation';
+    'Phase 8 — Deployment & Hackathon Submission';
 
   return (
     <div className="space-y-8">
@@ -131,8 +141,16 @@ export default function DashboardPage({ systemState }) {
             </button>
 
             <Link
+              to="/demo"
+              className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-4 py-2.5 text-sm font-medium text-cyan-200 transition hover:bg-cyan-500/25"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Live Demo Lab
+            </Link>
+
+            <Link
               to="/add-memory"
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-4 py-2.5 text-sm font-medium text-cyan-200 transition hover:bg-cyan-500/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-500/40 hover:text-cyan-300"
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
               Analyze & Add Memory
@@ -150,7 +168,7 @@ export default function DashboardPage({ systemState }) {
         </div>
 
         <div className="relative mt-6 grid grid-cols-1 gap-4 border-t border-slate-800/80 pt-6 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-800/70 bg-slate-950/60 p-4">
+          <div className="rounded-xl border border-[#253247] bg-[#080f1e]/80 p-4">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Application Version
             </p>
@@ -162,19 +180,19 @@ export default function DashboardPage({ systemState }) {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-800/70 bg-slate-950/60 p-4">
+          <div className="rounded-xl border border-[#253247] bg-[#080f1e]/80 p-4">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-              Current Development Phase
+              Current Platform Stage
             </p>
             <p className="mt-1.5 text-sm font-semibold text-cyan-300">
               {currentPhase}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Next milestone: Phase 4 — Conflict Detection, Temporal Reasoning & Confidence Scoring
+              Conflict-Aware Graph Memory, Evidence-Based QA, Live Demo Lab &amp; Analytics
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-800/70 bg-slate-950/60 p-4">
+          <div className="rounded-xl border border-[#253247] bg-[#080f1e]/80 p-4">
             <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Project Initialization Status
             </p>
@@ -349,9 +367,72 @@ export default function DashboardPage({ systemState }) {
             accent="purple"
           />
         </div>
+
+        {(counts.total_memories ?? 0) > 0 && (
+          <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-200">
+                Memory Lifecycle Distribution
+              </span>
+              <span className="text-[11px] text-slate-400">
+                Measured Neo4j &amp; ChromaDB counts
+              </span>
+            </div>
+            <div className="h-44 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={[
+                    { status: 'Current', count: counts.current_memories ?? 0, fill: '#22c55e' },
+                    { status: 'Historical', count: counts.historical_memories ?? 0, fill: '#3b82f6' },
+                    { status: 'Disputed', count: counts.disputed_memories ?? 0, fill: '#f59e0b' },
+                    { status: 'Pending Review', count: counts.pending_review_memories ?? 0, fill: '#a855f7' },
+                    { status: 'Archived', count: counts.archived_memories ?? 0, fill: '#64748b' },
+                  ]}
+                  margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
+                >
+                  <XAxis
+                    dataKey="status"
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    axisLine={{ stroke: '#253247' }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fill: '#94a3b8', fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(34, 211, 238, 0.08)' }}
+                    contentStyle={{
+                      backgroundColor: '#0d1628',
+                      borderColor: '#253247',
+                      borderRadius: '0.75rem',
+                      fontSize: '12px',
+                      color: '#f1f5f9',
+                    }}
+                  />
+                  <Bar dataKey="count" radius={[6, 6, 0, 0]} isAnimationActive={false}>
+                    {[
+                      { status: 'Current', fill: '#22c55e' },
+                      { status: 'Historical', fill: '#3b82f6' },
+                      { status: 'Disputed', fill: '#f59e0b' },
+                      { status: 'Pending Review', fill: '#a855f7' },
+                      { status: 'Archived', fill: '#64748b' },
+                    ].map((row) => (
+                      <Cell key={row.status} fill={row.fill} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        )}
       </section>
 
       <Phase4DashboardSection dashboard={dashboard} />
+
+      <Phase5DashboardSection dashboard={dashboard} />
 
       {/* Recent Activity & Service Overview */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">

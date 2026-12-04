@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Background,
   Controls,
@@ -18,6 +19,8 @@ import {
   X,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import GraphLegend from '../components/common/GraphLegend';
+import SearchInput from '../components/common/SearchInput';
 import {
   createDependency,
   fetchEntities,
@@ -168,9 +171,12 @@ function layoutGraphNodes(rawNodes) {
 }
 
 export default function MemoryGraphPage({ systemState }) {
+  const [searchParams] = useSearchParams();
   const [rawGraph, setRawGraph] = useState({ nodes: [], edges: [] });
   const [entities, setEntities] = useState([]);
-  const [selectedEntityId, setSelectedEntityId] = useState('');
+  const [selectedEntityId, setSelectedEntityId] = useState(
+    () => searchParams.get('entity_id') || ''
+  );
   const [visibleTypes, setVisibleTypes] = useState({
     Entity: true,
     Memory: true,
@@ -180,6 +186,8 @@ export default function MemoryGraphPage({ systemState }) {
     MemoryDecision: true,
   });
   const [memoryStatusFilter, setMemoryStatusFilter] = useState('ALL');
+  const [relationshipFilter, setRelationshipFilter] = useState('ALL');
+  const [nodeSearch, setNodeSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
@@ -229,10 +237,18 @@ export default function MemoryGraphPage({ systemState }) {
   }, []);
 
   useEffect(() => {
+    const paramEntity = searchParams.get('entity_id') || '';
+    if (paramEntity) {
+      setSelectedEntityId(paramEntity);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
     loadGraph(selectedEntityId);
   }, [loadGraph, selectedEntityId]);
 
   const filteredGraph = useMemo(() => {
+    const q = nodeSearch.trim().toLowerCase();
     const allowedNodes = (rawGraph.nodes || []).filter((n) => {
       if (visibleTypes[n.node_type] === false) return false;
       if (
@@ -242,14 +258,25 @@ export default function MemoryGraphPage({ systemState }) {
       ) {
         return false;
       }
+      if (q) {
+        const hay = `${n.id} ${n.label || ''} ${n.node_type || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).slice(0, 200);
+    const allowedIds = new Set(allowedNodes.map((n) => n.id));
+    const allowedEdges = (rawGraph.edges || []).filter((e) => {
+      if (!allowedIds.has(e.source) || !allowedIds.has(e.target)) return false;
+      if (
+        relationshipFilter !== 'ALL' &&
+        String(e.relationship_type || e.label || '').toUpperCase() !== relationshipFilter
+      ) {
+        return false;
+      }
       return true;
     });
-    const allowedIds = new Set(allowedNodes.map((n) => n.id));
-    const allowedEdges = (rawGraph.edges || []).filter(
-      (e) => allowedIds.has(e.source) && allowedIds.has(e.target)
-    );
     return { nodes: allowedNodes, edges: allowedEdges };
-  }, [rawGraph, visibleTypes, memoryStatusFilter]);
+  }, [rawGraph, visibleTypes, memoryStatusFilter, relationshipFilter, nodeSearch]);
 
   useEffect(() => {
     const laidOutNodes = layoutGraphNodes(filteredGraph.nodes);
@@ -341,6 +368,14 @@ export default function MemoryGraphPage({ systemState }) {
       {/* Controls & Filters */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-4">
         <div className="flex flex-wrap items-center gap-3">
+          <SearchInput
+            value={nodeSearch}
+            onDebouncedChange={setNodeSearch}
+            placeholder="Search node label or ID..."
+            ariaLabel="Search graph nodes"
+            className="w-52"
+          />
+
           <label className="text-xs font-medium text-slate-400">Entity Scope:</label>
           <select
             value={selectedEntityId}
@@ -353,6 +388,23 @@ export default function MemoryGraphPage({ systemState }) {
                 {ent.canonical_name} ({ent.memory_count})
               </option>
             ))}
+          </select>
+
+          <label className="text-xs font-medium text-slate-400">Relationship:</label>
+          <select
+            value={relationshipFilter}
+            onChange={(e) => setRelationshipFilter(e.target.value)}
+            aria-label="Filter graph relationships"
+            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs text-white focus:border-cyan-500 focus:outline-none"
+          >
+            <option value="ALL">All Edges</option>
+            <option value="HAS_MEMORY">HAS_MEMORY</option>
+            <option value="SUPERSEDES">SUPERSEDES</option>
+            <option value="CONTRADICTS">CONTRADICTS</option>
+            <option value="SUPPORTS">SUPPORTS</option>
+            <option value="DEPENDS_ON">DEPENDS_ON</option>
+            <option value="DERIVED_FROM">DERIVED_FROM</option>
+            <option value="VALID_IN">VALID_IN</option>
           </select>
 
           <label className="text-xs font-medium text-slate-400">Memory Status:</label>
@@ -499,34 +551,13 @@ export default function MemoryGraphPage({ systemState }) {
 
         {/* Legend & Clicked Node Inspector */}
         <aside className="flex flex-col gap-5">
-          <section className="rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Graph Legend
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs text-slate-300">
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-blue-500" /> Entity Node
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-emerald-500" /> Current Memory
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-slate-500" /> Historical Memory
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-red-500" /> Disputed Memory
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-purple-500" /> Context Node
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-cyan-500" /> Source Node
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-sm bg-rose-500" /> Conflict Node
-              </li>
-            </ul>
-          </section>
+          <GraphLegend />
+
+          {(rawGraph.nodes || []).length > 200 && (
+            <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
+              Graph capped at 200 nodes for smooth rendering. Filter by Entity Scope to inspect denser neighborhoods.
+            </div>
+          )}
 
           <section className="flex-1 rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-4">
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">

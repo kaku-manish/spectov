@@ -81,7 +81,7 @@ export async function checkBackendHealth() {
         details: {
           version: data?.version || 'Unavailable',
           environment: data?.environment || 'Unavailable',
-          phase: data?.phase || 'Phase 3.1',
+          phase: data?.phase || 'Phase 8',
         },
       },
     };

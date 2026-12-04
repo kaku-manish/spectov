@@ -34,15 +34,23 @@ async def list_decisions(
     request: Request,
     action: DecisionOperation | None = Query(default=None),
     execution_status: str | None = Query(default=None),
+    entity: str | None = Query(default=None),
+    conflict_type: str | None = Query(default=None),
+    date_from: str | None = Query(default=None),
+    date_to: str | None = Query(default=None),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> DecisionListResponse:
-    """Return paginated Phase 4 MemoryDecision records filterable by action and status."""
+    """Return paginated Phase 4 MemoryDecision records filterable by action, status, entity, conflict type, and date."""
     service = _get_reasoning_service(request)
     return await asyncio.to_thread(
         service.list_decisions,
         action=action,
         execution_status=execution_status,
+        entity=entity,
+        conflict_type=conflict_type,
+        date_from=date_from,
+        date_to=date_to,
         limit=limit,
         offset=offset,
     )

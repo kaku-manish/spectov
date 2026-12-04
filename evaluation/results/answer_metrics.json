@@ -1,0 +1,558 @@
+{
+  "run_id": "P7-ANS-2026-12-04T03:46:10",
+  "executed_at": "2026-12-04T03:46:10.509011+00:00",
+  "dataset_version": "phase7-v1.0",
+  "total_questions": 120,
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:46:10.566981+00:00"
+  },
+  "memorymesh_deterministic_metrics": {
+    "total_questions": 120,
+    "factual_correctness": 1.0,
+    "current_fact_accuracy": 1.0,
+    "historical_accuracy": 1.0,
+    "context_accuracy": 1.0,
+    "dependency_qa_accuracy": 1.0,
+    "conflict_awareness_rate": 1.0,
+    "citation_correctness": 1.0,
+    "citation_coverage": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "appropriate_abstention_rate": 1.0,
+    "incorrect_authoritative_rate": 0.0,
+    "multi_turn_followup_accuracy": 1.0,
+    "dependency_edge_suite_accuracy": 1.0,
+    "zero_fabricated_citations_passed": true
+  },
+  "memorymesh_latency": {
+    "n": 120,
+    "min_ms": 21.19,
+    "mean_ms": 33.341,
+    "median_ms": 33.11,
+    "p95_ms": 40.18,
+    "max_ms": 73.62
+  },
+  "by_split": {
+    "dev": {
+      "memorymesh": {
+        "total_questions": 72,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 72,
+        "factual_correctness": 0.0694,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.1045,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.125,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 0.8955
+      }
+    },
+    "validation": {
+      "memorymesh": {
+        "total_questions": 24,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 24,
+        "factual_correctness": 0.0,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.0909,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.1667,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 0.9091
+      }
+    },
+    "held_out": {
+      "memorymesh": {
+        "total_questions": 24,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 24,
+        "factual_correctness": 0.0833,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.0909,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.125,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 0.9091
+      }
+    }
+  },
+  "by_domain": {
+    "human_resources": {
+      "memorymesh": {
+        "total_questions": 53,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": null,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 53,
+        "factual_correctness": 0.0943,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": null,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.1224,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.1132,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 0.8776
+      }
+    },
+    "it_infrastructure": {
+      "memorymesh": {
+        "total_questions": 53,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 53,
+        "factual_correctness": 0.0377,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.102,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.1509,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 0.898
+      }
+    },
+    "project_management": {
+      "memorymesh": {
+        "total_questions": 14,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": null,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 1.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "baseline_rag": {
+        "total_questions": 14,
+        "factual_correctness": 0.0,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": null,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.0,
+        "citation_coverage": 1.0,
+        "unsupported_claim_rate": 0.1429,
+        "appropriate_abstention_rate": 0.0,
+        "incorrect_authoritative_rate": 1.0
+      }
+    }
+  },
+  "multi_turn_followups": [
+    {
+      "question_id": "P7-Q-006",
+      "split": "dev",
+      "followup_question": "What about in development?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0003"
+      ],
+      "expected_ids": [
+        "P7-MEM-0003"
+      ],
+      "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 3.11 (status=current, source=Engineering Handbook, verified=True) [P7-"
+    },
+    {
+      "question_id": "P7-Q-037",
+      "split": "dev",
+      "followup_question": "What about in research?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0073",
+        "P7-MEM-0072"
+      ],
+      "expected_ids": [
+        "P7-MEM-0073"
+      ],
+      "answer_preview": "Multiple contextual values exist: Maya Lin uses Product Manager for employee_role in department=research [P7-MEM-0073]; Maya Lin uses Staff "
+    },
+    {
+      "question_id": "P7-Q-068",
+      "split": "dev",
+      "followup_question": "What about in cedar?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0142",
+        "P7-MEM-0143",
+        "P7-MEM-0141"
+      ],
+      "expected_ids": [
+        "P7-MEM-0143"
+      ],
+      "answer_preview": "Multiple contextual values exist: Project Cedar uses 2026-09-30 for project_deadline in project=cedar, region=eu [P7-MEM-0142]; Project Ceda"
+    },
+    {
+      "question_id": "P7-Q-078",
+      "split": "validation",
+      "followup_question": "What about in staging?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0045"
+      ],
+      "expected_ids": [
+        "P7-MEM-0045"
+      ],
+      "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 3.11 (status=current, source=Engineering Handbook, verified=True) [P7-"
+    },
+    {
+      "question_id": "P7-Q-089",
+      "split": "validation",
+      "followup_question": "What about in reliability?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0115",
+        "P7-MEM-0114"
+      ],
+      "expected_ids": [
+        "P7-MEM-0115"
+      ],
+      "answer_preview": "Multiple contextual values exist: Rohan Mehta uses DevOps Specialist for employee_role in department=reliability [P7-MEM-0115]; Rohan Mehta "
+    },
+    {
+      "question_id": "P7-Q-102",
+      "split": "held_out",
+      "followup_question": "What about in development?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0059"
+      ],
+      "expected_ids": [
+        "P7-MEM-0059"
+      ],
+      "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 17 (status=current, source=Engineering Handbook, verified=True) [P7-ME"
+    },
+    {
+      "question_id": "P7-Q-113",
+      "split": "held_out",
+      "followup_question": "What about in strategy?",
+      "passed": true,
+      "selected_ids": [
+        "P7-MEM-0129",
+        "P7-MEM-0128"
+      ],
+      "expected_ids": [
+        "P7-MEM-0129"
+      ],
+      "answer_preview": "Multiple contextual values exist: Elena Vance uses ML Architect for employee_role in department=strategy [P7-MEM-0129]; Elena Vance uses Dir"
+    }
+  ],
+  "dependency_edge_suite": {
+    "total_checks": 5,
+    "passed_checks": 5,
+    "accuracy": 1.0,
+    "checks": {
+      "two_hop_impact_found": true,
+      "diamond_dag_deduplicated": true,
+      "cycle_guarded_no_infinite_loop": true,
+      "unrelated_branch_excluded": true,
+      "retrieval_qa_dependency_paths_complete": true
+    },
+    "impacted_entities": [
+      "Audit Collector",
+      "Session Gateway",
+      "Token Issuer",
+      "Customer Portal"
+    ]
+  },
+  "live_gemini_sample": {
+    "executed": true,
+    "mode": "live_gemini_held_out_comparative_sample",
+    "model": "gemini-3.5-flash-lite",
+    "sample_size": 10,
+    "question_ids": [
+      "P7-Q-097",
+      "P7-Q-098",
+      "P7-Q-099",
+      "P7-Q-100",
+      "P7-Q-118",
+      "P7-Q-107",
+      "P7-Q-101",
+      "P7-Q-102",
+      "P7-Q-103",
+      "P7-Q-104"
+    ],
+    "memorymesh_live_metrics": {
+      "total_questions": 10,
+      "factual_correctness": 1.0,
+      "current_fact_accuracy": 1.0,
+      "historical_accuracy": 1.0,
+      "context_accuracy": 1.0,
+      "dependency_qa_accuracy": 1.0,
+      "conflict_awareness_rate": 1.0,
+      "citation_correctness": 0.7778,
+      "citation_coverage": 0.8889,
+      "unsupported_claim_rate": 0.1,
+      "appropriate_abstention_rate": 1.0,
+      "incorrect_authoritative_rate": 0.1111
+    },
+    "baseline_rag_live_metrics": {
+      "total_questions": 10,
+      "factual_correctness": 0.1,
+      "current_fact_accuracy": 0.0,
+      "historical_accuracy": 0.0,
+      "context_accuracy": 0.0,
+      "dependency_qa_accuracy": 0.0,
+      "conflict_awareness_rate": null,
+      "citation_correctness": 0.8889,
+      "citation_coverage": 0.8889,
+      "unsupported_claim_rate": 0.2,
+      "appropriate_abstention_rate": 1.0,
+      "incorrect_authoritative_rate": 0.0
+    },
+    "memorymesh_latency": {
+      "n": 10,
+      "min_ms": 43.86,
+      "mean_ms": 4643.514,
+      "median_ms": 5670.16,
+      "p95_ms": 7501.63,
+      "max_ms": 7501.63
+    },
+    "baseline_latency": {
+      "n": 10,
+      "min_ms": 971.77,
+      "mean_ms": 4251.977,
+      "median_ms": 4352.375,
+      "p95_ms": 7724.04,
+      "max_ms": 7724.04
+    },
+    "comparison_table": [
+      {
+        "metric": "Factual Correctness (Overall)",
+        "metric_key": "factual_correctness",
+        "basic_rag": 0.1,
+        "memorymesh": 1.0,
+        "difference_pp": 90.0,
+        "n": 10
+      },
+      {
+        "metric": "Current Fact Accuracy",
+        "metric_key": "current_fact_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 2
+      },
+      {
+        "metric": "Historical Point-in-Time Accuracy",
+        "metric_key": "historical_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 3
+      },
+      {
+        "metric": "Context-Scoped Accuracy",
+        "metric_key": "context_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 1
+      },
+      {
+        "metric": "Citation Correctness",
+        "metric_key": "citation_correctness",
+        "basic_rag": 0.8889,
+        "memorymesh": 0.7778,
+        "difference_pp": -11.11,
+        "n": 9
+      },
+      {
+        "metric": "Unsupported Claim Rate (lower better)",
+        "metric_key": "unsupported_claim_rate",
+        "basic_rag": 0.2,
+        "memorymesh": 0.1,
+        "difference_pp": -10.0,
+        "n": 10
+      },
+      {
+        "metric": "Appropriate Abstention Rate",
+        "metric_key": "appropriate_abstention_rate",
+        "basic_rag": 1.0,
+        "memorymesh": 1.0,
+        "difference_pp": 0.0,
+        "n": 1
+      },
+      {
+        "metric": "Incorrect Authoritative Citation Rate (lower better)",
+        "metric_key": "incorrect_authoritative_rate",
+        "basic_rag": 0.0,
+        "memorymesh": 0.1111,
+        "difference_pp": 11.11,
+        "n": 9
+      }
+    ],
+    "per_case_details": [
+      {
+        "question_id": "P7-Q-097",
+        "category": "current_fact",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-098",
+        "category": "historical_point_in_time",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-099",
+        "category": "historical_boundary_exclusive_end",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-100",
+        "category": "context_scoped",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-118",
+        "category": "conflict_aware",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-107",
+        "category": "dependency_impact",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-101",
+        "category": "insufficient_evidence",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "abstention",
+        "baseline_factual_ok": true,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-102",
+        "category": "multi_turn_followup",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-103",
+        "category": "current_fact",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      },
+      {
+        "question_id": "P7-Q-104",
+        "category": "historical_point_in_time",
+        "memorymesh_factual_ok": true,
+        "memorymesh_mode": "gemini_grounded",
+        "baseline_factual_ok": false,
+        "baseline_mode": "gemini_baseline"
+      }
+    ]
+  },
+  "failed_count": 0,
+  "failed_cases": []
+}

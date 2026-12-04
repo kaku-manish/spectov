@@ -35,8 +35,10 @@ async def get_entity_timeline(
     summary="Retrieve real database-driven dashboard counts and audit activity",
 )
 async def get_dashboard(request: Request) -> DashboardResponse:
-    """Return live memory, entity, source, conflict, indexing, and analysis metrics."""
+    """Return live memory, entity, source, conflict, indexing, analysis, and query metrics."""
     service = _get_service(request)
     analysis_service = getattr(request.app.state, "memory_analysis_service", None)
     analysis_metrics = analysis_service.get_analytics() if analysis_service else None
-    return await asyncio.to_thread(service.get_dashboard, analysis_metrics)
+    trace_service = getattr(request.app.state, "retrieval_trace_service", None)
+    query_metrics = trace_service.get_query_metrics() if trace_service else None
+    return await asyncio.to_thread(service.get_dashboard, analysis_metrics, query_metrics)

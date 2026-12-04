@@ -1,22 +1,33 @@
 # MemoryMesh — Conflict-Aware Long-Term AI Memory
 
 **Problem Statement ID:** `SNH-AI-03`  
-**Current Phase:** Phase 4 — Conflict Detection, Temporal Reasoning, Confidence Scoring & Decision Engine  
+**Current Phase:** Phase 8 — Final Deployment, End-to-End Verification & Hackathon Submission  
 **Version:** `0.1.0`
 
-MemoryMesh is an intelligent long-term memory management system for AI agents designed to extract structured facts, resolve entity identities, detect contradictions, reason over validity windows and contexts, compute explainable heuristic confidence breakdowns, apply safe decision workflows across Neo4j and ChromaDB, and maintain full version and audit history.
+MemoryMesh is an intelligent long-term memory management system for AI agents designed to extract structured facts, resolve entity identities, detect contradictions, reason over validity windows and contexts, compute explainable heuristic confidence breakdowns, apply safe decision workflows across Neo4j and ChromaDB, serve strictly cited grounded question answering, and maintain full version and audit history.
+
+### Architecture Overview
+```mermaid
+flowchart LR
+    UI["React 19 + Vite SPA (:5173)"] -->|"/api/*"| API["FastAPI Backend (:8000)"]
+    API --> ENG["Extraction + Phase 4 Reasoning + Phase 5 Retrieval"]
+    ENG --> NEO["Neo4j Graph (AuraDB or local-neo4j fallback)"]
+    ENG --> CHR["ChromaDB Vector Index (all-MiniLM-L6-v2 CPU)"]
+    ENG --> GEM["Google Gemini (gemini-3.5-flash-lite)"]
+    API --> DEMO["Isolated Live Demo Lab Sandbox (/demo)"]
+```
 
 ### Development Roadmap
 - **Phase 1 — Environment Setup:** Monorepo scaffolding, validated `.env` configuration, structured JSON logging, health endpoints, Gemini SDK connectivity, Neo4j driver connectivity, ChromaDB persistent storage, and System Status UI.
 - **Phase 2 — Database Development:** Authoritative Neo4j knowledge graph schema, Pydantic validation, deterministic entity/context normalization, source provenance registry, temporal `SUPERSEDES` versioning, manual contradictions, `DEPENDS_ON` graph traversal, audit logging (`MemoryEvent`), interactive `@xyflow/react` Memory Graph, Memory Explorer, Timeline, Conflict Center, and synthetic dataset seeder.
 - **Phase 3 / 3.1 — AI Extraction, Semantic Matching & Stabilization:** Gemini-powered structured multi-fact & relationship extraction, property normalization, context & precision-preserving temporal extraction, entity resolution, CPU-based `all-MiniLM-L6-v2` embeddings, ChromaDB vector synchronization, prompt-injection hardening, and read-only extraction preview.
-- **Phase 4 — Conflict Detection, Temporal Reasoning, Confidence Scoring & Decision Engine (Current):** Context/temporal/duplicate/contradiction/provenance/confidence/dependency engines, 8 intelligent operations (`ADD`, `UPDATE`, `MERGE`, `COEXIST`, `REPLACE`, `REJECT`, `DISPUTE`, `FLAG`), persisted `:MemoryDecision` graph nodes, server-side authority and confirmation guards, interactive Conflict Center resolution workflows, and evaluation benchmark (`evaluate_phase4.py`).
-- **Phase 5 — Context-Aware Retrieval and Ask MemoryMesh:** Planned.
-- **Phase 6 — Frontend Completion and Optimization:** Planned.
-- **Phase 7 — Integration Testing and Performance Evaluation:** Planned.
-- **Phase 8 — Deployment and Demonstration:** Planned.
+- **Phase 4 — Conflict Detection, Temporal Reasoning, Confidence Scoring & Decision Engine:** Context/temporal/duplicate/contradiction/provenance/confidence/dependency engines, 8 intelligent operations (`ADD`, `UPDATE`, `MERGE`, `COEXIST`, `REPLACE`, `REJECT`, `DISPUTE`, `FLAG`), persisted `:MemoryDecision` graph nodes, server-side authority and confirmation guards, interactive Conflict Center resolution workflows, and evaluation benchmark (`evaluate_phase4.py`).
+- **Phase 5 — Context-Aware Retrieval and Ask MemoryMesh:** 14-intent query understanding, dual-path Neo4j + ChromaDB hybrid retrieval, temporal `[valid_from, valid_until)` interval reconstruction, context scoping & disambiguation, conflict-aware eligibility filtering, 6-factor explainable ranking, citation-verified Gemini answer synthesis with safe abstention, isolated multi-turn sessions (`ConversationService`), full `AskMemoryMeshPage` UI + `CitationEvidenceModal`, and Baseline RAG comparison (`evaluate_phase5.py`).
+- **Phase 6 — Frontend Completion, Interactive Demo Lab & Optimization:** Unified dark enterprise design system (`#080F1E`/`#111D30`), 15 reusable UI primitives & toast notifications, 4 grouped navigation sections across 12 routes, Recharts analytics dashboards, sortable Memory Explorer table, relationship-filtered Memory Graph + `GraphLegend`, `/decisions` ledger, isolated `/demo` Live Demo Lab (8 guided steps + custom sandbox + session-only reset), `/evaluation` Baseline RAG comparison charts, and read-only `/settings` runtime view.
+- **Phase 7 — Integration Testing, Benchmarking & Performance Evaluation:** Disjoint `60/20/20` evaluation datasets (`220` ingestion/decision scenarios, `120` retrieval/QA queries over `350` memories, `12` security vectors), 6-step ablation & fair Baseline Vector RAG comparison (`+94.17 pp` deterministic / `+90.0 pp` live Gemini), scalability (`100`–`2,500` records) & concurrent HTTP load (`0.0%` errors across `160` requests), fault recovery, and complete Phase 7 evaluation reports.
+- **Phase 8 — Final Deployment, Persistence & Hackathon Submission (Current):** Local-first Docker + Nginx manifests (`docker-compose.yml` with explicit `local-neo4j` fallback profile), one-command Windows PowerShell lifecycle (`scripts/setup.ps1`, `start.ps1`, `health-check.ps1`, `start-demo.ps1`, `stop.ps1`), safe graph/vector backup & isolated restore CLI (`backup_restore.py`), repository/history secret scan (`security_secret_scan.py`), **`128 / 128` passing pytest tests**, interactive Playwright verification across all `12` routes & `5` viewports, and final documentation.
 
-> **Scope Note (Phase 4):** Interactive natural-language QA (`Ask MemoryMesh`) remains reserved for **Phase 5**. Phase 4 executes confirmation-gated memory operations (`apply_decision=true` or `/api/decisions/{id}/apply`) and never runs destructive `REPLACE` automatically without explicit `confirm_replace=true` and verified source authority.
+> **Scope & Operational Boundary Note (Phase 5):** `Ask MemoryMesh` QA (`POST /api/query` and `/api/conversations/{id}/messages`) is strictly **read-only** on factual knowledge graph storage (`allow_general_knowledge_fallback=false`), enforces citation validation against retrieved evidence IDs, and requires an active reachable Neo4j instance to serve live graph-backed answers.
 
 ---
 
@@ -103,24 +114,44 @@ spectov/ (MemoryMesh root)
 │   │   ├── initialize_database.py      # Idempotent Neo4j + ChromaDB initialization CLI
 │   │   ├── seed_database.py            # Idempotent synthetic dataset loader CLI
 │   │   ├── backfill_embeddings.py      # Batch embed pending/stale Neo4j memories into ChromaDB
-│   │   └── reconcile_vector_index.py   # Inspect Neo4j ↔ ChromaDB sync state
+│   │   ├── reconcile_vector_index.py   # Inspect Neo4j <-> ChromaDB sync state
+│   │   ├── backup_restore.py           # Safe JSON snapshot backup, integrity verify & isolated restore CLI
+│   │   ├── security_secret_scan.py     # Repository & Git history secret scan CLI
+│   │   └── run_phase7_evaluation.py    # Phase 7 benchmark harness (220 ingests, 120 QA, scaling, load, security)
+│   ├── Dockerfile                      # Non-root FastAPI container build
+│   ├── .env.local-neo4j.example        # Explicit local Neo4j Community Edition fallback template
 │   ├── utils/                          # Structured logger, exception handlers, status helpers
-│   └── tests/                          # Unit, integration, schema & Recall@5 evaluation tests
+│   └── tests/                          # Unit, integration, security, held-out & Phase 8 E2E tests
 ├── frontend/
+│   ├── Dockerfile                      # Multi-stage React/Vite + Nginx container build
+│   ├── nginx.conf                      # SPA routing & /api/* reverse proxy config
 │   ├── public/favicon.svg
 │   ├── .env.example
 │   ├── package.json
 │   ├── vite.config.js
+│   ├── run_phase8_e2e.py               # Playwright E2E runner across all 12 routes & 5 viewports
 │   └── src/
-│       ├── components/                 # BrandLogo, Sidebar, StatusBadge, MemoryStatusBadge, RelatedMemoryComparison, ServiceCard, MetricCard, PageHeader
+│       ├── components/                 # BrandLogo, Sidebar, StatusBadge, MemoryStatusBadge, RelatedMemoryComparison, ServiceCard, MetricCard, PageHeader, common/*
 │       ├── layouts/AppLayout.jsx       # Responsive sidebar + main shell
 │       ├── hooks/useSystemStatus.js    # Connectivity, index status & dashboard hook
-│       ├── services/                   # apiClient.js, statusService.js, memoryService.js
-│       ├── utils/                      # formatters.js, navigation.js
-│       └── pages/                      # Dashboard, AddMemory (AI + Manual), MemoryExplorer (Keyword + Semantic), MemoryGraph, ConflictCenter, MemoryTimeline, SystemStatus, Settings, Placeholder
+│       ├── services/                   # apiClient.js, statusService.js, memoryService.js, reasoningService.js, queryService.js, phase6Service.js
+│       ├── utils/                      # formatters.js, navigation.js, phase4Formatters.js, phase6Helpers.js
+│       └── pages/                      # Dashboard, AskMemoryMesh, AddMemory, MemoryExplorer, MemoryGraph, ConflictCenter, MemoryTimeline, DecisionHistory, LiveDemo, Evaluation, SystemStatus, Settings
+├── scripts/
+│   ├── setup.ps1                       # First-time setup (venv, deps, non-destructive .env initialization)
+│   ├── start.ps1                       # One-command backend + frontend startup with proxy-safe health waits
+│   ├── stop.ps1                        # Clean PID-verified workspace shutdown
+│   ├── health-check.ps1                # Live dependency, evaluation cache & frontend probe
+│   └── start-demo.ps1                  # One-command isolated Live Demo Lab + optional 8-step walkthrough
 ├── data/
-│   └── sample_memories.json            # 30 graph records + 32 Phase 3 NL test scenarios
-├── docs/
+│   ├── sample_memories.json            # 30 graph records + synthetic multi-domain fixtures
+│   └── local_demo_backup.json          # Verified portable local snapshot backup for offline/recovery verification
+├── evaluation/
+│   ├── datasets/                       # Frozen 60/20/20 split datasets (phase7-v1.0)
+│   └── results/                        # Persisted Phase 7 benchmark & baseline comparison JSON/CSV artifacts
+├── docs/                               # Phase 3.1 - Phase 8 architecture, test & deployment reports + screenshots
+├── docker-compose.yml                  # Local-first Compose stack + explicit local-neo4j profile
+├── .dockerignore
 ├── .gitignore
 └── README.md
 ```
@@ -222,8 +253,29 @@ cd d:\spectov
 
 ---
 
-## 6. Running the Application (PowerShell)
+## 6. Running the Application (One-Command Startup & Docker)
 
+### One-Command Windows Native Startup (Verified Live)
+```powershell
+cd d:\spectov
+
+# First-time setup (preserves any existing .env credentials and storage)
+.\scripts\setup.ps1
+
+# Start FastAPI (:8000) + Vite (:5173) cleanly
+.\scripts\start.ps1
+
+# Check live backend, Gemini, Neo4j, ChromaDB, Embeddings & Evaluation health
+.\scripts\health-check.ps1
+
+# Launch isolated Live Demo Lab session (add -RunWalkthrough to test all 8 guided steps)
+.\scripts\start-demo.ps1 -RunWalkthrough
+
+# Stop ONLY MemoryMesh backend & frontend processes cleanly
+.\scripts\stop.ps1
+```
+
+### Manual Development Commands
 ```powershell
 # Terminal 1 — FastAPI Backend (from repo root d:\spectov)
 .\backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
@@ -232,8 +284,27 @@ cd d:\spectov
 npm.cmd --prefix frontend run dev
 ```
 
-- Frontend: `http://localhost:5173`
+### Docker Compose Deployment (Configuration Ready; Unverified on Local Host Without Docker CLI)
+```powershell
+# Standard deployment reading backend/.env (e.g., AuraDB):
+docker compose up -d --build
+
+# Explicit local Neo4j Community Edition fallback profile (127.0.0.1:7687 only):
+$env:LOCAL_NEO4J_PASSWORD = "<SET_STRONG_LOCAL_PASSWORD>"
+docker compose --profile local-neo4j up -d --build
+```
+
+- Frontend UI: `http://localhost:5173`
+- Live Demo Lab: `http://localhost:5173/demo`
+- System Evaluation: `http://localhost:5173/evaluation`
 - Backend Swagger Docs: `http://127.0.0.1:8000/docs`
+
+### Backup, Integrity Check & Isolated Restore Verification
+```powershell
+.\backend\.venv\Scripts\python.exe -m backend.scripts.backup_restore verify --offline-sample data/sample_memories.json
+.\backend\.venv\Scripts\python.exe -m backend.scripts.backup_restore backup --output backups/memorymesh_snapshot.json --fallback-sample data/sample_memories.json
+.\backend\.venv\Scripts\python.exe -m backend.scripts.backup_restore restore-isolated --input data/local_demo_backup.json --target-chroma-dir "$env:TEMP\mm_restore_verify"
+```
 
 ### Common Troubleshooting (Windows & Live Services)
 - **AuraDB `SSLCertVerificationError`:** `Neo4jDatabase.initialize()` automatically calls `truststore.inject_into_ssl()` when `truststore` is installed so `neo4j+s://` TLS verifies against Windows root certificates.
@@ -253,12 +324,18 @@ npm.cmd --prefix frontend run dev
 - **Entity Resolution:** `POST /api/entities/resolve`
 - **Embeddings & Index:** `GET /api/status/embeddings`, `GET /api/index/status`, `POST /api/index/backfill`, `GET /api/vector/reconcile`
 
-### Phase 4 CLI Evaluation & Benchmark Commands
+### Phase 4 & Phase 5 CLI Evaluation & Benchmark Commands
 ```powershell
 cd d:\spectov
 .\backend\.venv\Scripts\python.exe -m backend.scripts.evaluate_phase4
 .\backend\.venv\Scripts\python.exe -m backend.scripts.evaluate_pending_memories --limit 50
+.\backend\.venv\Scripts\python.exe -m backend.scripts.evaluate_phase5 --json
 ```
+
+### Phase 5 API Endpoints (`Ask MemoryMesh` & Evidence QA)
+- **Grounded Question Answering:** `POST /api/query`, `POST /api/query/retrieve`, `GET /api/query/{query_id}/trace`
+- **Citation Provenance & History:** `GET /api/memory/{memory_id}/evidence`
+- **Multi-Turn Sessions (Isolated):** `POST /api/conversations`, `GET /api/conversations`, `GET /api/conversations/{conversation_id}`, `POST /api/conversations/{conversation_id}/messages`, `DELETE /api/conversations/{conversation_id}`
 
 ### Example: `POST /api/memory/analyze`
 **Request:**
@@ -309,23 +386,54 @@ cd d:\spectov
 }
 ```
 
+### Phase 6 & Phase 7 API Endpoints (Demo Lab, Evaluation Exports & Runtime Settings)
+- **Isolated Live Demo Lab:** `POST /api/demo/sessions`, `GET /api/demo/sessions/{session_id}`, `POST /api/demo/sessions/{session_id}/analyze`, `POST /api/demo/sessions/{session_id}/confirm`, `POST /api/demo/sessions/{session_id}/ask`, `POST /api/demo/sessions/{session_id}/reset`
+- **Measured Benchmarks & Exports:** `GET /api/evaluation/latest`, `POST /api/evaluation/run`, `GET /api/evaluation/export?format=json|csv|markdown`
+- **Read-Only Runtime Policy Metadata:** `GET /api/settings/runtime`
+
 ---
 
-## 8. Testing & Verification
+## 8. Testing, Benchmarking & Verification
 
+### Automated Regression, Integration, Held-Out & Security Suite (`128 / 128` Passing)
 ```powershell
 cd d:\spectov
-.\backend\.venv\Scripts\pytest.exe -c backend\pytest.ini backend\tests -v
+.\backend\.venv\Scripts\pytest.exe -c backend\pytest.ini backend\tests -v --tb=short
+```
+Latest post-edit execution: **`128 passed` (`0` failed, `0` skipped) in `217.77s` (`0:03:37`)**.
+
+### Reproducible Phase 7 Benchmark Pipeline
+```powershell
+cd d:\spectov
+# Deterministic full suite (220 ingestion + 120 QA + 100..2500 scaling + 1..20 threads + 12 security vectors)
+.\backend\.venv\Scripts\python.exe -m backend.scripts.run_phase7_evaluation
+
+# Optional bounded live Gemini comparison sample (requires GEMINI_API_KEY)
+.\backend\.venv\Scripts\python.exe -m backend.scripts.run_phase7_evaluation --live-gemini
 ```
 
-Frontend production build check:
+Key verified Phase 7 results ([phase7_summary.json](file:///d:/spectov/evaluation/results/phase7_summary.json), isolated graph/vector stores + bounded live `gemini-3.5-flash-lite`):
+- **Contradiction & Duplicate Detection (`N=220`):** Binary Contradiction `F1 = 1.000`, Duplicate `F1 = 1.000`, Incorrect Merge Rate `0.0%`, Conflict Subtype Exact Match `95.0%` (`209/220`; `11` CMDB-vs-docs correction cases labeled `SOURCE_DISAGREEMENT` while still selecting `REPLACE`).
+- **8-Class Decision Engine & State Integrity (`N=220`):** `100.0%` overall and `held_out` (`44/44`) classification accuracy, `100.0%` post-apply graph/vector integrity, `0` unsafe replaces.
+- **Retrieval & 6-Step Ablation (`N=120` Queries / `350` Memories):** `MRR = 1.000`, `Recall@5 = 1.000`; ablation progressed from `9.17%` (vector-only) to `100.0%` (full pipeline).
+- **MemoryMesh vs Baseline Vector RAG:** `100.0%` vs `5.83%` deterministic factual correctness (`+94.17 pp`, `0.0%` unsafe auth citations vs `90.09%`, `33.341 ms` mean QA / `40.18 ms` P95; isolated warm QA `36.626 ms` mean / `41.19 ms` P95); live `gemini-3.5-flash-lite` sample (`N=10` held-out) achieved `100.0%` (`10/10`) vs `10.0%` (`1/10`) factual correctness (`77.78%` strict citation match vs `88.89%`).
+- **Scalability, Concurrency & Security:** `114.78 ms` full retrieval P95 at `2,500` records; `0.0%` HTTP errors (`0/160`) across `1–20` concurrent threads; `12/12` adversarial security & isolation checks passed; repository & Git history secret scan (`308` files) returned `passed: true`.
+
+### Frontend Production Build & Playwright Phase 8 E2E
 ```powershell
-cd d:\spectov\frontend
-npm.cmd run build
+cd d:\spectov
+npm.cmd --prefix frontend run build
+.\backend\.venv\Scripts\python.exe frontend\run_phase8_e2e.py
+.\backend\.venv\Scripts\python.exe -m backend.scripts.security_secret_scan
 ```
+- **Production Vite Build:** Passed (`0` errors, `9.98s`).
+- **Playwright Phase 8 Browser Verification:** Passed (`ALL_PHASE8_E2E_CHECKS_PASSED`) across all `12` routes (`/` through `/settings`), `8` Demo Lab steps + unseen multi-domain `Add Fact` / `Ask Sandbox` (`Cold Vault Zurich` `-20C`) + reset, `/evaluation` exports (`JSON`, `CSV`, `Markdown`), `/status` live diagnostics, and `<=4px` overflow across `5` viewports (`1920`, `1440`, `1366`, `768`, `390`).
 
 ---
 
-## 9. Known Limitations & Next-Phase Prerequisites
-- **Phase 3.1 Scope Boundaries:** Gemini extraction requires a valid `GEMINI_API_KEY` in `backend/.env` (when absent or throttled, Manual Structured Entry on `/add-memory` remains operational). No automatic contradiction verdict (`ADD` / `UPDATE` / `MERGE` / `REPLACE` / `REJECT` / `COEXIST`), confidence score calculation, or automated historical superseding is executed in Phase 3.1.
-- **Phase 4 / Phase 5 Prerequisites:** Phase 4 will consume confirmed `pending_review` / `scheduled` / `disputed` records, canonical properties/values, provenance metadata, temporal intervals, and semantic match candidates; Phase 5 (`Ask MemoryMesh`) will build context-aware retrieval QA atop the stabilized graph and vector stores.
+## 9. Documentation, Verified Screenshots & Known Limitations
+- **Phase 8 Deployment & Submission Reports:** [Phase 8 Deployment Guide](file:///d:/spectov/docs/PHASE_8_DEPLOYMENT_GUIDE.md), [Phase 8 Final Validation & Security Report](file:///d:/spectov/docs/PHASE_8_FINAL_VALIDATION_AND_SECURITY_REPORT.md).
+- **Phase 7 Engineering Reports:** [Test Strategy](file:///d:/spectov/docs/PHASE_7_TEST_STRATEGY.md), [Dataset Documentation](file:///d:/spectov/docs/PHASE_7_DATASET_DOCUMENTATION.md), [Evaluation Report](file:///d:/spectov/docs/PHASE_7_EVALUATION_REPORT.md), [Baseline Comparison](file:///d:/spectov/docs/PHASE_7_BASELINE_COMPARISON.md), [Performance Report](file:///d:/spectov/docs/PHASE_7_PERFORMANCE_REPORT.md), [Security Report](file:///d:/spectov/docs/PHASE_7_SECURITY_REPORT.md), [Defect Log](file:///d:/spectov/docs/PHASE_7_DEFECT_LOG.md), and [Phase 7 Progress & Readiness Report](file:///d:/spectov/docs/PHASE_7_PROGRESS_REPORT.md).
+- **Captured Application Screenshots:** [Dashboard](file:///d:/spectov/docs/screenshots/phase8_dashboard.png), [System Status](file:///d:/spectov/docs/screenshots/phase8_status.png), [Evaluation](file:///d:/spectov/docs/screenshots/phase8_evaluation.png), [Live Demo Lab](file:///d:/spectov/docs/screenshots/phase8_demo_lab.png).
+- **External AuraDB & Docker Boundaries:** Configured AuraDB host `a8592f19.databases.neo4j.io:7687` returned `DNS NXDOMAIN`; Neo4j-backed endpoints cleanly return redacted `503 Service Unavailable` (`***:7687`) while isolated Demo Lab, Evaluation, and isolated backup/restore operate independently. Docker (`docker compose up -d --build` and `--profile local-neo4j`) manifests are provided and audited for secret exclusions, but runtime container execution could not be executed locally because Docker CLI is not installed on this Windows machine.
+- **Trusted Single-User Demonstration Scope:** Authentication/RBAC, multi-tenant partitioning, and GPU/batched embedding workers (beyond synchronous CPU concurrency tiers) are scoped outside this trusted local prototype.

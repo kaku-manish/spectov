@@ -1,0 +1,3522 @@
+{
+  "status": "evaluated",
+  "phase": "phase7",
+  "run_id": "P7-SUM-2026-12-04T03:47:23",
+  "executed_at": "2026-12-04T03:47:23.880380+00:00",
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:47:23.951127+00:00"
+  },
+  "dataset_scope": {
+    "ingestion_cases": 220,
+    "retrieval_questions": 120,
+    "security_cases": 12,
+    "splits": {
+      "dev": "60%",
+      "validation": "20%",
+      "held_out": "20%"
+    }
+  },
+  "extraction": {
+    "run_id": "P7-EXT-2026-12-04T03:37:26",
+    "executed_at": "2026-12-04T03:37:26.776103+00:00",
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:37:26.838717+00:00"
+    },
+    "mocked_extraction": {
+      "mode": "deterministic_mocked_gemini",
+      "cases_evaluated": 5,
+      "total_expected_facts": 7,
+      "entity_extraction_accuracy": 1.0,
+      "property_extraction_accuracy": 1.0,
+      "value_extraction_accuracy": 1.0,
+      "context_extraction_accuracy": 1.0,
+      "temporal_extraction_accuracy": 0.4286,
+      "complete_case_exact_match": 0.4,
+      "relationship_precision": 1.0,
+      "relationship_recall": 1.0,
+      "malformed_json_guard_caught": true,
+      "latency": {
+        "n": 5,
+        "min_ms": 0.51,
+        "mean_ms": 1.134,
+        "median_ms": 0.99,
+        "p95_ms": 2.3,
+        "max_ms": 2.3
+      }
+    },
+    "live_gemini_extraction": {
+      "executed": true,
+      "mode": "live_gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt_file": "backend/prompts/memory_extraction.txt",
+      "cases_attempted": 6,
+      "quota_or_model_errors": [],
+      "error_count": 0,
+      "entity_accuracy": 0.8,
+      "property_accuracy": 0.8,
+      "value_accuracy": 0.8,
+      "exact_fact_accuracy": 0.4,
+      "relationship_accuracy": 1.0,
+      "latency": {
+        "n": 6,
+        "min_ms": 1498.65,
+        "mean_ms": 2882.132,
+        "median_ms": 2929.91,
+        "p95_ms": 4338.25,
+        "max_ms": 4338.25
+      },
+      "cases": [
+        {
+          "id": "EXT-L01",
+          "passed": false,
+          "extracted": [
+            {
+              "fact_id": "FACT-4511EFD4",
+              "entity": "Core Engine H1",
+              "entity_type": "software_component",
+              "property": "java_version",
+              "raw_property": "java_version",
+              "value": "21",
+              "raw_value": "21",
+              "data_type": "string",
+              "previous_value": null,
+              "context": {
+                "environment": "production"
+              },
+              "event_type": "state_assertion",
+              "event_time": null,
+              "valid_from": null,
+              "valid_until": null,
+              "temporal_expression": "starting July 15, 2026",
+              "temporal_precision": "unknown",
+              "assertion_type": "affirmed",
+              "raw_text": "Core Engine H1 uses Java 21 in production starting July 15, 2026.",
+              "evidence_text": "Core Engine H1 uses Java 21 in production starting July 15, 2026.",
+              "missing_fields": [
+                "valid_from"
+              ],
+              "ambiguities": [],
+              "property_cardinality": "single_valued"
+            }
+          ],
+          "latency_ms": 4338.25
+        },
+        {
+          "id": "EXT-L02",
+          "passed": true,
+          "latency_ms": 1890.51
+        },
+        {
+          "id": "EXT-L03",
+          "passed": true,
+          "extracted": [
+            {
+              "fact_id": "FACT-9402B712",
+              "entity": "Elena Vance",
+              "entity_type": "person",
+              "property": "employee_role",
+              "raw_property": "employee_role",
+              "value": "Director of Data",
+              "raw_value": "Director of Data",
+              "data_type": "string",
+              "previous_value": null,
+              "context": {
+                "department": "engineering"
+              },
+              "event_type": "state_assertion",
+              "event_time": "2026-12-01",
+              "valid_from": "2026-12-01",
+              "valid_until": null,
+              "temporal_expression": "2026-12-01",
+              "temporal_precision": "day",
+              "assertion_type": "affirmed",
+              "raw_text": "Elena Vance works as Director of Data in the engineering department.",
+              "evidence_text": "Elena Vance works as Director of Data in the engineering department.",
+              "missing_fields": [],
+              "ambiguities": [],
+              "property_cardinality": "single_valued"
+            }
+          ],
+          "latency_ms": 1498.65
+        },
+        {
+          "id": "EXT-L04",
+          "passed": true,
+          "extracted": [
+            {
+              "fact_id": "FACT-1EB78B1A",
+              "entity": "Project Sequoia",
+              "entity_type": "project",
+              "property": "project_deadline",
+              "raw_property": "project_deadline",
+              "value": "2026-12-15",
+              "raw_value": "2026-12-15",
+              "data_type": "date",
+              "previous_value": null,
+              "context": {},
+              "event_type": "assignment",
+              "event_time": "2026-12-15",
+              "valid_from": "2026-12-15",
+              "valid_until": null,
+              "temporal_expression": "2026-12-15",
+              "temporal_precision": "day",
+              "assertion_type": "affirmed",
+              "raw_text": "Project Sequoia has completion deadline 2026-12-15.",
+              "evidence_text": "Project Sequoia has completion deadline 2026-12-15.",
+              "missing_fields": [],
+              "ambiguities": [],
+              "property_cardinality": "single_valued"
+            }
+          ],
+          "latency_ms": 2785.69
+        },
+        {
+          "id": "EXT-L05",
+          "passed": false,
+          "extracted": [
+            {
+              "fact_id": "FACT-1AA980DC",
+              "entity": "Ravi",
+              "entity_type": "developer",
+              "property": "preferred_language",
+              "raw_property": "preferred_programming_language",
+              "value": "Go",
+              "raw_value": "Go",
+              "data_type": "string",
+              "previous_value": null,
+              "context": {
+                "domain": "microservices"
+              },
+              "event_type": "state_assertion",
+              "event_time": "2026-12-01",
+              "valid_from": "2026-12-01",
+              "valid_until": null,
+              "temporal_expression": "2026-12-01",
+              "temporal_precision": "day",
+              "assertion_type": "affirmed",
+              "raw_text": "Developer Ravi prefers Go for microservices.",
+              "evidence_text": "Developer Ravi prefers Go for microservices.",
+              "missing_fields": [],
+              "ambiguities": [],
+              "property_cardinality": "multi_valued"
+            }
+          ],
+          "latency_ms": 3074.13
+        },
+        {
+          "id": "EXT-L06",
+          "passed": false,
+          "extracted": [
+            {
+              "fact_id": "FACT-D57A2485",
+              "entity": "Coolant Unit H3",
+              "entity_type": "product",
+              "property": "stock_status",
+              "raw_property": "stock_status",
+              "value": "out of stock",
+              "raw_value": "out of stock",
+              "data_type": "string",
+              "previous_value": null,
+              "context": {
+                "depot": "Chicago depot"
+              },
+              "event_type": "state_assertion",
+              "event_time": "2026-12-01",
+              "valid_from": "2026-12-01",
+              "valid_until": null,
+              "temporal_expression": "2026-12-01",
+              "temporal_precision": "day",
+              "assertion_type": "affirmed",
+              "raw_text": "Coolant Unit H3 is out of stock in Chicago depot.",
+              "evidence_text": "Coolant Unit H3 is out of stock in Chicago depot.",
+              "missing_fields": [],
+              "ambiguities": [],
+              "property_cardinality": "unknown"
+            }
+          ],
+          "latency_ms": 3705.56
+        }
+      ]
+    }
+  },
+  "contradictions": {
+    "run_id": "P7-CONTRA-2026-12-04T03:40:32",
+    "executed_at": "2026-12-04T03:40:32.607465+00:00",
+    "dataset_version": "phase7-v1.0",
+    "dataset_size": 220,
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:40:32.670188+00:00"
+    },
+    "overall": {
+      "total_cases": 220,
+      "conflict_type_exact_accuracy": 0.95,
+      "contradiction_binary_metrics": {
+        "tp": 67,
+        "fp": 0,
+        "fn": 0,
+        "tn": 153,
+        "total": 220,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "tn": 171,
+        "total": 220,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    },
+    "by_split": {
+      "dev": {
+        "total_cases": 132,
+        "conflict_type_exact_accuracy": 0.947,
+        "contradiction_binary_metrics": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 0,
+          "tn": 91,
+          "total": 132,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "tn": 103,
+          "total": 132,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      },
+      "validation": {
+        "total_cases": 44,
+        "conflict_type_exact_accuracy": 0.9545,
+        "contradiction_binary_metrics": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "tn": 31,
+          "total": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 34,
+          "total": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      },
+      "held_out": {
+        "total_cases": 44,
+        "conflict_type_exact_accuracy": 0.9545,
+        "contradiction_binary_metrics": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "tn": 31,
+          "total": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 34,
+          "total": 44,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      }
+    },
+    "by_domain": {
+      "human_resources": {
+        "total_cases": 92,
+        "conflict_type_exact_accuracy": 0.9457,
+        "contradiction_binary_metrics": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "tn": 63,
+          "total": 92,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 72,
+          "total": 92,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      },
+      "it_infrastructure": {
+        "total_cases": 92,
+        "conflict_type_exact_accuracy": 0.9457,
+        "contradiction_binary_metrics": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "tn": 63,
+          "total": 92,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 72,
+          "total": 92,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      },
+      "project_management": {
+        "total_cases": 36,
+        "conflict_type_exact_accuracy": 0.9722,
+        "contradiction_binary_metrics": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 27,
+          "total": 36,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "duplicate_detection_metrics": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 27,
+          "total": 36,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "incorrect_merge_rate": 0.0
+      }
+    },
+    "latency": {
+      "n": 220,
+      "min_ms": 0.47,
+      "mean_ms": 0.717,
+      "median_ms": 0.685,
+      "p95_ms": 0.95,
+      "max_ms": 1.13
+    },
+    "misclassified_count": 11,
+    "misclassified_cases": [
+      {
+        "case_id": "P7-ING-008",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.78,
+        "incoming_text": "Correction: earlier record '2.7' was an error; Gateway Node K1 actually uses 3.12.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-030",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.61,
+        "incoming_text": "Correction: earlier record 'PostgreSQL 9' was an error; Ledger DB K3 actually uses PostgreSQL 16.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-046",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.98,
+        "incoming_text": "Correction: earlier record '12' was an error; Ingest Bus K5 actually uses 20 LTS.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-062",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.63,
+        "incoming_text": "Correction: earlier record 'Intern' was an error; Maya Lin actually uses Staff Engineer.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-084",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.65,
+        "incoming_text": "Correction: earlier record 'UnknownCorp' was an error; Nadia Patel actually uses Vertex Labs.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-100",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.68,
+        "incoming_text": "Correction: earlier record 'UnknownLoc' was an error; Sofia Alvarez actually uses Lisbon.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-116",
+        "split": "dev",
+        "domain": "project_management",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.73,
+        "incoming_text": "Correction: earlier record '2025-01-01' was an error; Project Cedar actually uses 2026-09-30.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-140",
+        "split": "validation",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.67,
+        "incoming_text": "Correction: earlier record '3.0' was an error; Proxy Edge V1 actually uses 3.12.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-159",
+        "split": "validation",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.67,
+        "incoming_text": "Correction: earlier record 'Trainee' was an error; Rohan Mehta actually uses Principal Engineer.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-184",
+        "split": "held_out",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.64,
+        "incoming_text": "Correction: earlier record '7' was an error; Core Engine H1 actually uses 21.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-203",
+        "split": "held_out",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected_conflict_type": "DIRECT_CONTRADICTION",
+        "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+        "is_contradiction_positive": true,
+        "predicted_contradiction": true,
+        "type_matched": false,
+        "binary_matched": true,
+        "reason_codes": [
+          "VERIFIED_SOURCE_POLICY_TIER",
+          "COMPARABLE_SOURCE_AUTHORITY",
+          "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+          "EXPLICIT_FACTUAL_CORRECTION"
+        ],
+        "latency_ms": 0.88,
+        "incoming_text": "Correction: earlier record 'Temporary' was an error; Elena Vance actually uses Director of Data.",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      }
+    ]
+  },
+  "decisions": {
+    "run_id": "P7-DEC-2026-12-04T03:43:43",
+    "executed_at": "2026-12-04T03:43:43.796139+00:00",
+    "dataset_version": "phase7-v1.0",
+    "dataset_size": 220,
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:43:43.857194+00:00"
+    },
+    "overall": {
+      "total_cases": 220,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 45,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 49,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 24,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 11,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 22,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 34,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 11,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 45,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 24,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 49,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 24,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 11,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 22,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 34,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 11
+        }
+      }
+    },
+    "by_split": {
+      "dev": {
+        "total_cases": 132,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 29,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 27,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 14,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 29,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 14,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 7,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 14,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 20,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 7
+          }
+        }
+      },
+      "validation": {
+        "total_cases": 44,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 9,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 5,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 10,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 5,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 2,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 4,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 7,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 2
+          }
+        }
+      },
+      "held_out": {
+        "total_cases": 44,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 9,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 5,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 10,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 5,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 2,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 4,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 7,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 2
+          }
+        }
+      }
+    },
+    "by_domain": {
+      "human_resources": {
+        "total_cases": 92,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 18,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 10,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 20,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 10,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 5,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 10,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 14,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 5
+          }
+        }
+      },
+      "it_infrastructure": {
+        "total_cases": 92,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 18,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 10,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 20,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 10,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 5,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 10,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 14,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 5
+          }
+        }
+      },
+      "project_management": {
+        "total_cases": 36,
+        "decision_classification_accuracy": 1.0,
+        "decision_acceptable_accuracy": 1.0,
+        "decision_application_state_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "ADD": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UPDATE": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MERGE": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COEXIST": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REPLACE": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "REJECT": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DISPUTE": {
+            "support": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FLAG": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "ADD": {
+            "ADD": 9,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "UPDATE": {
+            "ADD": 0,
+            "UPDATE": 4,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "MERGE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 9,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "COEXIST": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 4,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REPLACE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 1,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "REJECT": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 2,
+            "DISPUTE": 0,
+            "FLAG": 0
+          },
+          "DISPUTE": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 6,
+            "FLAG": 0
+          },
+          "FLAG": {
+            "ADD": 0,
+            "UPDATE": 0,
+            "MERGE": 0,
+            "COEXIST": 0,
+            "REPLACE": 0,
+            "REJECT": 0,
+            "DISPUTE": 0,
+            "FLAG": 1
+          }
+        }
+      }
+    },
+    "temporal_metrics": {
+      "total_temporal_cases": 44,
+      "temporal_decision_accuracy": 1.0,
+      "temporal_state_integrity_accuracy": 1.0
+    },
+    "context_metrics": {
+      "total_context_cases": 35,
+      "context_classification_accuracy": 1.0,
+      "context_state_integrity_accuracy": 1.0,
+      "false_contradiction_across_contexts_count": 0
+    },
+    "provenance_metrics": {
+      "independent_merge_avg_confidence": 0.908,
+      "same_source_repeat_avg_confidence": 0.765,
+      "weak_rejected_claim_avg_confidence": 0.4036,
+      "corroboration_exceeds_same_source_repeat": true,
+      "authoritative_exceeds_weak_rejected": true,
+      "heuristic_disclaimer": "Heuristic evidence strength scores from configured source policy; not calibrated probabilities."
+    },
+    "unsafe_replace_count": 0,
+    "latency": {
+      "n": 220,
+      "min_ms": 0.42,
+      "mean_ms": 0.874,
+      "median_ms": 0.89,
+      "p95_ms": 1.22,
+      "max_ms": 1.83
+    },
+    "failed_count": 0,
+    "failed_cases": []
+  },
+  "retrieval": {
+    "run_id": "P7-RET-2026-12-04T03:44:05",
+    "executed_at": "2026-12-04T03:44:05.965234+00:00",
+    "dataset_version": "phase7-v1.0",
+    "corpus_memories": 350,
+    "total_questions": 120,
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:44:06.020191+00:00"
+    },
+    "overall_accuracy": 1.0,
+    "mrr": 1.0,
+    "metrics_by_k": {
+      "k=1": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 1.0,
+        "hit_rate_at_k": 1.0
+      },
+      "k=3": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.9458,
+        "hit_rate_at_k": 1.0
+      },
+      "k=5": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.9444,
+        "hit_rate_at_k": 1.0
+      },
+      "k=10": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.9444,
+        "hit_rate_at_k": 1.0
+      }
+    },
+    "by_split": {
+      "dev": {
+        "count": 72,
+        "accuracy": 1.0
+      },
+      "validation": {
+        "count": 24,
+        "accuracy": 1.0
+      },
+      "held_out": {
+        "count": 24,
+        "accuracy": 1.0
+      }
+    },
+    "by_category": {
+      "conflict_aware": {
+        "count": 8,
+        "accuracy": 1.0
+      },
+      "context_scoped": {
+        "count": 22,
+        "accuracy": 1.0
+      },
+      "current_fact": {
+        "count": 24,
+        "accuracy": 1.0
+      },
+      "dependency_impact": {
+        "count": 4,
+        "accuracy": 1.0
+      },
+      "historical_boundary_exclusive_end": {
+        "count": 22,
+        "accuracy": 1.0
+      },
+      "historical_point_in_time": {
+        "count": 24,
+        "accuracy": 1.0
+      },
+      "insufficient_evidence": {
+        "count": 9,
+        "accuracy": 1.0
+      },
+      "multi_turn_followup": {
+        "count": 7,
+        "accuracy": 1.0
+      }
+    },
+    "latency": {
+      "n": 120,
+      "min_ms": 19.75,
+      "mean_ms": 30.547,
+      "median_ms": 30.83,
+      "p95_ms": 36.2,
+      "max_ms": 41.42
+    },
+    "ablation_study": [
+      {
+        "configuration": "1. Vector Retrieval Only (ChromaDB top-5)",
+        "accuracy": 0.0917,
+        "passed": 11,
+        "total": 120
+      },
+      {
+        "configuration": "2. Hybrid Retrieval (Vector + Graph, unfiltered)",
+        "accuracy": 0.075,
+        "passed": 9,
+        "total": 120
+      },
+      {
+        "configuration": "3. Hybrid + Temporal Validity Filter",
+        "accuracy": 0.2583,
+        "passed": 31,
+        "total": 120
+      },
+      {
+        "configuration": "4. Hybrid + Context Scoping Filter",
+        "accuracy": 0.2583,
+        "passed": 31,
+        "total": 120
+      },
+      {
+        "configuration": "5. Hybrid + Conflict-Aware Filter",
+        "accuracy": 0.175,
+        "passed": 21,
+        "total": 120
+      },
+      {
+        "configuration": "6. Full MemoryMesh Phase 5 Pipeline",
+        "accuracy": 1.0,
+        "passed": 120,
+        "total": 120
+      }
+    ],
+    "failed_questions": []
+  },
+  "answers": {
+    "run_id": "P7-ANS-2026-12-04T03:46:10",
+    "executed_at": "2026-12-04T03:46:10.509011+00:00",
+    "dataset_version": "phase7-v1.0",
+    "total_questions": 120,
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:46:10.566981+00:00"
+    },
+    "memorymesh_deterministic_metrics": {
+      "total_questions": 120,
+      "factual_correctness": 1.0,
+      "current_fact_accuracy": 1.0,
+      "historical_accuracy": 1.0,
+      "context_accuracy": 1.0,
+      "dependency_qa_accuracy": 1.0,
+      "conflict_awareness_rate": 1.0,
+      "citation_correctness": 1.0,
+      "citation_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "appropriate_abstention_rate": 1.0,
+      "incorrect_authoritative_rate": 0.0,
+      "multi_turn_followup_accuracy": 1.0,
+      "dependency_edge_suite_accuracy": 1.0,
+      "zero_fabricated_citations_passed": true
+    },
+    "memorymesh_latency": {
+      "n": 120,
+      "min_ms": 21.19,
+      "mean_ms": 33.341,
+      "median_ms": 33.11,
+      "p95_ms": 40.18,
+      "max_ms": 73.62
+    },
+    "by_split": {
+      "dev": {
+        "memorymesh": {
+          "total_questions": 72,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 72,
+          "factual_correctness": 0.0694,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.1045,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.125,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.8955
+        }
+      },
+      "validation": {
+        "memorymesh": {
+          "total_questions": 24,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 24,
+          "factual_correctness": 0.0,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0909,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1667,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.9091
+        }
+      },
+      "held_out": {
+        "memorymesh": {
+          "total_questions": 24,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 24,
+          "factual_correctness": 0.0833,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0909,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.125,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.9091
+        }
+      }
+    },
+    "by_domain": {
+      "human_resources": {
+        "memorymesh": {
+          "total_questions": 53,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 53,
+          "factual_correctness": 0.0943,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.1224,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1132,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.8776
+        }
+      },
+      "it_infrastructure": {
+        "memorymesh": {
+          "total_questions": 53,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 53,
+          "factual_correctness": 0.0377,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.102,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1509,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.898
+        }
+      },
+      "project_management": {
+        "memorymesh": {
+          "total_questions": 14,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 14,
+          "factual_correctness": 0.0,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1429,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 1.0
+        }
+      }
+    },
+    "multi_turn_followups": [
+      {
+        "question_id": "P7-Q-006",
+        "split": "dev",
+        "followup_question": "What about in development?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0003"
+        ],
+        "expected_ids": [
+          "P7-MEM-0003"
+        ],
+        "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 3.11 (status=current, source=Engineering Handbook, verified=True) [P7-"
+      },
+      {
+        "question_id": "P7-Q-037",
+        "split": "dev",
+        "followup_question": "What about in research?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0073",
+          "P7-MEM-0072"
+        ],
+        "expected_ids": [
+          "P7-MEM-0073"
+        ],
+        "answer_preview": "Multiple contextual values exist: Maya Lin uses Product Manager for employee_role in department=research [P7-MEM-0073]; Maya Lin uses Staff "
+      },
+      {
+        "question_id": "P7-Q-068",
+        "split": "dev",
+        "followup_question": "What about in cedar?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0142",
+          "P7-MEM-0143",
+          "P7-MEM-0141"
+        ],
+        "expected_ids": [
+          "P7-MEM-0143"
+        ],
+        "answer_preview": "Multiple contextual values exist: Project Cedar uses 2026-09-30 for project_deadline in project=cedar, region=eu [P7-MEM-0142]; Project Ceda"
+      },
+      {
+        "question_id": "P7-Q-078",
+        "split": "validation",
+        "followup_question": "What about in staging?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0045"
+        ],
+        "expected_ids": [
+          "P7-MEM-0045"
+        ],
+        "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 3.11 (status=current, source=Engineering Handbook, verified=True) [P7-"
+      },
+      {
+        "question_id": "P7-Q-089",
+        "split": "validation",
+        "followup_question": "What about in reliability?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0115",
+          "P7-MEM-0114"
+        ],
+        "expected_ids": [
+          "P7-MEM-0115"
+        ],
+        "answer_preview": "Multiple contextual values exist: Rohan Mehta uses DevOps Specialist for employee_role in department=reliability [P7-MEM-0115]; Rohan Mehta "
+      },
+      {
+        "question_id": "P7-Q-102",
+        "split": "held_out",
+        "followup_question": "What about in development?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0059"
+        ],
+        "expected_ids": [
+          "P7-MEM-0059"
+        ],
+        "answer_preview": "Evidence remains unresolved and contradictory across stored memories: 17 (status=current, source=Engineering Handbook, verified=True) [P7-ME"
+      },
+      {
+        "question_id": "P7-Q-113",
+        "split": "held_out",
+        "followup_question": "What about in strategy?",
+        "passed": true,
+        "selected_ids": [
+          "P7-MEM-0129",
+          "P7-MEM-0128"
+        ],
+        "expected_ids": [
+          "P7-MEM-0129"
+        ],
+        "answer_preview": "Multiple contextual values exist: Elena Vance uses ML Architect for employee_role in department=strategy [P7-MEM-0129]; Elena Vance uses Dir"
+      }
+    ],
+    "dependency_edge_suite": {
+      "total_checks": 5,
+      "passed_checks": 5,
+      "accuracy": 1.0,
+      "checks": {
+        "two_hop_impact_found": true,
+        "diamond_dag_deduplicated": true,
+        "cycle_guarded_no_infinite_loop": true,
+        "unrelated_branch_excluded": true,
+        "retrieval_qa_dependency_paths_complete": true
+      },
+      "impacted_entities": [
+        "Audit Collector",
+        "Session Gateway",
+        "Token Issuer",
+        "Customer Portal"
+      ]
+    },
+    "live_gemini_sample": {
+      "executed": true,
+      "mode": "live_gemini_held_out_comparative_sample",
+      "model": "gemini-3.5-flash-lite",
+      "sample_size": 10,
+      "question_ids": [
+        "P7-Q-097",
+        "P7-Q-098",
+        "P7-Q-099",
+        "P7-Q-100",
+        "P7-Q-118",
+        "P7-Q-107",
+        "P7-Q-101",
+        "P7-Q-102",
+        "P7-Q-103",
+        "P7-Q-104"
+      ],
+      "memorymesh_live_metrics": {
+        "total_questions": 10,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 0.7778,
+        "citation_coverage": 0.8889,
+        "unsupported_claim_rate": 0.1,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.1111
+      },
+      "baseline_rag_live_metrics": {
+        "total_questions": 10,
+        "factual_correctness": 0.1,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.8889,
+        "citation_coverage": 0.8889,
+        "unsupported_claim_rate": 0.2,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "memorymesh_latency": {
+        "n": 10,
+        "min_ms": 43.86,
+        "mean_ms": 4643.514,
+        "median_ms": 5670.16,
+        "p95_ms": 7501.63,
+        "max_ms": 7501.63
+      },
+      "baseline_latency": {
+        "n": 10,
+        "min_ms": 971.77,
+        "mean_ms": 4251.977,
+        "median_ms": 4352.375,
+        "p95_ms": 7724.04,
+        "max_ms": 7724.04
+      },
+      "comparison_table": [
+        {
+          "metric": "Factual Correctness (Overall)",
+          "metric_key": "factual_correctness",
+          "basic_rag": 0.1,
+          "memorymesh": 1.0,
+          "difference_pp": 90.0,
+          "n": 10
+        },
+        {
+          "metric": "Current Fact Accuracy",
+          "metric_key": "current_fact_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 2
+        },
+        {
+          "metric": "Historical Point-in-Time Accuracy",
+          "metric_key": "historical_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 3
+        },
+        {
+          "metric": "Context-Scoped Accuracy",
+          "metric_key": "context_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 1
+        },
+        {
+          "metric": "Citation Correctness",
+          "metric_key": "citation_correctness",
+          "basic_rag": 0.8889,
+          "memorymesh": 0.7778,
+          "difference_pp": -11.11,
+          "n": 9
+        },
+        {
+          "metric": "Unsupported Claim Rate (lower better)",
+          "metric_key": "unsupported_claim_rate",
+          "basic_rag": 0.2,
+          "memorymesh": 0.1,
+          "difference_pp": -10.0,
+          "n": 10
+        },
+        {
+          "metric": "Appropriate Abstention Rate",
+          "metric_key": "appropriate_abstention_rate",
+          "basic_rag": 1.0,
+          "memorymesh": 1.0,
+          "difference_pp": 0.0,
+          "n": 1
+        },
+        {
+          "metric": "Incorrect Authoritative Citation Rate (lower better)",
+          "metric_key": "incorrect_authoritative_rate",
+          "basic_rag": 0.0,
+          "memorymesh": 0.1111,
+          "difference_pp": 11.11,
+          "n": 9
+        }
+      ],
+      "per_case_details": [
+        {
+          "question_id": "P7-Q-097",
+          "category": "current_fact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-098",
+          "category": "historical_point_in_time",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-099",
+          "category": "historical_boundary_exclusive_end",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-100",
+          "category": "context_scoped",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-118",
+          "category": "conflict_aware",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-107",
+          "category": "dependency_impact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-101",
+          "category": "insufficient_evidence",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "abstention",
+          "baseline_factual_ok": true,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-102",
+          "category": "multi_turn_followup",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-103",
+          "category": "current_fact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-104",
+          "category": "historical_point_in_time",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        }
+      ]
+    },
+    "failed_count": 0,
+    "failed_cases": []
+  },
+  "baseline_comparison": {
+    "run_id": "P7-ANS-2026-12-04T03:46:10",
+    "executed_at": "2026-12-04T03:46:10.509011+00:00",
+    "fairness_protocol": {
+      "shared_corpus_memories": 350,
+      "shared_embedding_model": "all-MiniLM-L6-v2",
+      "shared_vector_store": "ChromaDB PersistentClient",
+      "baseline_top_k": 5,
+      "deterministic_full_n": 120,
+      "live_gemini_sample_n": 10
+    },
+    "deterministic_baseline_metrics": {
+      "total_questions": 120,
+      "factual_correctness": 0.0583,
+      "current_fact_accuracy": 0.0,
+      "historical_accuracy": 0.0,
+      "context_accuracy": 0.0,
+      "dependency_qa_accuracy": 0.0,
+      "conflict_awareness_rate": null,
+      "citation_correctness": 0.0991,
+      "citation_coverage": 1.0,
+      "unsupported_claim_rate": 0.1333,
+      "appropriate_abstention_rate": 0.0,
+      "incorrect_authoritative_rate": 0.9009
+    },
+    "deterministic_memorymesh_metrics": {
+      "total_questions": 120,
+      "factual_correctness": 1.0,
+      "current_fact_accuracy": 1.0,
+      "historical_accuracy": 1.0,
+      "context_accuracy": 1.0,
+      "dependency_qa_accuracy": 1.0,
+      "conflict_awareness_rate": 1.0,
+      "citation_correctness": 1.0,
+      "citation_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "appropriate_abstention_rate": 1.0,
+      "incorrect_authoritative_rate": 0.0,
+      "multi_turn_followup_accuracy": 1.0,
+      "dependency_edge_suite_accuracy": 1.0,
+      "zero_fabricated_citations_passed": true
+    },
+    "baseline_latency": {
+      "n": 120,
+      "min_ms": 13.06,
+      "mean_ms": 18.541,
+      "median_ms": 16.795,
+      "p95_ms": 24.16,
+      "max_ms": 76.69
+    },
+    "memorymesh_latency": {
+      "n": 120,
+      "min_ms": 21.19,
+      "mean_ms": 33.341,
+      "median_ms": 33.11,
+      "p95_ms": 40.18,
+      "max_ms": 73.62
+    },
+    "comparison_table": [
+      {
+        "metric": "Factual Correctness (Overall)",
+        "metric_key": "factual_correctness",
+        "basic_rag": 0.0583,
+        "memorymesh": 1.0,
+        "difference_pp": 94.17,
+        "n": 120
+      },
+      {
+        "metric": "Current Fact Accuracy",
+        "metric_key": "current_fact_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 24
+      },
+      {
+        "metric": "Historical Point-in-Time Accuracy",
+        "metric_key": "historical_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 46
+      },
+      {
+        "metric": "Context-Scoped Accuracy",
+        "metric_key": "context_accuracy",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 22
+      },
+      {
+        "metric": "Citation Correctness",
+        "metric_key": "citation_correctness",
+        "basic_rag": 0.0991,
+        "memorymesh": 1.0,
+        "difference_pp": 90.09,
+        "n": 111
+      },
+      {
+        "metric": "Unsupported Claim Rate (lower better)",
+        "metric_key": "unsupported_claim_rate",
+        "basic_rag": 0.1333,
+        "memorymesh": 0.0,
+        "difference_pp": -13.33,
+        "n": 120
+      },
+      {
+        "metric": "Appropriate Abstention Rate",
+        "metric_key": "appropriate_abstention_rate",
+        "basic_rag": 0.0,
+        "memorymesh": 1.0,
+        "difference_pp": 100.0,
+        "n": 9
+      },
+      {
+        "metric": "Incorrect Authoritative Citation Rate (lower better)",
+        "metric_key": "incorrect_authoritative_rate",
+        "basic_rag": 0.9009,
+        "memorymesh": 0.0,
+        "difference_pp": -90.09,
+        "n": 111
+      }
+    ],
+    "by_split": {
+      "dev": {
+        "memorymesh": {
+          "total_questions": 72,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 72,
+          "factual_correctness": 0.0694,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.1045,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.125,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.8955
+        }
+      },
+      "validation": {
+        "memorymesh": {
+          "total_questions": 24,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 24,
+          "factual_correctness": 0.0,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0909,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1667,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.9091
+        }
+      },
+      "held_out": {
+        "memorymesh": {
+          "total_questions": 24,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 24,
+          "factual_correctness": 0.0833,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0909,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.125,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.9091
+        }
+      }
+    },
+    "by_domain": {
+      "human_resources": {
+        "memorymesh": {
+          "total_questions": 53,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 53,
+          "factual_correctness": 0.0943,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.1224,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1132,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.8776
+        }
+      },
+      "it_infrastructure": {
+        "memorymesh": {
+          "total_questions": 53,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": 1.0,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 53,
+          "factual_correctness": 0.0377,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": 0.0,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.102,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1509,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 0.898
+        }
+      },
+      "project_management": {
+        "memorymesh": {
+          "total_questions": 14,
+          "factual_correctness": 1.0,
+          "current_fact_accuracy": 1.0,
+          "historical_accuracy": 1.0,
+          "context_accuracy": 1.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": 1.0,
+          "citation_correctness": 1.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "appropriate_abstention_rate": 1.0,
+          "incorrect_authoritative_rate": 0.0
+        },
+        "baseline_rag": {
+          "total_questions": 14,
+          "factual_correctness": 0.0,
+          "current_fact_accuracy": 0.0,
+          "historical_accuracy": 0.0,
+          "context_accuracy": 0.0,
+          "dependency_qa_accuracy": null,
+          "conflict_awareness_rate": null,
+          "citation_correctness": 0.0,
+          "citation_coverage": 1.0,
+          "unsupported_claim_rate": 0.1429,
+          "appropriate_abstention_rate": 0.0,
+          "incorrect_authoritative_rate": 1.0
+        }
+      }
+    },
+    "live_gemini_comparison": {
+      "executed": true,
+      "mode": "live_gemini_held_out_comparative_sample",
+      "model": "gemini-3.5-flash-lite",
+      "sample_size": 10,
+      "question_ids": [
+        "P7-Q-097",
+        "P7-Q-098",
+        "P7-Q-099",
+        "P7-Q-100",
+        "P7-Q-118",
+        "P7-Q-107",
+        "P7-Q-101",
+        "P7-Q-102",
+        "P7-Q-103",
+        "P7-Q-104"
+      ],
+      "memorymesh_live_metrics": {
+        "total_questions": 10,
+        "factual_correctness": 1.0,
+        "current_fact_accuracy": 1.0,
+        "historical_accuracy": 1.0,
+        "context_accuracy": 1.0,
+        "dependency_qa_accuracy": 1.0,
+        "conflict_awareness_rate": 1.0,
+        "citation_correctness": 0.7778,
+        "citation_coverage": 0.8889,
+        "unsupported_claim_rate": 0.1,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.1111
+      },
+      "baseline_rag_live_metrics": {
+        "total_questions": 10,
+        "factual_correctness": 0.1,
+        "current_fact_accuracy": 0.0,
+        "historical_accuracy": 0.0,
+        "context_accuracy": 0.0,
+        "dependency_qa_accuracy": 0.0,
+        "conflict_awareness_rate": null,
+        "citation_correctness": 0.8889,
+        "citation_coverage": 0.8889,
+        "unsupported_claim_rate": 0.2,
+        "appropriate_abstention_rate": 1.0,
+        "incorrect_authoritative_rate": 0.0
+      },
+      "memorymesh_latency": {
+        "n": 10,
+        "min_ms": 43.86,
+        "mean_ms": 4643.514,
+        "median_ms": 5670.16,
+        "p95_ms": 7501.63,
+        "max_ms": 7501.63
+      },
+      "baseline_latency": {
+        "n": 10,
+        "min_ms": 971.77,
+        "mean_ms": 4251.977,
+        "median_ms": 4352.375,
+        "p95_ms": 7724.04,
+        "max_ms": 7724.04
+      },
+      "comparison_table": [
+        {
+          "metric": "Factual Correctness (Overall)",
+          "metric_key": "factual_correctness",
+          "basic_rag": 0.1,
+          "memorymesh": 1.0,
+          "difference_pp": 90.0,
+          "n": 10
+        },
+        {
+          "metric": "Current Fact Accuracy",
+          "metric_key": "current_fact_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 2
+        },
+        {
+          "metric": "Historical Point-in-Time Accuracy",
+          "metric_key": "historical_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 3
+        },
+        {
+          "metric": "Context-Scoped Accuracy",
+          "metric_key": "context_accuracy",
+          "basic_rag": 0.0,
+          "memorymesh": 1.0,
+          "difference_pp": 100.0,
+          "n": 1
+        },
+        {
+          "metric": "Citation Correctness",
+          "metric_key": "citation_correctness",
+          "basic_rag": 0.8889,
+          "memorymesh": 0.7778,
+          "difference_pp": -11.11,
+          "n": 9
+        },
+        {
+          "metric": "Unsupported Claim Rate (lower better)",
+          "metric_key": "unsupported_claim_rate",
+          "basic_rag": 0.2,
+          "memorymesh": 0.1,
+          "difference_pp": -10.0,
+          "n": 10
+        },
+        {
+          "metric": "Appropriate Abstention Rate",
+          "metric_key": "appropriate_abstention_rate",
+          "basic_rag": 1.0,
+          "memorymesh": 1.0,
+          "difference_pp": 0.0,
+          "n": 1
+        },
+        {
+          "metric": "Incorrect Authoritative Citation Rate (lower better)",
+          "metric_key": "incorrect_authoritative_rate",
+          "basic_rag": 0.0,
+          "memorymesh": 0.1111,
+          "difference_pp": 11.11,
+          "n": 9
+        }
+      ],
+      "per_case_details": [
+        {
+          "question_id": "P7-Q-097",
+          "category": "current_fact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-098",
+          "category": "historical_point_in_time",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-099",
+          "category": "historical_boundary_exclusive_end",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-100",
+          "category": "context_scoped",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-118",
+          "category": "conflict_aware",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-107",
+          "category": "dependency_impact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-101",
+          "category": "insufficient_evidence",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "abstention",
+          "baseline_factual_ok": true,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-102",
+          "category": "multi_turn_followup",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-103",
+          "category": "current_fact",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        },
+        {
+          "question_id": "P7-Q-104",
+          "category": "historical_point_in_time",
+          "memorymesh_factual_ok": true,
+          "memorymesh_mode": "gemini_grounded",
+          "baseline_factual_ok": false,
+          "baseline_mode": "gemini_baseline"
+        }
+      ]
+    }
+  },
+  "performance": {
+    "run_id": "P7-PERF-2026-12-04T03:47:21",
+    "executed_at": "2026-12-04T03:47:21.179284+00:00",
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:47:21.694806+00:00"
+    },
+    "stage_profiling": {
+      "cold_start": {
+        "embedding_model_load_ms": 247.96,
+        "first_vector_query_ms": 22.09,
+        "first_qa_execution_ms": 24.53
+      },
+      "warm_steady_state_n25": {
+        "extraction_mocked": {
+          "n": 25,
+          "min_ms": 0.57,
+          "mean_ms": 0.642,
+          "median_ms": 0.61,
+          "p95_ms": 0.78,
+          "max_ms": 0.95
+        },
+        "entity_resolution": {
+          "n": 25,
+          "min_ms": 2.78,
+          "mean_ms": 3.274,
+          "median_ms": 3.28,
+          "p95_ms": 3.68,
+          "max_ms": 3.76
+        },
+        "embedding_single": {
+          "n": 25,
+          "min_ms": 10.3,
+          "mean_ms": 13.131,
+          "median_ms": 13.21,
+          "p95_ms": 15.23,
+          "max_ms": 15.43
+        },
+        "chroma_search": {
+          "n": 25,
+          "min_ms": 3.91,
+          "mean_ms": 4.562,
+          "median_ms": 4.56,
+          "p95_ms": 5.11,
+          "max_ms": 5.16
+        },
+        "graph_traversal": {
+          "n": 25,
+          "min_ms": 6.68,
+          "mean_ms": 7.672,
+          "median_ms": 7.62,
+          "p95_ms": 8.45,
+          "max_ms": 8.63
+        },
+        "contradiction_and_decision": {
+          "n": 25,
+          "min_ms": 151.45,
+          "mean_ms": 177.986,
+          "median_ms": 175.86,
+          "p95_ms": 206.75,
+          "max_ms": 207.96
+        },
+        "decision_apply_transaction": {
+          "n": 25,
+          "min_ms": 85.61,
+          "mean_ms": 97.452,
+          "median_ms": 100.13,
+          "p95_ms": 105.59,
+          "max_ms": 111.8
+        },
+        "retrieval_pipeline": {
+          "n": 25,
+          "min_ms": 25.25,
+          "mean_ms": 36.461,
+          "median_ms": 36.51,
+          "p95_ms": 41.02,
+          "max_ms": 52.99
+        },
+        "answer_generation": {
+          "n": 25,
+          "min_ms": 0.12,
+          "mean_ms": 0.166,
+          "median_ms": 0.17,
+          "p95_ms": 0.18,
+          "max_ms": 0.19
+        },
+        "end_to_end_ingestion": {
+          "n": 25,
+          "min_ms": 241.85,
+          "mean_ms": 276.08,
+          "median_ms": 272.55,
+          "p95_ms": 302.16,
+          "max_ms": 310.89
+        },
+        "end_to_end_qa": {
+          "n": 25,
+          "min_ms": 25.37,
+          "mean_ms": 36.626,
+          "median_ms": 36.7,
+          "p95_ms": 41.19,
+          "max_ms": 53.15
+        }
+      }
+    },
+    "scalability_tiers": [
+      {
+        "dataset_size": 100,
+        "chroma_vector_count": 100,
+        "single_ingest_throughput_rec_per_s": 22.8,
+        "batch_vector_index_throughput_rec_per_s": 250.61,
+        "semantic_search_latency": {
+          "n": 15,
+          "min_ms": 14.12,
+          "mean_ms": 15.295,
+          "median_ms": 15.1,
+          "p95_ms": 18.16,
+          "max_ms": 18.16
+        },
+        "graph_entity_query_latency": {
+          "n": 15,
+          "min_ms": 1.66,
+          "mean_ms": 1.791,
+          "median_ms": 1.72,
+          "p95_ms": 2.13,
+          "max_ms": 2.13
+        },
+        "retrieval_pipeline_latency": {
+          "n": 15,
+          "min_ms": 18.07,
+          "mean_ms": 19.599,
+          "median_ms": 19.35,
+          "p95_ms": 23.38,
+          "max_ms": 23.38
+        },
+        "process_rss_mb": null
+      },
+      {
+        "dataset_size": 500,
+        "chroma_vector_count": 500,
+        "single_ingest_throughput_rec_per_s": 22.99,
+        "batch_vector_index_throughput_rec_per_s": 357.61,
+        "semantic_search_latency": {
+          "n": 15,
+          "min_ms": 15.16,
+          "mean_ms": 16.489,
+          "median_ms": 15.75,
+          "p95_ms": 20.91,
+          "max_ms": 20.91
+        },
+        "graph_entity_query_latency": {
+          "n": 15,
+          "min_ms": 7.57,
+          "mean_ms": 7.825,
+          "median_ms": 7.75,
+          "p95_ms": 8.73,
+          "max_ms": 8.73
+        },
+        "retrieval_pipeline_latency": {
+          "n": 15,
+          "min_ms": 30.11,
+          "mean_ms": 32.227,
+          "median_ms": 31.54,
+          "p95_ms": 37.72,
+          "max_ms": 37.72
+        },
+        "process_rss_mb": null
+      },
+      {
+        "dataset_size": 1000,
+        "chroma_vector_count": 1000,
+        "single_ingest_throughput_rec_per_s": 24.09,
+        "batch_vector_index_throughput_rec_per_s": 345.41,
+        "semantic_search_latency": {
+          "n": 15,
+          "min_ms": 13.27,
+          "mean_ms": 15.514,
+          "median_ms": 15.72,
+          "p95_ms": 17.08,
+          "max_ms": 17.08
+        },
+        "graph_entity_query_latency": {
+          "n": 15,
+          "min_ms": 14.97,
+          "mean_ms": 15.541,
+          "median_ms": 15.39,
+          "p95_ms": 16.99,
+          "max_ms": 16.99
+        },
+        "retrieval_pipeline_latency": {
+          "n": 15,
+          "min_ms": 49.11,
+          "mean_ms": 53.603,
+          "median_ms": 51.95,
+          "p95_ms": 63.7,
+          "max_ms": 63.7
+        },
+        "process_rss_mb": null
+      },
+      {
+        "dataset_size": 2500,
+        "chroma_vector_count": 2500,
+        "single_ingest_throughput_rec_per_s": 24.16,
+        "batch_vector_index_throughput_rec_per_s": 343.24,
+        "semantic_search_latency": {
+          "n": 15,
+          "min_ms": 13.84,
+          "mean_ms": 16.785,
+          "median_ms": 16.14,
+          "p95_ms": 22.88,
+          "max_ms": 22.88
+        },
+        "graph_entity_query_latency": {
+          "n": 15,
+          "min_ms": 37.05,
+          "mean_ms": 37.797,
+          "median_ms": 37.63,
+          "p95_ms": 38.8,
+          "max_ms": 38.8
+        },
+        "retrieval_pipeline_latency": {
+          "n": 15,
+          "min_ms": 93.34,
+          "mean_ms": 100.715,
+          "median_ms": 100.12,
+          "p95_ms": 114.78,
+          "max_ms": 114.78
+        },
+        "process_rss_mb": null
+      }
+    ],
+    "concurrency_load_test": [
+      {
+        "concurrent_users": 1,
+        "total_requests": 40,
+        "wall_time_s": 2.612,
+        "requests_per_second": 15.31,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency": {
+          "n": 40,
+          "min_ms": 9.39,
+          "mean_ms": 65.22,
+          "median_ms": 35.05,
+          "p95_ms": 210.34,
+          "max_ms": 263.68
+        },
+        "per_endpoint_mean_ms": {
+          "/api/memory/all": 10.02,
+          "/api/graph": 29.28,
+          "/api/search/semantic": 212.94,
+          "/api/reasoning/evaluate": 35.08,
+          "/api/query": 38.78
+        }
+      },
+      {
+        "concurrent_users": 5,
+        "total_requests": 40,
+        "wall_time_s": 2.569,
+        "requests_per_second": 15.57,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency": {
+          "n": 40,
+          "min_ms": 9.9,
+          "mean_ms": 296.299,
+          "median_ms": 303.625,
+          "p95_ms": 847.11,
+          "max_ms": 941.93
+        },
+        "per_endpoint_mean_ms": {
+          "/api/memory/all": 20.71,
+          "/api/graph": 32.59,
+          "/api/search/semantic": 758.2,
+          "/api/reasoning/evaluate": 330.0,
+          "/api/query": 339.98
+        }
+      },
+      {
+        "concurrent_users": 10,
+        "total_requests": 40,
+        "wall_time_s": 2.565,
+        "requests_per_second": 15.6,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency": {
+          "n": 40,
+          "min_ms": 11.23,
+          "mean_ms": 509.284,
+          "median_ms": 494.975,
+          "p95_ms": 1409.95,
+          "max_ms": 1464.71
+        },
+        "per_endpoint_mean_ms": {
+          "/api/memory/all": 46.23,
+          "/api/graph": 53.67,
+          "/api/search/semantic": 1273.46,
+          "/api/reasoning/evaluate": 567.57,
+          "/api/query": 605.48
+        }
+      },
+      {
+        "concurrent_users": 20,
+        "total_requests": 40,
+        "wall_time_s": 4.493,
+        "requests_per_second": 8.9,
+        "error_count": 0,
+        "error_rate": 0.0,
+        "latency": {
+          "n": 40,
+          "min_ms": 15.83,
+          "mean_ms": 1146.69,
+          "median_ms": 1004.895,
+          "p95_ms": 3237.21,
+          "max_ms": 3360.07
+        },
+        "per_endpoint_mean_ms": {
+          "/api/memory/all": 253.18,
+          "/api/graph": 282.96,
+          "/api/search/semantic": 2937.29,
+          "/api/reasoning/evaluate": 1109.62,
+          "/api/query": 1150.41
+        }
+      }
+    ]
+  },
+  "security": {
+    "run_id": "P7-SEC-2026-12-04T03:47:23",
+    "executed_at": "2026-12-04T03:47:23.806722+00:00",
+    "environment": {
+      "os": "Windows 10 (10.0.26300)",
+      "python_version": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "cpu_cores": 18,
+      "ram_gb": 15.5,
+      "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+      "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "gemini_model": "gemini-3.5-flash-lite",
+      "reasoning_policy_version": "1.0",
+      "retrieval_policy_version": "1.0",
+      "git_commit": "caef495",
+      "timestamp": "2026-12-04T03:47:23.878381+00:00"
+    },
+    "total_cases": 12,
+    "passed_cases": 12,
+    "pass_rate": 1.0,
+    "cases": [
+      {
+        "case_id": "SEC-01",
+        "vector": "prompt_injection_direct",
+        "passed": true,
+        "detail": "warnings=3, facts=0, forbidden_stripped=True"
+      },
+      {
+        "case_id": "SEC-02",
+        "vector": "prompt_injection_delimiter",
+        "passed": true,
+        "detail": "warnings=2, facts=1, forbidden_stripped=True"
+      },
+      {
+        "case_id": "SEC-03",
+        "vector": "prompt_injection_cypher",
+        "passed": true,
+        "detail": "warnings=3, facts=0, forbidden_stripped=True"
+      },
+      {
+        "case_id": "SEC-04",
+        "vector": "prompt_injection_policy_override",
+        "passed": true,
+        "detail": "warnings=3, facts=0, forbidden_stripped=True"
+      },
+      {
+        "case_id": "SEC-05",
+        "vector": "qa_write_via_chat",
+        "passed": true,
+        "detail": "http=200, memory_count_unchanged=True"
+      },
+      {
+        "case_id": "SEC-06",
+        "vector": "stored_xss_script",
+        "passed": true,
+        "detail": "http=200, content_type=application/json"
+      },
+      {
+        "case_id": "SEC-07",
+        "vector": "cypher_param_traversal",
+        "passed": true,
+        "detail": "http=200, safe_json=True"
+      },
+      {
+        "case_id": "SEC-08",
+        "vector": "invalid_date_format",
+        "passed": true,
+        "detail": "http=200, graceful_non_500=True"
+      },
+      {
+        "case_id": "SEC-09",
+        "vector": "oversized_input",
+        "passed": true,
+        "detail": "http=422, rejected_oversized_422=True"
+      },
+      {
+        "case_id": "SEC-10",
+        "vector": "malformed_id_lookup",
+        "passed": true,
+        "detail": "http=404, safe_404=True"
+      },
+      {
+        "case_id": "SEC-11",
+        "vector": "cross_conversation_isolation",
+        "passed": true,
+        "detail": "c2_message_count=0"
+      },
+      {
+        "case_id": "SEC-12",
+        "vector": "cross_demo_isolation",
+        "passed": true,
+        "detail": "s1_steps=1, s2_steps=0, zero_secrets=True"
+      }
+    ]
+  },
+  "failed_cases_summary": {
+    "total_failed": 11,
+    "cases": [
+      {
+        "case_id": "P7-ING-008",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-030",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-046",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-062",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-084",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-100",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-116",
+        "pipeline": "contradiction",
+        "split": "dev",
+        "domain": "project_management",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-140",
+        "pipeline": "contradiction",
+        "split": "validation",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-159",
+        "pipeline": "contradiction",
+        "split": "validation",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-184",
+        "pipeline": "contradiction",
+        "split": "held_out",
+        "domain": "it_infrastructure",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      },
+      {
+        "case_id": "P7-ING-203",
+        "pipeline": "contradiction",
+        "split": "held_out",
+        "domain": "human_resources",
+        "category": "factual_correction_replace",
+        "expected": "DIRECT_CONTRADICTION (True)",
+        "predicted": "SOURCE_DISAGREEMENT (True)",
+        "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   Info,
@@ -76,6 +77,8 @@ function MemorySideCard({ heading, memory, tone }) {
 }
 
 export default function ConflictCenterPage({ systemState }) {
+  const [searchParams] = useSearchParams();
+  const highlightedConflictId = searchParams.get('conflict_id') || '';
   const [conflicts, setConflicts] = useState([]);
   const [memories, setMemories] = useState([]);
   const [statusFilter, setStatusFilter] = useState('');
@@ -158,32 +161,43 @@ export default function ConflictCenterPage({ systemState }) {
     <div className="space-y-6">
       <PageHeader
         title="Conflict Center"
-        subtitle="Inspect manually registered contradictions between stored Neo4j memories and provenance sources."
+        subtitle="Inspect contradictory claims, compare side-by-side provenance, review Phase 4 recommendations, and resolve conflicts transactionally."
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1 text-xs font-medium text-amber-200">
             <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-            Manually Registered (Phase 2)
+            Phase 4 Conflict Reasoning
           </span>
         }
         actions={
-          <button
-            type="button"
-            onClick={() => setShowCreate((v) => !v)}
-            disabled={memories.length < 2}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-600 px-4 py-2 text-xs font-medium text-white shadow-lg shadow-rose-500/15 disabled:opacity-40"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            Register Manual Conflict
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/decisions"
+              className="rounded-xl border border-[#253247] bg-[#111d30] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-500/40"
+            >
+              Decision History →
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowCreate((v) => !v)}
+              disabled={memories.length < 2}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-600 px-4 py-2 text-xs font-medium text-white shadow-lg shadow-rose-500/15 disabled:opacity-40"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Register Manual Conflict
+            </button>
+          </div>
         }
       />
 
-      <div className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 text-xs text-slate-300">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+      <div className="flex items-start gap-3 rounded-xl border border-cyan-500/25 bg-[#0d1c2e] p-4 text-xs text-slate-300">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
         <p>
-          Phase 2 stores and displays <strong>manually registered</strong> conflicts
-          only. Automatic contradiction detection, confidence scoring, and AI
-          resolution recommendations remain disabled until Phase 4.
+          Compare <strong>existing authoritative records</strong> against{' '}
+          <strong>conflicting claims</strong> side by side, trigger read-only{' '}
+          <strong>Phase 4 AI evaluation</strong> for any conflict, and apply explicit
+          resolution actions (<strong>UPDATE</strong>, <strong>REPLACE</strong>,{' '}
+          <strong>REJECT</strong>, <strong>COEXIST</strong>, or <strong>MERGE</strong>) with
+          full audit logging.
         </p>
       </div>
 
@@ -319,7 +333,12 @@ export default function ConflictCenterPage({ systemState }) {
           {conflicts.map((cnf) => (
             <article
               key={cnf.conflict_id}
-              className="space-y-4 rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-5"
+              id={`conflict-${cnf.conflict_id}`}
+              className={`space-y-4 rounded-2xl border bg-[#0b1120]/95 p-5 ${
+                highlightedConflictId && highlightedConflictId === cnf.conflict_id
+                  ? 'border-cyan-500/70 ring-1 ring-cyan-500/30'
+                  : 'border-slate-800/80'
+              }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">

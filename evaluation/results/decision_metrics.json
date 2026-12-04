@@ -1,0 +1,1035 @@
+{
+  "run_id": "P7-DEC-2026-12-04T03:43:43",
+  "executed_at": "2026-12-04T03:43:43.796139+00:00",
+  "dataset_version": "phase7-v1.0",
+  "dataset_size": 220,
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:43:43.857194+00:00"
+  },
+  "overall": {
+    "total_cases": 220,
+    "decision_classification_accuracy": 1.0,
+    "decision_acceptable_accuracy": 1.0,
+    "decision_application_state_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "per_class": {
+      "ADD": {
+        "support": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UPDATE": {
+        "support": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MERGE": {
+        "support": 49,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "COEXIST": {
+        "support": 24,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "REPLACE": {
+        "support": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "REJECT": {
+        "support": 22,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DISPUTE": {
+        "support": 34,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "FLAG": {
+        "support": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "confusion_matrix": {
+      "ADD": {
+        "ADD": 45,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "UPDATE": {
+        "ADD": 0,
+        "UPDATE": 24,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "MERGE": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 49,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "COEXIST": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 24,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "REPLACE": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 11,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "REJECT": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 22,
+        "DISPUTE": 0,
+        "FLAG": 0
+      },
+      "DISPUTE": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 34,
+        "FLAG": 0
+      },
+      "FLAG": {
+        "ADD": 0,
+        "UPDATE": 0,
+        "MERGE": 0,
+        "COEXIST": 0,
+        "REPLACE": 0,
+        "REJECT": 0,
+        "DISPUTE": 0,
+        "FLAG": 11
+      }
+    }
+  },
+  "by_split": {
+    "dev": {
+      "total_cases": 132,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 27,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 29,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 27,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 14,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 29,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 14,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 7,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 14,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 20,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 7
+        }
+      }
+    },
+    "validation": {
+      "total_cases": 44,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 9,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 5,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 10,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 5,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 2,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 4,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 7,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 2
+        }
+      }
+    },
+    "held_out": {
+      "total_cases": 44,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 9,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 5,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 10,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 5,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 2,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 4,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 7,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 2
+        }
+      }
+    }
+  },
+  "by_domain": {
+    "human_resources": {
+      "total_cases": 92,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 18,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 10,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 20,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 10,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 5,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 10,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 14,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 5
+        }
+      }
+    },
+    "it_infrastructure": {
+      "total_cases": 92,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 18,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 18,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 10,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 20,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 10,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 5,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 10,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 14,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 5
+        }
+      }
+    },
+    "project_management": {
+      "total_cases": 36,
+      "decision_classification_accuracy": 1.0,
+      "decision_acceptable_accuracy": 1.0,
+      "decision_application_state_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "ADD": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPDATE": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MERGE": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "COEXIST": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REPLACE": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REJECT": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DISPUTE": {
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "FLAG": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "ADD": {
+          "ADD": 9,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "UPDATE": {
+          "ADD": 0,
+          "UPDATE": 4,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "MERGE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 9,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "COEXIST": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 4,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REPLACE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 1,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "REJECT": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 2,
+          "DISPUTE": 0,
+          "FLAG": 0
+        },
+        "DISPUTE": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 6,
+          "FLAG": 0
+        },
+        "FLAG": {
+          "ADD": 0,
+          "UPDATE": 0,
+          "MERGE": 0,
+          "COEXIST": 0,
+          "REPLACE": 0,
+          "REJECT": 0,
+          "DISPUTE": 0,
+          "FLAG": 1
+        }
+      }
+    }
+  },
+  "temporal_metrics": {
+    "total_temporal_cases": 44,
+    "temporal_decision_accuracy": 1.0,
+    "temporal_state_integrity_accuracy": 1.0
+  },
+  "context_metrics": {
+    "total_context_cases": 35,
+    "context_classification_accuracy": 1.0,
+    "context_state_integrity_accuracy": 1.0,
+    "false_contradiction_across_contexts_count": 0
+  },
+  "provenance_metrics": {
+    "independent_merge_avg_confidence": 0.908,
+    "same_source_repeat_avg_confidence": 0.765,
+    "weak_rejected_claim_avg_confidence": 0.4036,
+    "corroboration_exceeds_same_source_repeat": true,
+    "authoritative_exceeds_weak_rejected": true,
+    "heuristic_disclaimer": "Heuristic evidence strength scores from configured source policy; not calibrated probabilities."
+  },
+  "unsafe_replace_count": 0,
+  "latency": {
+    "n": 220,
+    "min_ms": 0.42,
+    "mean_ms": 0.874,
+    "median_ms": 0.89,
+    "p95_ms": 1.22,
+    "max_ms": 1.83
+  },
+  "failed_count": 0,
+  "failed_cases": []
+}

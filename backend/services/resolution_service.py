@@ -76,6 +76,8 @@ class ResolutionService:
         self._decision_audit = decision_audit_service
         self._lock = threading.Lock()
         self._used_idempotency_keys: set[str] = set()
+        self._in_flight_decisions: set[str] = set()
+        self._applied_decisions: set[str] = set()
 
     @staticmethod
     def _new_memory_id() -> str:
@@ -105,6 +107,17 @@ class ResolutionService:
         index_in_vector: bool = True,
     ) -> tuple[MemoryRecordResponse, list[str]]:
         warnings: list[str] = []
+        if valid_from and valid_until and valid_until <= valid_from:
+            if status in {
+                MemoryStatus.HISTORICAL,
+                MemoryStatus.REJECTED,
+                MemoryStatus.PENDING_REVIEW,
+            }:
+                valid_from = None
+            else:
+                raise ValidationDomainError(
+                    f"valid_until ({valid_until}) must occur strictly after valid_from ({valid_from})."
+                )
         created = self._memories.create_memory(
             MemoryCreateRequest(
                 entity_id=entity_id,
@@ -164,18 +177,51 @@ class ResolutionService:
         mark_applied_record: bool = True,
     ) -> DecisionApplyResponse:
         """Execute a Phase 4 decision object across ADD/UPDATE/MERGE/COEXIST/REPLACE/REJECT/DISPUTE/FLAG."""
-        if decision.execution_status == "applied":
-            raise DuplicateResourceError(
-                f"Decision '{decision.decision_id}' has already been executed."
-            )
-        if request.idempotency_key:
-            with self._lock:
+        with self._lock:
+            if (
+                decision.execution_status == "applied"
+                or decision.decision_id in self._applied_decisions
+                or decision.decision_id in self._in_flight_decisions
+            ):
+                raise DuplicateResourceError(
+                    f"Decision '{decision.decision_id}' has already been executed."
+                )
+            if self._decision_repo is not None:
+                existing_record = self._decision_repo.get_by_id(decision.decision_id)
+                if existing_record is not None and existing_record.execution_status == "applied":
+                    self._applied_decisions.add(decision.decision_id)
+                    raise DuplicateResourceError(
+                        f"Decision '{decision.decision_id}' has already been executed."
+                    )
+            if request.idempotency_key:
                 if request.idempotency_key in self._used_idempotency_keys:
                     raise DuplicateResourceError(
                         f"Duplicate execution blocked for idempotency_key '{request.idempotency_key}'."
                     )
                 self._used_idempotency_keys.add(request.idempotency_key)
+            self._in_flight_decisions.add(decision.decision_id)
 
+        try:
+            result = self._execute_decision_object(
+                decision,
+                request,
+                mark_applied_record=mark_applied_record,
+            )
+            if result.applied_action != DecisionOperation.FLAG:
+                with self._lock:
+                    self._applied_decisions.add(decision.decision_id)
+            return result
+        finally:
+            with self._lock:
+                self._in_flight_decisions.discard(decision.decision_id)
+
+    def _execute_decision_object(
+        self,
+        decision: MemoryDecisionResponse,
+        request: DecisionApplyRequest,
+        *,
+        mark_applied_record: bool = True,
+    ) -> DecisionApplyResponse:
         action = request.selected_action or decision.recommended_action
         inc = dict(decision.incoming_memory or {})
         source_id = request.source_id or str(inc.get("source_id") or "")
@@ -337,7 +383,7 @@ class ResolutionService:
                     confidence=conf_score,
                     tags=target_mem.tags,
                     metadata={**base_meta, "supersedes_memory_id": target_id},
-                    reason=reason,
+                    reason=reason[:400],
                 ),
             )
             superseded_mem = sup_res.superseded_memory

@@ -400,6 +400,10 @@ class ReasoningService:
         *,
         action: DecisionOperation | None = None,
         execution_status: str | None = None,
+        entity: str | None = None,
+        conflict_type: str | None = None,
+        date_from: str | None = None,
+        date_to: str | None = None,
         limit: int = 50,
         offset: int = 0,
     ) -> DecisionListResponse:
@@ -407,12 +411,44 @@ class ReasoningService:
             return DecisionListResponse(
                 items=[], total=0, limit=limit, offset=offset, has_more=False
             )
+        has_extra_filters = any(
+            x is not None and str(x).strip()
+            for x in (entity, conflict_type, date_from, date_to)
+        )
+        fetch_limit = 200 if has_extra_filters else limit
+        fetch_offset = 0 if has_extra_filters else offset
         items, total = self._decision_repo.list_decisions(
             action=action.value if action else None,
             execution_status=execution_status,
-            limit=limit,
-            offset=offset,
+            limit=fetch_limit,
+            offset=fetch_offset,
         )
+        if has_extra_filters:
+            ent_q = entity.strip().lower() if entity and entity.strip() else None
+            cnf_q = (
+                conflict_type.strip().upper()
+                if conflict_type and conflict_type.strip()
+                else None
+            )
+            df_q = date_from.strip() if date_from and date_from.strip() else None
+            dt_q = date_to.strip() if date_to and date_to.strip() else None
+
+            filtered: list[MemoryDecisionResponse] = []
+            for d in items:
+                inc = d.incoming_memory or {}
+                ent_name = str(inc.get("entity") or "").lower()
+                if ent_q and ent_q not in ent_name and ent_q not in (d.explanation or "").lower():
+                    continue
+                if cnf_q and d.conflict_type.value.upper() != cnf_q:
+                    continue
+                created = (d.created_at or "")[:10]
+                if df_q and created and created < df_q:
+                    continue
+                if dt_q and created and created > dt_q:
+                    continue
+                filtered.append(d)
+            total = len(filtered)
+            items = filtered[offset : offset + limit]
         return DecisionListResponse(
             items=items,
             total=total,

@@ -15,6 +15,7 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-xyflow': ['@xyflow/react'],
+          'vendor-charts': ['recharts'],
           'vendor-utils': ['axios', 'lucide-react'],
         },
       },

@@ -109,3 +109,4 @@ class DashboardResponse(BaseModel):
     indexing_summary: dict[str, Any] = Field(default_factory=dict)
     analysis_metrics: dict[str, Any] = Field(default_factory=dict)
     decision_metrics: dict[str, Any] = Field(default_factory=dict)
+    query_metrics: dict[str, Any] = Field(default_factory=dict)

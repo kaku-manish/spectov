@@ -242,8 +242,12 @@ class GraphService:
             total=len(filtered_entries),
         )
 
-    def get_dashboard(self, analysis_metrics: dict[str, Any] | None = None) -> DashboardResponse:
-        """Return real database-driven dashboard counts, indexing summary, and analysis metrics."""
+    def get_dashboard(
+        self,
+        analysis_metrics: dict[str, Any] | None = None,
+        query_metrics: dict[str, Any] | None = None,
+    ) -> DashboardResponse:
+        """Return real database-driven dashboard counts, indexing summary, and analysis/query metrics."""
         vector_stats = self._vectors.get_collection_stats()
         metrics = analysis_metrics or {
             "total_analysis_requests": 0,
@@ -251,6 +255,17 @@ class GraphService:
             "total_extracted_facts": 0,
             "average_extraction_latency_ms": 0.0,
             "recent_analyses": [],
+        }
+        q_metrics = query_metrics or {
+            "total_questions_asked": 0,
+            "successfully_answered": 0,
+            "insufficient_evidence_responses": 0,
+            "conflict_aware_responses": 0,
+            "historical_retrieval_requests": 0,
+            "context_specific_requests": 0,
+            "avg_retrieval_latency_ms": 0.0,
+            "avg_generation_latency_ms": 0.0,
+            "recent_questions": [],
         }
         try:
             counts = self._graph_repo.get_dashboard_counts()
@@ -277,6 +292,7 @@ class GraphService:
                 indexing_summary=indexing_summary,
                 analysis_metrics=metrics,
                 decision_metrics=decision_metrics,
+                query_metrics=q_metrics,
             )
         except ServiceUnavailableError as exc:
             return DashboardResponse(
@@ -293,4 +309,5 @@ class GraphService:
                     "orphaned_in_chroma_count": 0,
                 },
                 analysis_metrics=metrics,
+                query_metrics=q_metrics,
             )

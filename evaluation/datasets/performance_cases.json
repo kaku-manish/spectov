@@ -1,0 +1,17 @@
+{
+  "dataset_version": "phase7-v1.0",
+  "scalability_tiers": [
+    100,
+    500,
+    1000,
+    2500
+  ],
+  "concurrency_users": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "load_requests_per_tier": 40,
+  "latency_iterations": 25
+}

@@ -1,0 +1,456 @@
+{
+  "run_id": "P7-CONTRA-2026-12-04T03:40:32",
+  "executed_at": "2026-12-04T03:40:32.607465+00:00",
+  "dataset_version": "phase7-v1.0",
+  "dataset_size": 220,
+  "environment": {
+    "os": "Windows 10 (10.0.26300)",
+    "python_version": "3.11.9",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_cores": 18,
+    "ram_gb": 15.5,
+    "database_deployment_eval": "Isolated InMemoryGraphState + Temp ChromaDB PersistentClient",
+    "primary_neo4j_status": "Disconnected (AuraDB DNS NXDOMAIN on a8592f19.databases.neo4j.io)",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "reasoning_policy_version": "1.0",
+    "retrieval_policy_version": "1.0",
+    "git_commit": "caef495",
+    "timestamp": "2026-12-04T03:40:32.670188+00:00"
+  },
+  "overall": {
+    "total_cases": 220,
+    "conflict_type_exact_accuracy": 0.95,
+    "contradiction_binary_metrics": {
+      "tp": 67,
+      "fp": 0,
+      "fn": 0,
+      "tn": 153,
+      "total": 220,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "duplicate_detection_metrics": {
+      "tp": 49,
+      "fp": 0,
+      "fn": 0,
+      "tn": 171,
+      "total": 220,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "incorrect_merge_rate": 0.0
+  },
+  "by_split": {
+    "dev": {
+      "total_cases": 132,
+      "conflict_type_exact_accuracy": 0.947,
+      "contradiction_binary_metrics": {
+        "tp": 41,
+        "fp": 0,
+        "fn": 0,
+        "tn": 91,
+        "total": 132,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "tn": 103,
+        "total": 132,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    },
+    "validation": {
+      "total_cases": 44,
+      "conflict_type_exact_accuracy": 0.9545,
+      "contradiction_binary_metrics": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "total": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "total": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    },
+    "held_out": {
+      "total_cases": 44,
+      "conflict_type_exact_accuracy": 0.9545,
+      "contradiction_binary_metrics": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "tn": 31,
+        "total": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "total": 44,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    }
+  },
+  "by_domain": {
+    "human_resources": {
+      "total_cases": 92,
+      "conflict_type_exact_accuracy": 0.9457,
+      "contradiction_binary_metrics": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "tn": 63,
+        "total": 92,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 72,
+        "total": 92,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    },
+    "it_infrastructure": {
+      "total_cases": 92,
+      "conflict_type_exact_accuracy": 0.9457,
+      "contradiction_binary_metrics": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "tn": 63,
+        "total": 92,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 72,
+        "total": 92,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    },
+    "project_management": {
+      "total_cases": 36,
+      "conflict_type_exact_accuracy": 0.9722,
+      "contradiction_binary_metrics": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "total": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "duplicate_detection_metrics": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "total": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "incorrect_merge_rate": 0.0
+    }
+  },
+  "latency": {
+    "n": 220,
+    "min_ms": 0.47,
+    "mean_ms": 0.717,
+    "median_ms": 0.685,
+    "p95_ms": 0.95,
+    "max_ms": 1.13
+  },
+  "misclassified_count": 11,
+  "misclassified_cases": [
+    {
+      "case_id": "P7-ING-008",
+      "split": "dev",
+      "domain": "it_infrastructure",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.78,
+      "incoming_text": "Correction: earlier record '2.7' was an error; Gateway Node K1 actually uses 3.12.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-030",
+      "split": "dev",
+      "domain": "it_infrastructure",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.61,
+      "incoming_text": "Correction: earlier record 'PostgreSQL 9' was an error; Ledger DB K3 actually uses PostgreSQL 16.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-046",
+      "split": "dev",
+      "domain": "it_infrastructure",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.98,
+      "incoming_text": "Correction: earlier record '12' was an error; Ingest Bus K5 actually uses 20 LTS.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-062",
+      "split": "dev",
+      "domain": "human_resources",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.63,
+      "incoming_text": "Correction: earlier record 'Intern' was an error; Maya Lin actually uses Staff Engineer.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-084",
+      "split": "dev",
+      "domain": "human_resources",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.65,
+      "incoming_text": "Correction: earlier record 'UnknownCorp' was an error; Nadia Patel actually uses Vertex Labs.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-100",
+      "split": "dev",
+      "domain": "human_resources",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.68,
+      "incoming_text": "Correction: earlier record 'UnknownLoc' was an error; Sofia Alvarez actually uses Lisbon.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-116",
+      "split": "dev",
+      "domain": "project_management",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.73,
+      "incoming_text": "Correction: earlier record '2025-01-01' was an error; Project Cedar actually uses 2026-09-30.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-140",
+      "split": "validation",
+      "domain": "it_infrastructure",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.67,
+      "incoming_text": "Correction: earlier record '3.0' was an error; Proxy Edge V1 actually uses 3.12.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-159",
+      "split": "validation",
+      "domain": "human_resources",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.67,
+      "incoming_text": "Correction: earlier record 'Trainee' was an error; Rohan Mehta actually uses Principal Engineer.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-184",
+      "split": "held_out",
+      "domain": "it_infrastructure",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.64,
+      "incoming_text": "Correction: earlier record '7' was an error; Core Engine H1 actually uses 21.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    },
+    {
+      "case_id": "P7-ING-203",
+      "split": "held_out",
+      "domain": "human_resources",
+      "category": "factual_correction_replace",
+      "expected_conflict_type": "DIRECT_CONTRADICTION",
+      "predicted_conflict_type": "SOURCE_DISAGREEMENT",
+      "is_contradiction_positive": true,
+      "predicted_contradiction": true,
+      "type_matched": false,
+      "binary_matched": true,
+      "reason_codes": [
+        "VERIFIED_SOURCE_POLICY_TIER",
+        "COMPARABLE_SOURCE_AUTHORITY",
+        "STEP12_AUTHORIZED_FACTUAL_CORRECTION_REPLACE",
+        "EXPLICIT_FACTUAL_CORRECTION"
+      ],
+      "latency_ms": 0.88,
+      "incoming_text": "Correction: earlier record 'Temporary' was an error; Elena Vance actually uses Director of Data.",
+      "identified_cause": "Predicted SOURCE_DISAGREEMENT (contradicts=True) vs expected DIRECT_CONTRADICTION (True)"
+    }
+  ]
+}

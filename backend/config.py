@@ -33,7 +33,7 @@ class Settings(BaseModel):
     app_version: str = Field(default="0.1.0", min_length=1)
     app_env: Literal["development", "staging", "production", "test"] = "development"
     app_phase: str = Field(
-        default="Phase 4 — Conflict Detection, Temporal Reasoning, Confidence Scoring & Decision Engine",
+        default="Phase 8 — Deployment & Hackathon Submission",
         min_length=1,
     )
 
@@ -74,6 +74,22 @@ class Settings(BaseModel):
     evidence_consistency_weight: float = Field(default=0.10, ge=0.0, le=1.0)
     dependency_max_depth: int = Field(default=3, ge=1, le=5)
     reasoning_policy_version: str = Field(default="1.0", min_length=1)
+
+    # Phase 5 context-aware retrieval, ranking & Ask MemoryMesh settings
+    query_top_k: int = Field(default=10, ge=1, le=50)
+    max_context_memories: int = Field(default=12, ge=1, le=50)
+    max_conversation_messages: int = Field(default=12, ge=2, le=100)
+    retrieval_graph_max_depth: int = Field(default=3, ge=1, le=5)
+    query_timeout_seconds: float = Field(default=30.0, ge=1.0, le=120.0)
+    answer_generation_enabled: bool = True
+    retrieval_trace_enabled: bool = True
+    allow_general_knowledge_fallback: bool = False
+    rank_semantic_weight: float = Field(default=0.25, ge=0.0, le=1.0)
+    rank_entity_weight: float = Field(default=0.20, ge=0.0, le=1.0)
+    rank_property_weight: float = Field(default=0.15, ge=0.0, le=1.0)
+    rank_context_weight: float = Field(default=0.15, ge=0.0, le=1.0)
+    rank_temporal_weight: float = Field(default=0.15, ge=0.0, le=1.0)
+    rank_evidence_weight: float = Field(default=0.10, ge=0.0, le=1.0)
 
     @field_validator("gemini_api_key", "neo4j_uri", "neo4j_password", "neo4j_database", mode="before")
     @classmethod
@@ -117,7 +133,7 @@ class Settings(BaseModel):
         defaults = {
             "app_name": "MemoryMesh",
             "app_version": "0.1.0",
-            "app_phase": "Phase 4 — Conflict Detection, Temporal Reasoning, Confidence Scoring & Decision Engine",
+            "app_phase": "Phase 8 — Deployment & Hackathon Submission",
             "host": "127.0.0.1",
             "gemini_model": DEFAULT_GEMINI_MODEL,
             "neo4j_username": "neo4j",
@@ -156,6 +172,18 @@ class Settings(BaseModel):
         if abs(weight_sum - 1.0) > 1e-4:
             raise ValueError(
                 f"Phase 4 confidence weights must sum to 1.0 (got {weight_sum:.4f})."
+            )
+        rank_sum = (
+            self.rank_semantic_weight
+            + self.rank_entity_weight
+            + self.rank_property_weight
+            + self.rank_context_weight
+            + self.rank_temporal_weight
+            + self.rank_evidence_weight
+        )
+        if abs(rank_sum - 1.0) > 1e-4:
+            raise ValueError(
+                f"Phase 5 ranking weights must sum to 1.0 (got {rank_sum:.4f})."
             )
         return self
 
@@ -235,6 +263,20 @@ def load_settings(
         "evidence_consistency_weight": os.getenv("EVIDENCE_CONSISTENCY_WEIGHT") or 0.10,
         "dependency_max_depth": os.getenv("DEPENDENCY_MAX_DEPTH") or 3,
         "reasoning_policy_version": _clean_optional_str(os.getenv("REASONING_POLICY_VERSION")) or "1.0",
+        "query_top_k": os.getenv("QUERY_TOP_K") or 10,
+        "max_context_memories": os.getenv("MAX_CONTEXT_MEMORIES") or 12,
+        "max_conversation_messages": os.getenv("MAX_CONVERSATION_MESSAGES") or 12,
+        "retrieval_graph_max_depth": os.getenv("RETRIEVAL_GRAPH_MAX_DEPTH") or 3,
+        "query_timeout_seconds": os.getenv("QUERY_TIMEOUT_SECONDS") or 30.0,
+        "answer_generation_enabled": os.getenv("ANSWER_GENERATION_ENABLED") if os.getenv("ANSWER_GENERATION_ENABLED") not in (None, "") else True,
+        "retrieval_trace_enabled": os.getenv("RETRIEVAL_TRACE_ENABLED") if os.getenv("RETRIEVAL_TRACE_ENABLED") not in (None, "") else True,
+        "allow_general_knowledge_fallback": os.getenv("ALLOW_GENERAL_KNOWLEDGE_FALLBACK") if os.getenv("ALLOW_GENERAL_KNOWLEDGE_FALLBACK") not in (None, "") else False,
+        "rank_semantic_weight": os.getenv("RANK_SEMANTIC_WEIGHT") or 0.25,
+        "rank_entity_weight": os.getenv("RANK_ENTITY_WEIGHT") or 0.20,
+        "rank_property_weight": os.getenv("RANK_PROPERTY_WEIGHT") or 0.15,
+        "rank_context_weight": os.getenv("RANK_CONTEXT_WEIGHT") or 0.15,
+        "rank_temporal_weight": os.getenv("RANK_TEMPORAL_WEIGHT") or 0.15,
+        "rank_evidence_weight": os.getenv("RANK_EVIDENCE_WEIGHT") or 0.10,
     }
 
     try:

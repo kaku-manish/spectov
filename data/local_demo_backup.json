@@ -1,0 +1,2239 @@
+{
+  "schema_version": "1.0",
+  "project": "MemoryMesh",
+  "source_mode": "offline_sample_fallback:sample_memories.json",
+  "exported_at": "2026-12-04T05:30:05.729661+00:00",
+  "includes_credentials": false,
+  "integrity_at_export": {
+    "integrity_passed": true,
+    "checked_at": "2026-12-04T05:30:05.728661+00:00",
+    "counts": {
+      "entities": 10,
+      "sources": 7,
+      "memories": 30,
+      "conflicts": 2,
+      "decisions": 0,
+      "events": 38,
+      "supersedes": 6,
+      "by_status": {
+        "archived": 1,
+        "current": 19,
+        "historical": 6,
+        "pending_review": 1,
+        "disputed": 2,
+        "scheduled": 1
+      }
+    },
+    "checks": {
+      "missing_source_provenance_ids": [],
+      "missing_entity_ref_ids": [],
+      "historical_without_valid_until_ids": [],
+      "archived_memory_count": 1,
+      "vector_reconciliation": {
+        "collection": {
+          "available": true,
+          "collection_name": "memory_embeddings",
+          "record_count": 29,
+          "metadata": {
+            "description": "MemoryMesh derived semantic search index (Neo4j is authoritative)",
+            "schema_version": "phase2",
+            "hnsw:space": "cosine"
+          },
+          "storage_path": "C:\\Users\\kakum\\AppData\\Local\\Temp\\memorymesh_p7_eval_bofg0960",
+          "compatibility": {
+            "compatible": true,
+            "space": "cosine",
+            "collection_name": "memory_embeddings",
+            "record_count": 29
+          }
+        },
+        "neo4j_total": 30,
+        "chroma_total": 29,
+        "indexed_count": 29,
+        "pending_index_count": 0,
+        "failed_index_count": 0,
+        "missing_in_chroma_count": 0,
+        "stale_in_chroma_count": 0,
+        "orphaned_in_chroma_count": 0,
+        "pending_index_ids": [],
+        "failed_index_ids": [],
+        "missing_in_chroma_ids": [],
+        "stale_in_chroma_ids": [],
+        "orphaned_in_chroma_ids": []
+      },
+      "vector_collection_stats": {
+        "available": true,
+        "collection_name": "memory_embeddings",
+        "record_count": 29,
+        "metadata": {
+          "description": "MemoryMesh derived semantic search index (Neo4j is authoritative)",
+          "schema_version": "phase2",
+          "hnsw:space": "cosine"
+        },
+        "storage_path": "C:\\Users\\kakum\\AppData\\Local\\Temp\\memorymesh_p7_eval_bofg0960"
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "SRC002",
+      "source_name": "CI/CD Production Deployment Pipeline",
+      "source_type": "Deployment log",
+      "reliability_score": 0.95,
+      "verified": true,
+      "description": "Synthetic automated release & server provisioning logs.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 4
+    },
+    {
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "reliability_score": 0.98,
+      "verified": true,
+      "description": "Synthetic primary CMDB inventory database.",
+      "created_at": "2026-12-04T05:30:04.379884+00:00",
+      "memory_count": 8
+    },
+    {
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "reliability_score": 0.85,
+      "verified": true,
+      "description": "Synthetic engineering runbooks and service dependency specifications.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 6
+    },
+    {
+      "source_id": "SRC007",
+      "source_name": "HR & Team Roster Sync",
+      "source_type": "Official database",
+      "reliability_score": 0.96,
+      "verified": true,
+      "description": "Synthetic personnel directory and project ownership records.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 4
+    },
+    {
+      "source_id": "SRC005",
+      "source_name": "Lead SRE Statement",
+      "source_type": "Authenticated user",
+      "reliability_score": 0.82,
+      "verified": true,
+      "description": "Synthetic authenticated operator report.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 2
+    },
+    {
+      "source_id": "SRC006",
+      "source_name": "Legacy Slack Thread #infra-chat",
+      "source_type": "Unverified source",
+      "reliability_score": 0.35,
+      "verified": false,
+      "description": "Synthetic unverified chat message claiming outdated runtime config.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 2
+    },
+    {
+      "source_id": "SRC004",
+      "source_name": "Service Health Telemetry API",
+      "source_type": "Verified API",
+      "reliability_score": 0.92,
+      "verified": true,
+      "description": "Synthetic runtime environment inspection API.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 4
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ENT-ALICE",
+      "canonical_name": "Alice Chen",
+      "normalized_name": "alice chen",
+      "entity_type": "person",
+      "aliases": [
+        "alice.chen"
+      ],
+      "description": "Synthetic staff engineer and platform tech lead.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 2
+    },
+    {
+      "entity_id": "ENT-APP-X",
+      "canonical_name": "Application X",
+      "normalized_name": "application x",
+      "entity_type": "application",
+      "aliases": [
+        "app-x",
+        "Application-X"
+      ],
+      "description": "Synthetic customer-facing analytics platform.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 4
+    },
+    {
+      "entity_id": "ENT-MARCUS",
+      "canonical_name": "Marcus Patel",
+      "normalized_name": "marcus patel",
+      "entity_type": "person",
+      "aliases": [
+        "marcus.patel"
+      ],
+      "description": "Synthetic site reliability engineer.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 2
+    },
+    {
+      "entity_id": "ENT-DB-PRIMARY",
+      "canonical_name": "Postgres Primary",
+      "normalized_name": "postgres primary",
+      "entity_type": "database",
+      "aliases": [
+        "postgres-primary",
+        "db-primary"
+      ],
+      "description": "Synthetic transactional relational database cluster.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 3
+    },
+    {
+      "entity_id": "ENT-PRIYA",
+      "canonical_name": "Priya Nair",
+      "normalized_name": "priya nair",
+      "entity_type": "person",
+      "aliases": [
+        "priya.nair"
+      ],
+      "description": "Synthetic ML platform engineering manager.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 1
+    },
+    {
+      "entity_id": "ENT-PROJECT-ATLAS",
+      "canonical_name": "Project Atlas",
+      "normalized_name": "project atlas",
+      "entity_type": "project",
+      "aliases": [
+        "project-atlas",
+        "Atlas"
+      ],
+      "description": "Synthetic enterprise knowledge platform initiative.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 3
+    },
+    {
+      "entity_id": "ENT-REDIS-CACHE",
+      "canonical_name": "Redis Cache",
+      "normalized_name": "redis cache",
+      "entity_type": "cache",
+      "aliases": [
+        "redis-cache"
+      ],
+      "description": "Synthetic low-latency session and queue store.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 1
+    },
+    {
+      "entity_id": "ENT-SERVER-A",
+      "canonical_name": "Server A",
+      "normalized_name": "server a",
+      "entity_type": "infrastructure",
+      "aliases": [
+        "server-a",
+        "SERVER A",
+        "srv-a"
+      ],
+      "description": "Synthetic primary compute node hosting core Python workloads.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 8
+    },
+    {
+      "entity_id": "ENT-SERVER-B",
+      "canonical_name": "Server B",
+      "normalized_name": "server b",
+      "entity_type": "infrastructure",
+      "aliases": [
+        "server-b"
+      ],
+      "description": "Synthetic secondary batch & worker compute node.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 2
+    },
+    {
+      "entity_id": "ENT-SERVICE-Y",
+      "canonical_name": "Service Y",
+      "normalized_name": "service y",
+      "entity_type": "service",
+      "aliases": [
+        "service-y"
+      ],
+      "description": "Synthetic asynchronous inference & data ingestion service.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00",
+      "memory_count": 4
+    }
+  ],
+  "dependencies": [
+    {
+      "source_entity_id": "ENT-APP-X",
+      "target_entity_id": "ENT-SERVER-A",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Application X runs its core API workers on Server A.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    },
+    {
+      "source_entity_id": "ENT-SERVICE-Y",
+      "target_entity_id": "ENT-SERVER-A",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Service Y relies on Server A runtime environment and network ingress.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    },
+    {
+      "source_entity_id": "ENT-APP-X",
+      "target_entity_id": "ENT-DB-PRIMARY",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Application X persists operational billing records to Postgres Primary.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    },
+    {
+      "source_entity_id": "ENT-SERVICE-Y",
+      "target_entity_id": "ENT-REDIS-CACHE",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Service Y consumes background jobs via Redis Cache.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    },
+    {
+      "source_entity_id": "ENT-APP-X",
+      "target_entity_id": "ENT-SERVICE-Y",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Application X invokes Service Y for downstream enrichment.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    },
+    {
+      "source_entity_id": "ENT-PROJECT-ATLAS",
+      "target_entity_id": "ENT-APP-X",
+      "relationship_type": "DEPENDS_ON",
+      "description": "Project Atlas delivers user workflows through Application X.",
+      "created_at": "2026-12-04T05:30:04.380886+00:00"
+    }
+  ],
+  "memories": [
+    {
+      "memory_id": "M030",
+      "entity_id": "ENT-PROJECT-ATLAS",
+      "entity": "Project Atlas",
+      "property": "legacy_endpoint",
+      "value": "/v0/memory/legacy",
+      "data_type": "string",
+      "context": {
+        "project": "application_x"
+      },
+      "context_id": "CTX-f96542250e9e",
+      "raw_text": "Deprecated /v0/memory/legacy endpoint has been archived.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2025-01-01",
+      "valid_until": "2026-01-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.652047+00:00",
+      "updated_at": null,
+      "status": "archived",
+      "version": 1,
+      "tags": [
+        "deprecated",
+        "archived",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "pending_index",
+      "embedding_model": null,
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M029",
+      "entity_id": "ENT-PROJECT-ATLAS",
+      "entity": "Project Atlas",
+      "property": "lifecycle_stage",
+      "value": "general_availability",
+      "data_type": "string",
+      "context": {
+        "project": "application_x"
+      },
+      "context_id": "CTX-f96542250e9e",
+      "raw_text": "Project Atlas is in General Availability.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2026-09-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.616096+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "project",
+        "milestone",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M028",
+      "entity_id": "ENT-PROJECT-ATLAS",
+      "entity": "Project Atlas",
+      "property": "lifecycle_stage",
+      "value": "beta",
+      "data_type": "string",
+      "context": {
+        "project": "application_x"
+      },
+      "context_id": "CTX-f96542250e9e",
+      "raw_text": "Project Atlas completed its internal beta stage.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2026-01-15",
+      "valid_until": "2026-09-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.580458+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "project",
+        "milestone",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M027",
+      "entity_id": "ENT-PRIYA",
+      "entity": "Priya Nair",
+      "property": "role",
+      "value": "AI Platform Engineering Manager",
+      "data_type": "string",
+      "context": {
+        "department": "ai_research"
+      },
+      "context_id": "CTX-399d2f4d7a6a",
+      "raw_text": "Priya Nair leads AI Platform Engineering.",
+      "source_id": "SRC007",
+      "source_name": "HR & Team Roster Sync",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.96,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.544230+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "role",
+        "management",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M026",
+      "entity_id": "ENT-MARCUS",
+      "entity": "Marcus Patel",
+      "property": "oncall_rotation",
+      "value": "Primary Tier-1",
+      "data_type": "string",
+      "context": {
+        "department": "infrastructure",
+        "environment": "production"
+      },
+      "context_id": "CTX-f5b0de7c84fe",
+      "raw_text": "Marcus Patel is assigned to Primary Tier-1 production on-call rotation.",
+      "source_id": "SRC005",
+      "source_name": "Lead SRE Statement",
+      "source_type": "Authenticated user",
+      "source_verified": true,
+      "source_reliability": 0.82,
+      "confidence": null,
+      "valid_from": "2026-10-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.504880+00:00",
+      "updated_at": null,
+      "status": "pending_review",
+      "version": 1,
+      "tags": [
+        "oncall",
+        "sre",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M025",
+      "entity_id": "ENT-MARCUS",
+      "entity": "Marcus Patel",
+      "property": "role",
+      "value": "Lead Site Reliability Engineer",
+      "data_type": "string",
+      "context": {
+        "department": "infrastructure"
+      },
+      "context_id": "CTX-05ddbda90324",
+      "raw_text": "Marcus Patel is the Lead Site Reliability Engineer for Infrastructure.",
+      "source_id": "SRC007",
+      "source_name": "HR & Team Roster Sync",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.96,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.467001+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "role",
+        "sre",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M024",
+      "entity_id": "ENT-ALICE",
+      "entity": "Alice Chen",
+      "property": "role",
+      "value": "Staff Platform Architect",
+      "data_type": "string",
+      "context": {
+        "department": "engineering"
+      },
+      "context_id": "CTX-e9c6b3977a4c",
+      "raw_text": "Alice Chen serves as Staff Platform Architect in Engineering.",
+      "source_id": "SRC007",
+      "source_name": "HR & Team Roster Sync",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.96,
+      "confidence": null,
+      "valid_from": "2026-04-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.426768+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "role",
+        "engineering",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M023",
+      "entity_id": "ENT-ALICE",
+      "entity": "Alice Chen",
+      "property": "role",
+      "value": "Senior Backend Engineer",
+      "data_type": "string",
+      "context": {
+        "department": "engineering"
+      },
+      "context_id": "CTX-e9c6b3977a4c",
+      "raw_text": "Alice Chen held the role of Senior Backend Engineer in Engineering.",
+      "source_id": "SRC007",
+      "source_name": "HR & Team Roster Sync",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.96,
+      "confidence": null,
+      "valid_from": "2025-01-01",
+      "valid_until": "2026-04-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.387719+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "role",
+        "engineering",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M022",
+      "entity_id": "ENT-REDIS-CACHE",
+      "entity": "Redis Cache",
+      "property": "eviction_policy",
+      "value": "allkeys-lru",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Redis Cache uses allkeys-lru eviction policy in production.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.348330+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "redis",
+        "cache",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M021",
+      "entity_id": "ENT-DB-PRIMARY",
+      "entity": "Postgres Primary",
+      "property": "backup_retention_days",
+      "value": "30",
+      "data_type": "number",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Postgres Primary retains automated backups for 30 days in production.",
+      "source_id": "SRC005",
+      "source_name": "Lead SRE Statement",
+      "source_type": "Authenticated user",
+      "source_verified": true,
+      "source_reliability": 0.82,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.308261+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "backup",
+        "compliance",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M020",
+      "entity_id": "ENT-DB-PRIMARY",
+      "entity": "Postgres Primary",
+      "property": "engine_version",
+      "value": "PostgreSQL 16.3",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Postgres Primary runs PostgreSQL 16.3 in production.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-05-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.267265+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "postgres",
+        "database",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M019",
+      "entity_id": "ENT-DB-PRIMARY",
+      "entity": "Postgres Primary",
+      "property": "engine_version",
+      "value": "PostgreSQL 15.4",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Postgres Primary previously ran PostgreSQL 15.4 in production.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2025-06-01",
+      "valid_until": "2026-05-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.222529+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "postgres",
+        "database",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M018",
+      "entity_id": "ENT-SERVICE-Y",
+      "entity": "Service Y",
+      "property": "max_concurrency",
+      "value": "4",
+      "data_type": "number",
+      "context": {
+        "environment": "development"
+      },
+      "context_id": "CTX-45f93aee3534",
+      "raw_text": "Service Y runs with max_concurrency of 4 workers in development.",
+      "source_id": "SRC004",
+      "source_name": "Service Health Telemetry API",
+      "source_type": "Verified API",
+      "source_verified": true,
+      "source_reliability": 0.92,
+      "confidence": null,
+      "valid_from": "2026-04-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.181529+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "concurrency",
+        "dev",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M017",
+      "entity_id": "ENT-SERVICE-Y",
+      "entity": "Service Y",
+      "property": "max_concurrency",
+      "value": "32",
+      "data_type": "number",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Service Y runs with max_concurrency of 32 workers in production.",
+      "source_id": "SRC004",
+      "source_name": "Service Health Telemetry API",
+      "source_type": "Verified API",
+      "source_verified": true,
+      "source_reliability": 0.92,
+      "confidence": null,
+      "valid_from": "2026-04-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.140061+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "concurrency",
+        "workers",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M016",
+      "entity_id": "ENT-SERVICE-Y",
+      "entity": "Service Y",
+      "property": "queue_backend",
+      "value": "RabbitMQ",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Unverified chat message claims Service Y migrated to RabbitMQ in production.",
+      "source_id": "SRC006",
+      "source_name": "Legacy Slack Thread #infra-chat",
+      "source_type": "Unverified source",
+      "source_verified": false,
+      "source_reliability": 0.35,
+      "confidence": null,
+      "valid_from": "2026-09-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.097420+00:00",
+      "updated_at": null,
+      "status": "disputed",
+      "version": 1,
+      "tags": [
+        "queue",
+        "disputed",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M015",
+      "entity_id": "ENT-SERVICE-Y",
+      "entity": "Service Y",
+      "property": "queue_backend",
+      "value": "Redis 7.2",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Service Y uses Redis 7.2 as its production job queue backend.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-03-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.054218+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "redis",
+        "queue",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M014",
+      "entity_id": "ENT-APP-X",
+      "entity": "Application X",
+      "property": "release_cadence",
+      "value": "weekly",
+      "data_type": "string",
+      "context": {
+        "environment": "staging"
+      },
+      "context_id": "CTX-b3ddaf0777a3",
+      "raw_text": "Application X deploys to staging on a weekly cadence.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2026-02-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:05.014959+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "release",
+        "staging",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M013",
+      "entity_id": "ENT-APP-X",
+      "entity": "Application X",
+      "property": "tls_policy",
+      "value": "TLS 1.3 required",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Application X enforces TLS 1.3 for all production ingress endpoints.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.970960+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "security",
+        "tls",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M012",
+      "entity_id": "ENT-APP-X",
+      "entity": "Application X",
+      "property": "framework_version",
+      "value": "FastAPI 0.115.6",
+      "data_type": "string",
+      "context": {
+        "department": "engineering",
+        "environment": "production"
+      },
+      "context_id": "CTX-c45d8a6a1285",
+      "raw_text": "Application X uses FastAPI 0.115.6 in production engineering workloads.",
+      "source_id": "SRC002",
+      "source_name": "CI/CD Production Deployment Pipeline",
+      "source_type": "Deployment log",
+      "source_verified": true,
+      "source_reliability": 0.95,
+      "confidence": null,
+      "valid_from": "2026-07-15",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.924646+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "fastapi",
+        "framework",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M011",
+      "entity_id": "ENT-APP-X",
+      "entity": "Application X",
+      "property": "framework_version",
+      "value": "FastAPI 0.110.0",
+      "data_type": "string",
+      "context": {
+        "department": "engineering",
+        "environment": "production"
+      },
+      "context_id": "CTX-c45d8a6a1285",
+      "raw_text": "Application X previously ran FastAPI 0.110.0 in production.",
+      "source_id": "SRC002",
+      "source_name": "CI/CD Production Deployment Pipeline",
+      "source_type": "Deployment log",
+      "source_verified": true,
+      "source_reliability": 0.95,
+      "confidence": null,
+      "valid_from": "2026-01-10",
+      "valid_until": "2026-07-15",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.869905+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "fastapi",
+        "framework",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M010",
+      "entity_id": "ENT-SERVER-B",
+      "entity": "Server B",
+      "property": "region",
+      "value": "ap-south-1",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server B is hosted in region ap-south-1.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-01-15",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.830555+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "region",
+        "cloud",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M009",
+      "entity_id": "ENT-SERVER-B",
+      "entity": "Server B",
+      "property": "python_version",
+      "value": "3.11",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server B runs Python 3.11 in production for legacy batch workers.",
+      "source_id": "SRC004",
+      "source_name": "Service Health Telemetry API",
+      "source_type": "Verified API",
+      "source_verified": true,
+      "source_reliability": 0.92,
+      "confidence": null,
+      "valid_from": "2026-02-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.789500+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "python",
+        "batch",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M008",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "python_version",
+      "value": "3.13",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A is scheduled to upgrade to Python 3.13 in production on 2027-02-01.",
+      "source_id": "SRC003",
+      "source_name": "Engineering Architecture Wiki",
+      "source_type": "Internal documentation",
+      "source_verified": true,
+      "source_reliability": 0.85,
+      "confidence": null,
+      "valid_from": "2027-02-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.746009+00:00",
+      "updated_at": null,
+      "status": "scheduled",
+      "version": 1,
+      "tags": [
+        "python",
+        "roadmap",
+        "scheduled",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M007",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "memory_capacity_gb",
+      "value": "64",
+      "data_type": "number",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A has 64 GB RAM allocated in production.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.703674+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "hardware",
+        "ram",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M006",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "os_release",
+      "value": "Ubuntu 24.04 LTS",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A runs Ubuntu 24.04 LTS in production.",
+      "source_id": "SRC002",
+      "source_name": "CI/CD Production Deployment Pipeline",
+      "source_type": "Deployment log",
+      "source_verified": true,
+      "source_reliability": 0.95,
+      "confidence": null,
+      "valid_from": "2026-08-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.660014+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "os",
+        "ubuntu",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M005",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "os_release",
+      "value": "Ubuntu 22.04 LTS",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A ran Ubuntu 22.04 LTS in production prior to the Q3 OS upgrade.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2025-01-01",
+      "valid_until": "2026-08-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.615590+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "os",
+        "ubuntu",
+        "synthetic"
+      ],
+      "metadata": {
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M004",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "python_version",
+      "value": "3.11",
+      "data_type": "string",
+      "context": {
+        "environment": "development"
+      },
+      "context_id": "CTX-45f93aee3534",
+      "raw_text": "Server A uses Python 3.11 in development.",
+      "source_id": "SRC004",
+      "source_name": "Service Health Telemetry API",
+      "source_type": "Verified API",
+      "source_verified": true,
+      "source_reliability": 0.92,
+      "confidence": null,
+      "valid_from": "2026-03-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.574511+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 1,
+      "tags": [
+        "python",
+        "server",
+        "dev",
+        "synthetic"
+      ],
+      "metadata": {
+        "scenario": "core_demo",
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M003",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "python_version",
+      "value": "3.11",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "An unverified source claims Server A uses Python 3.11 in production.",
+      "source_id": "SRC006",
+      "source_name": "Legacy Slack Thread #infra-chat",
+      "source_type": "Unverified source",
+      "source_verified": false,
+      "source_reliability": 0.35,
+      "confidence": null,
+      "valid_from": "2026-06-15",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.533468+00:00",
+      "updated_at": null,
+      "status": "disputed",
+      "version": 1,
+      "tags": [
+        "python",
+        "server",
+        "disputed",
+        "synthetic"
+      ],
+      "metadata": {
+        "scenario": "core_demo",
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M002",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "python_version",
+      "value": "3.12",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A uses Python 3.12 in production.",
+      "source_id": "SRC002",
+      "source_name": "CI/CD Production Deployment Pipeline",
+      "source_type": "Deployment log",
+      "source_verified": true,
+      "source_reliability": 0.95,
+      "confidence": null,
+      "valid_from": "2026-06-01",
+      "valid_until": null,
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.493883+00:00",
+      "updated_at": null,
+      "status": "current",
+      "version": 2,
+      "tags": [
+        "python",
+        "server",
+        "runtime",
+        "synthetic"
+      ],
+      "metadata": {
+        "scenario": "core_demo",
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    },
+    {
+      "memory_id": "M001",
+      "entity_id": "ENT-SERVER-A",
+      "entity": "Server A",
+      "property": "python_version",
+      "value": "3.10",
+      "data_type": "string",
+      "context": {
+        "environment": "production"
+      },
+      "context_id": "CTX-4f7174e45388",
+      "raw_text": "Server A uses Python 3.10 in production.",
+      "source_id": "SRC001",
+      "source_name": "CMDB Infrastructure Registry",
+      "source_type": "Official database",
+      "source_verified": true,
+      "source_reliability": 0.98,
+      "confidence": null,
+      "valid_from": "2026-01-01",
+      "valid_until": "2026-06-01",
+      "event_time": null,
+      "temporal_expression": null,
+      "temporal_precision": null,
+      "assertion_type": null,
+      "previous_value": null,
+      "recorded_at": "2026-12-04T05:30:04.380886+00:00",
+      "updated_at": null,
+      "status": "historical",
+      "version": 1,
+      "tags": [
+        "python",
+        "server",
+        "runtime",
+        "synthetic"
+      ],
+      "metadata": {
+        "scenario": "core_demo",
+        "synthetic": true
+      },
+      "vector_status": "indexed",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "analysis_id": null
+    }
+  ],
+  "supersedes": [
+    {
+      "new_memory_id": "M002",
+      "old_memory_id": "M001"
+    },
+    {
+      "new_memory_id": "M006",
+      "old_memory_id": "M005"
+    },
+    {
+      "new_memory_id": "M012",
+      "old_memory_id": "M011"
+    },
+    {
+      "new_memory_id": "M020",
+      "old_memory_id": "M019"
+    },
+    {
+      "new_memory_id": "M024",
+      "old_memory_id": "M023"
+    },
+    {
+      "new_memory_id": "M029",
+      "old_memory_id": "M028"
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "CNF-002",
+      "existing_memory_id": "M015",
+      "incoming_memory_id": "M016",
+      "conflict_type": "contradiction",
+      "status": "under_review",
+      "description": "Unverified source reports Service Y moved to RabbitMQ in production while CMDB records Redis 7.2.",
+      "detected_at": "2026-12-04T05:30:05.697050+00:00",
+      "resolved_at": null,
+      "resolution": null,
+      "registration_mode": "manual",
+      "decision_id": null,
+      "recommended_action": null,
+      "recommended_resolution": null,
+      "resolution_action": null,
+      "actor": null,
+      "existing_memory": null,
+      "incoming_memory": null,
+      "evaluation": null
+    },
+    {
+      "conflict_id": "CNF-001",
+      "existing_memory_id": "M002",
+      "incoming_memory_id": "M003",
+      "conflict_type": "contradiction",
+      "status": "open",
+      "description": "Unverified Slack source claims Server A uses Python 3.11 in production, contradicting verified deployment log stating Python 3.12.",
+      "detected_at": "2026-12-04T05:30:05.653046+00:00",
+      "resolved_at": null,
+      "resolution": null,
+      "registration_mode": "manual",
+      "decision_id": null,
+      "recommended_action": null,
+      "recommended_resolution": null,
+      "resolution_action": null,
+      "actor": null,
+      "existing_memory": null,
+      "incoming_memory": null,
+      "evaluation": null
+    }
+  ],
+  "decisions": [],
+  "events": [
+    {
+      "event_id": "EVT-6D960864CDD9",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-APP-X",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Application X DEPENDS_ON Server A",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-APP-X",
+        "target_entity_id": "ENT-SERVER-A"
+      }
+    },
+    {
+      "event_id": "EVT-ED47FE7A9DC8",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-SERVICE-Y",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Service Y DEPENDS_ON Server A",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-SERVICE-Y",
+        "target_entity_id": "ENT-SERVER-A"
+      }
+    },
+    {
+      "event_id": "EVT-4C90B8F0FE9A",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-APP-X",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Application X DEPENDS_ON Postgres Primary",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-APP-X",
+        "target_entity_id": "ENT-DB-PRIMARY"
+      }
+    },
+    {
+      "event_id": "EVT-3BA2D4A12051",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-SERVICE-Y",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Service Y DEPENDS_ON Redis Cache",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-SERVICE-Y",
+        "target_entity_id": "ENT-REDIS-CACHE"
+      }
+    },
+    {
+      "event_id": "EVT-16D7AF26612B",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-APP-X",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Application X DEPENDS_ON Service Y",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-APP-X",
+        "target_entity_id": "ENT-SERVICE-Y"
+      }
+    },
+    {
+      "event_id": "EVT-88252744DB32",
+      "action": "RELATIONSHIP_CREATED",
+      "memory_id": "ENT-PROJECT-ATLAS",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Project Atlas DEPENDS_ON Application X",
+      "previous_status": null,
+      "new_status": null,
+      "previous_state": null,
+      "new_state": {
+        "relationship_type": "DEPENDS_ON",
+        "source_entity_id": "ENT-PROJECT-ATLAS",
+        "target_entity_id": "ENT-APP-X"
+      }
+    },
+    {
+      "event_id": "EVT-228A00945BFB",
+      "action": "CREATED",
+      "memory_id": "M001",
+      "timestamp": "2026-12-04T05:30:04.380886+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "python_version",
+        "status": "historical",
+        "value": "3.10"
+      }
+    },
+    {
+      "event_id": "EVT-D166ABAD5D23",
+      "action": "CREATED",
+      "memory_id": "M002",
+      "timestamp": "2026-12-04T05:30:04.493883+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "python_version",
+        "status": "current",
+        "value": "3.12"
+      }
+    },
+    {
+      "event_id": "EVT-4895DDF5501D",
+      "action": "CREATED",
+      "memory_id": "M003",
+      "timestamp": "2026-12-04T05:30:04.533468+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "disputed",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "python_version",
+        "status": "disputed",
+        "value": "3.11"
+      }
+    },
+    {
+      "event_id": "EVT-28C972D09C87",
+      "action": "CREATED",
+      "memory_id": "M004",
+      "timestamp": "2026-12-04T05:30:04.574511+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "python_version",
+        "status": "current",
+        "value": "3.11"
+      }
+    },
+    {
+      "event_id": "EVT-19A75C26FA48",
+      "action": "CREATED",
+      "memory_id": "M005",
+      "timestamp": "2026-12-04T05:30:04.615590+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "os_release",
+        "status": "historical",
+        "value": "Ubuntu 22.04 LTS"
+      }
+    },
+    {
+      "event_id": "EVT-94457DADC609",
+      "action": "CREATED",
+      "memory_id": "M006",
+      "timestamp": "2026-12-04T05:30:04.660014+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "os_release",
+        "status": "current",
+        "value": "Ubuntu 24.04 LTS"
+      }
+    },
+    {
+      "event_id": "EVT-E6FAF236ADEB",
+      "action": "CREATED",
+      "memory_id": "M007",
+      "timestamp": "2026-12-04T05:30:04.703674+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "memory_capacity_gb",
+        "status": "current",
+        "value": "64"
+      }
+    },
+    {
+      "event_id": "EVT-A86B22032930",
+      "action": "CREATED",
+      "memory_id": "M008",
+      "timestamp": "2026-12-04T05:30:04.746009+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "scheduled",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-A",
+        "property": "python_version",
+        "status": "scheduled",
+        "value": "3.13"
+      }
+    },
+    {
+      "event_id": "EVT-20D28835236A",
+      "action": "CREATED",
+      "memory_id": "M009",
+      "timestamp": "2026-12-04T05:30:04.789500+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-B",
+        "property": "python_version",
+        "status": "current",
+        "value": "3.11"
+      }
+    },
+    {
+      "event_id": "EVT-4DEF70D41BC9",
+      "action": "CREATED",
+      "memory_id": "M010",
+      "timestamp": "2026-12-04T05:30:04.830555+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVER-B",
+        "property": "region",
+        "status": "current",
+        "value": "ap-south-1"
+      }
+    },
+    {
+      "event_id": "EVT-DAA95220A9D5",
+      "action": "CREATED",
+      "memory_id": "M011",
+      "timestamp": "2026-12-04T05:30:04.869905+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-APP-X",
+        "property": "framework_version",
+        "status": "historical",
+        "value": "FastAPI 0.110.0"
+      }
+    },
+    {
+      "event_id": "EVT-DC89203CE6EA",
+      "action": "CREATED",
+      "memory_id": "M012",
+      "timestamp": "2026-12-04T05:30:04.924646+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-APP-X",
+        "property": "framework_version",
+        "status": "current",
+        "value": "FastAPI 0.115.6"
+      }
+    },
+    {
+      "event_id": "EVT-A82A4A448CC6",
+      "action": "CREATED",
+      "memory_id": "M013",
+      "timestamp": "2026-12-04T05:30:04.970960+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-APP-X",
+        "property": "tls_policy",
+        "status": "current",
+        "value": "TLS 1.3 required"
+      }
+    },
+    {
+      "event_id": "EVT-F36A7F491600",
+      "action": "CREATED",
+      "memory_id": "M014",
+      "timestamp": "2026-12-04T05:30:05.014959+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-APP-X",
+        "property": "release_cadence",
+        "status": "current",
+        "value": "weekly"
+      }
+    },
+    {
+      "event_id": "EVT-1941BF13DF99",
+      "action": "CREATED",
+      "memory_id": "M015",
+      "timestamp": "2026-12-04T05:30:05.054218+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVICE-Y",
+        "property": "queue_backend",
+        "status": "current",
+        "value": "Redis 7.2"
+      }
+    },
+    {
+      "event_id": "EVT-AF883DA11455",
+      "action": "CREATED",
+      "memory_id": "M016",
+      "timestamp": "2026-12-04T05:30:05.097420+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "disputed",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVICE-Y",
+        "property": "queue_backend",
+        "status": "disputed",
+        "value": "RabbitMQ"
+      }
+    },
+    {
+      "event_id": "EVT-668D8340AEB8",
+      "action": "CREATED",
+      "memory_id": "M017",
+      "timestamp": "2026-12-04T05:30:05.140061+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVICE-Y",
+        "property": "max_concurrency",
+        "status": "current",
+        "value": "32"
+      }
+    },
+    {
+      "event_id": "EVT-9B1515B11CB1",
+      "action": "CREATED",
+      "memory_id": "M018",
+      "timestamp": "2026-12-04T05:30:05.181529+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-SERVICE-Y",
+        "property": "max_concurrency",
+        "status": "current",
+        "value": "4"
+      }
+    },
+    {
+      "event_id": "EVT-DDBA34DDFF4B",
+      "action": "CREATED",
+      "memory_id": "M019",
+      "timestamp": "2026-12-04T05:30:05.222529+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-DB-PRIMARY",
+        "property": "engine_version",
+        "status": "historical",
+        "value": "PostgreSQL 15.4"
+      }
+    },
+    {
+      "event_id": "EVT-2D5BEF71AC45",
+      "action": "CREATED",
+      "memory_id": "M020",
+      "timestamp": "2026-12-04T05:30:05.267265+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-DB-PRIMARY",
+        "property": "engine_version",
+        "status": "current",
+        "value": "PostgreSQL 16.3"
+      }
+    },
+    {
+      "event_id": "EVT-31528E9A7BEE",
+      "action": "CREATED",
+      "memory_id": "M021",
+      "timestamp": "2026-12-04T05:30:05.308261+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-DB-PRIMARY",
+        "property": "backup_retention_days",
+        "status": "current",
+        "value": "30"
+      }
+    },
+    {
+      "event_id": "EVT-BF3CBAAEAC40",
+      "action": "CREATED",
+      "memory_id": "M022",
+      "timestamp": "2026-12-04T05:30:05.348330+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-REDIS-CACHE",
+        "property": "eviction_policy",
+        "status": "current",
+        "value": "allkeys-lru"
+      }
+    },
+    {
+      "event_id": "EVT-D88F20133B76",
+      "action": "CREATED",
+      "memory_id": "M023",
+      "timestamp": "2026-12-04T05:30:05.387719+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-ALICE",
+        "property": "role",
+        "status": "historical",
+        "value": "Senior Backend Engineer"
+      }
+    },
+    {
+      "event_id": "EVT-B779C7F642E9",
+      "action": "CREATED",
+      "memory_id": "M024",
+      "timestamp": "2026-12-04T05:30:05.426768+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-ALICE",
+        "property": "role",
+        "status": "current",
+        "value": "Staff Platform Architect"
+      }
+    },
+    {
+      "event_id": "EVT-C2A76F5D15F1",
+      "action": "CREATED",
+      "memory_id": "M025",
+      "timestamp": "2026-12-04T05:30:05.467001+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-MARCUS",
+        "property": "role",
+        "status": "current",
+        "value": "Lead Site Reliability Engineer"
+      }
+    },
+    {
+      "event_id": "EVT-CAA72D9D23DD",
+      "action": "CREATED",
+      "memory_id": "M026",
+      "timestamp": "2026-12-04T05:30:05.504880+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "pending_review",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-MARCUS",
+        "property": "oncall_rotation",
+        "status": "pending_review",
+        "value": "Primary Tier-1"
+      }
+    },
+    {
+      "event_id": "EVT-B49B437794BD",
+      "action": "CREATED",
+      "memory_id": "M027",
+      "timestamp": "2026-12-04T05:30:05.544230+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-PRIYA",
+        "property": "role",
+        "status": "current",
+        "value": "AI Platform Engineering Manager"
+      }
+    },
+    {
+      "event_id": "EVT-DFE5202652CE",
+      "action": "CREATED",
+      "memory_id": "M028",
+      "timestamp": "2026-12-04T05:30:05.580458+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "historical",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-PROJECT-ATLAS",
+        "property": "lifecycle_stage",
+        "status": "historical",
+        "value": "beta"
+      }
+    },
+    {
+      "event_id": "EVT-A65DCEEDA277",
+      "action": "CREATED",
+      "memory_id": "M029",
+      "timestamp": "2026-12-04T05:30:05.616096+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "current",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-PROJECT-ATLAS",
+        "property": "lifecycle_stage",
+        "status": "current",
+        "value": "general_availability"
+      }
+    },
+    {
+      "event_id": "EVT-ABF9B5055CFB",
+      "action": "CREATED",
+      "memory_id": "M030",
+      "timestamp": "2026-12-04T05:30:05.652047+00:00",
+      "reason": "Seeded into isolated backup verification stack",
+      "previous_status": null,
+      "new_status": "archived",
+      "previous_state": null,
+      "new_state": {
+        "entity_id": "ENT-PROJECT-ATLAS",
+        "property": "legacy_endpoint",
+        "status": "archived",
+        "value": "/v0/memory/legacy"
+      }
+    },
+    {
+      "event_id": "EVT-1232516B8E07",
+      "action": "CONFLICT_REGISTERED",
+      "memory_id": "M003",
+      "timestamp": "2026-12-04T05:30:05.653046+00:00",
+      "reason": "Unverified Slack source claims Server A uses Python 3.11 in production, contradicting verified deployment log stating Python 3.12.",
+      "previous_status": "disputed",
+      "new_status": "disputed",
+      "previous_state": {
+        "status": "disputed"
+      },
+      "new_state": {
+        "conflict_id": "CNF-001",
+        "contradicts": "M002",
+        "status": "disputed"
+      }
+    },
+    {
+      "event_id": "EVT-6FCD80FA9214",
+      "action": "CONFLICT_REGISTERED",
+      "memory_id": "M016",
+      "timestamp": "2026-12-04T05:30:05.697050+00:00",
+      "reason": "Unverified source reports Service Y moved to RabbitMQ in production while CMDB records Redis 7.2.",
+      "previous_status": "disputed",
+      "new_status": "disputed",
+      "previous_state": {
+        "status": "disputed"
+      },
+      "new_state": {
+        "conflict_id": "CNF-002",
+        "contradicts": "M015",
+        "status": "disputed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "run_id": "P7-DEC-2026-12-04T03:43:43",
+  "executed_at": "2026-12-04T03:43:43.796139+00:00",
+  "total_context_cases": 35,
+  "context_classification_accuracy": 1.0,
+  "context_state_integrity_accuracy": 1.0,
+  "false_contradiction_across_contexts_count": 0,
+  "provenance_metrics": {
+    "independent_merge_avg_confidence": 0.908,
+    "same_source_repeat_avg_confidence": 0.765,
+    "weak_rejected_claim_avg_confidence": 0.4036,
+    "corroboration_exceeds_same_source_repeat": true,
+    "authoritative_exceeds_weak_rejected": true,
+    "heuristic_disclaimer": "Heuristic evidence strength scores from configured source policy; not calibrated probabilities."
+  }
+}

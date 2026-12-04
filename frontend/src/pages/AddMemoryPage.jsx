@@ -19,6 +19,7 @@ import FactDecisionPanel from '../components/FactDecisionPanel';
 import MemoryStatusBadge from '../components/MemoryStatusBadge';
 import PageHeader from '../components/PageHeader';
 import RelatedMemoryComparison from '../components/RelatedMemoryComparison';
+import { useToast } from '../components/common/ToastContext';
 import {
   analyzeMemory,
   confirmMemoryAnalysis,
@@ -459,7 +460,7 @@ export default function AddMemoryPage({ systemState }) {
         badge={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Phase 3 AI Ingestion
+            AI Extraction &amp; Reasoning
           </span>
         }
         actions={
@@ -583,6 +584,47 @@ export default function AddMemoryPage({ systemState }) {
       )}
 
       {mode === 'ai' ? (
+        <div className="space-y-4">
+          {/* Phase 6 Three-Stage Ingestion Workflow Stepper */}
+          <div className="grid grid-cols-1 gap-2 rounded-xl border border-[#253247] bg-[#111d30] p-3 text-xs sm:grid-cols-3">
+            {[
+              {
+                num: 1,
+                label: 'Stage 1: Natural-Language Input',
+                active: !analysisPreview && !confirmResult,
+                done: Boolean(analysisPreview || confirmResult),
+              },
+              {
+                num: 2,
+                label: 'Stage 2: Reasoning & Conflict Preview',
+                active: Boolean(analysisPreview && !confirmResult),
+                done: Boolean(confirmResult),
+              },
+              {
+                num: 3,
+                label: 'Stage 3: Confirmation & Sync',
+                active: Boolean(confirmResult),
+                done: Boolean(confirmResult),
+              },
+            ].map((st) => (
+              <div
+                key={st.num}
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${
+                  st.active
+                    ? 'border-cyan-500/45 bg-cyan-500/12 text-cyan-200'
+                    : st.done
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-[#253247] bg-[#080f1e]/60 text-slate-400'
+                }`}
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 font-mono text-[11px] font-semibold">
+                  {st.num}
+                </span>
+                <span className="truncate font-medium">{st.label}</span>
+              </div>
+            ))}
+          </div>
+
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
           {/* LEFT: Natural-Language Input */}
           <form
@@ -807,18 +849,34 @@ export default function AddMemoryPage({ systemState }) {
                     </div>
                   ))}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
+                  {confirmResult.stored_memories[0] && (
+                    <>
+                      <Link
+                        to={`/explorer?memory_id=${encodeURIComponent(confirmResult.stored_memories[0].memory_id)}`}
+                        className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-cyan-500/40"
+                      >
+                        Inspect in Explorer
+                      </Link>
+                      <Link
+                        to={`/graph?entity_id=${encodeURIComponent(confirmResult.stored_memories[0].entity_id || '')}`}
+                        className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-cyan-300"
+                      >
+                        Inspect in Graph
+                      </Link>
+                      <Link
+                        to={`/timeline?entity_id=${encodeURIComponent(confirmResult.stored_memories[0].entity_id || '')}`}
+                        className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-blue-300"
+                      >
+                        View Timeline
+                      </Link>
+                    </>
+                  )}
                   <Link
-                    to="/explorer"
-                    className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-cyan-500/40"
+                    to="/decisions"
+                    className="rounded-lg border border-purple-500/30 bg-purple-500/10 px-3 py-1.5 text-purple-300"
                   >
-                    Open Memory Explorer
-                  </Link>
-                  <Link
-                    to="/graph"
-                    className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-cyan-300"
-                  >
-                    Inspect Memory Graph
+                    Audit Decisions
                   </Link>
                 </div>
               </div>
@@ -1141,6 +1199,7 @@ export default function AddMemoryPage({ systemState }) {
               </div>
             )}
           </section>
+        </div>
         </div>
       ) : (
         /* MANUAL STRUCTURED ENTRY MODE (Phase 2 Preserved) */

@@ -80,6 +80,19 @@ class Neo4jDatabase:
         parsed = urlparse(self._uri)
         return parsed.hostname or self._uri
 
+    def _redaction_secrets(self) -> list[str]:
+        """Collect credentials, full URIs, and remote hostnames to mask in error strings."""
+        candidates: list[str] = []
+        for item in (self._password, self._uri):
+            if item:
+                candidates.append(item)
+        if self._uri:
+            parsed = urlparse(self._uri)
+            for host_part in (parsed.netloc, parsed.hostname):
+                if host_part and host_part not in candidates:
+                    candidates.append(host_part)
+        return candidates
+
     def initialize(self) -> None:
         """Create the Neo4j driver if credentials are configured."""
         if not self.is_configured:
@@ -108,8 +121,7 @@ class Neo4jDatabase:
             )
         except (Neo4jConfigurationError, ValueError, Exception) as exc:
             self._driver = None
-            secrets = [s for s in (self._password, self._uri) if s]
-            self._init_error = sanitize_error_message(str(exc), secrets=secrets)
+            self._init_error = sanitize_error_message(str(exc), secrets=self._redaction_secrets())
             logger.warning(
                 "Neo4j driver initialization failed",
                 extra={"service": "neo4j", "error": self._init_error},
@@ -156,7 +168,7 @@ class Neo4jDatabase:
         **kwargs: Any,
     ) -> T:
         """Execute a read unit of work inside a managed Neo4j read transaction."""
-        secrets = [s for s in (self._password,) if s]
+        secrets = self._redaction_secrets()
         try:
             with self.session() as db_session:
                 return db_session.execute_read(work, *args, **kwargs)
@@ -180,7 +192,7 @@ class Neo4jDatabase:
         **kwargs: Any,
     ) -> T:
         """Execute a write unit of work inside an atomic Neo4j write transaction."""
-        secrets = [s for s in (self._password,) if s]
+        secrets = self._redaction_secrets()
         try:
             with self.session() as db_session:
                 return db_session.execute_write(work, *args, **kwargs)
@@ -216,7 +228,7 @@ class Neo4jDatabase:
                 error="Set NEO4J_URI, NEO4J_USERNAME, and NEO4J_PASSWORD in backend/.env.",
             )
 
-        secrets = [s for s in (self._password,) if s]
+        secrets = self._redaction_secrets()
         safe_details = {"host": self._safe_host_label(), "database": self._database or "default"}
 
         if self._driver is None:

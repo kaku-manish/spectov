@@ -58,6 +58,59 @@ async def get_health(request: Request) -> HealthResponse:
     )
 
 
+@router.get("/settings/runtime")
+async def get_runtime_settings(request: Request) -> dict[str, Any]:
+    """Return read-only non-sensitive runtime configuration and policy parameters."""
+    settings: Settings = request.app.state.settings
+    emb_service: EmbeddingService | None = getattr(
+        request.app.state, "embedding_service", None
+    )
+    return {
+        "app_name": settings.app_name,
+        "app_version": settings.app_version,
+        "environment": settings.app_env,
+        "phase": settings.app_phase,
+        "gemini_model": settings.gemini_model,
+        "gemini_configured": bool(settings.gemini_api_key),
+        "neo4j_configured": bool(settings.neo4j_uri and settings.neo4j_password),
+        "embedding_model": settings.embedding_model,
+        "embedding_device": settings.embedding_device,
+        "embedding_dimension": emb_service.dimension if emb_service else 384,
+        "timezone": settings.app_timezone,
+        "semantic_top_k": settings.semantic_top_k,
+        "semantic_related_threshold": settings.semantic_related_threshold,
+        "semantic_strong_threshold": settings.semantic_strong_threshold,
+        "max_extraction_input_chars": settings.max_extraction_input_chars,
+        "max_extracted_facts": settings.max_extracted_facts,
+        "reasoning_policy": {
+            "policy_version": settings.reasoning_policy_version,
+            "reasoning_enabled": settings.reasoning_enabled,
+            "auto_apply_decisions": settings.auto_apply_decisions,
+            "confidence_high_threshold": settings.confidence_high_threshold,
+            "confidence_medium_threshold": settings.confidence_medium_threshold,
+            "dependency_max_depth": settings.dependency_max_depth,
+        },
+        "retrieval_policy": {
+            "query_top_k": settings.query_top_k,
+            "max_context_memories": settings.max_context_memories,
+            "max_conversation_messages": settings.max_conversation_messages,
+            "retrieval_graph_max_depth": settings.retrieval_graph_max_depth,
+            "query_timeout_seconds": settings.query_timeout_seconds,
+            "answer_generation_enabled": settings.answer_generation_enabled,
+            "retrieval_trace_enabled": settings.retrieval_trace_enabled,
+            "allow_general_knowledge_fallback": settings.allow_general_knowledge_fallback,
+            "ranking_weights": {
+                "semantic": settings.rank_semantic_weight,
+                "entity": settings.rank_entity_weight,
+                "property": settings.rank_property_weight,
+                "context": settings.rank_context_weight,
+                "temporal": settings.rank_temporal_weight,
+                "evidence": settings.rank_evidence_weight,
+            },
+        },
+    }
+
+
 @router.get("/status/gemini", response_model=ServiceStatusResponse)
 async def get_gemini_status(
     request: Request,

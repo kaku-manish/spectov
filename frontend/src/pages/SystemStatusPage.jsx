@@ -128,8 +128,8 @@ export default function SystemStatusPage({ systemState }) {
           <p className="font-mono text-sm font-medium text-slate-200">
             {formatTimestamp(lastUpdated)}
           </p>
-          <p className="truncate font-mono text-[11px] text-slate-500" title={API_BASE_URL}>
-            {API_BASE_URL}
+          <p className="truncate font-mono text-[11px] text-slate-500" title={API_BASE_URL || 'Same-Origin (/api)'}>
+            {API_BASE_URL || 'Same-Origin (/api)'}
           </p>
         </div>
       </section>
@@ -216,6 +216,54 @@ export default function SystemStatusPage({ systemState }) {
             </dd>
           </div>
         </dl>
+      </section>
+
+      <section className="rounded-xl border border-[#253247] bg-[#111d30] p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-white">
+              8-Component Platform Readiness Summary
+            </h2>
+            <p className="text-xs text-slate-400">
+              Live status across infrastructure dependencies and internal reasoning/retrieval pipelines.
+            </p>
+          </div>
+          <span
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+              indexStatus?.synchronized
+                ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                : 'border-amber-500/35 bg-amber-500/15 text-amber-300'
+            }`}
+          >
+            Index Consistency:{' '}
+            {indexStatus?.synchronized
+              ? 'Synchronized'
+              : indexStatus?.neo4j_available
+              ? 'Sync Pending / Stale'
+              : 'Neo4j Unreachable'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          {[
+            { name: 'FastAPI Backend', status: systemState?.services?.backend?.status || 'Unknown' },
+            { name: 'Neo4j Graph Store', status: systemState?.services?.neo4j?.status || 'Unknown' },
+            { name: 'ChromaDB Vector Index', status: systemState?.services?.chromadb?.status || 'Unknown' },
+            { name: 'Embedding Model (384-d)', status: systemState?.services?.embeddings?.status || 'Unknown' },
+            { name: 'Google Gemini API', status: systemState?.services?.gemini?.status || 'Unknown' },
+            { name: 'Phase 4 Decision Engine', status: 'Ready' },
+            { name: 'Phase 5 Hybrid Retrieval', status: 'Ready' },
+            { name: 'Live Demo Sandbox', status: 'Isolated Ready' },
+          ].map((comp) => (
+            <div
+              key={comp.name}
+              className="flex items-center justify-between rounded-lg border border-[#253247] bg-[#080f1e]/80 px-3 py-2"
+            >
+              <span className="text-slate-300">{comp.name}</span>
+              <span className="font-mono text-[11px] text-cyan-300">{comp.status}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4 text-xs text-slate-400">

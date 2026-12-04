@@ -98,9 +98,21 @@ class ChromaDatabase:
             )
 
     def close(self) -> None:
-        """Release local references to ChromaDB client and collection cleanly."""
+        """Release local references to ChromaDB client, collection, and underlying SQLite handles."""
+        client = self._client
         self._collection = None
         self._client = None
+        if client is not None:
+            try:
+                system = getattr(client, "_system", None)
+                if system is not None and hasattr(system, "stop"):
+                    system.stop()
+                ident = getattr(client, "_identifier", None)
+                from chromadb.api.client import SharedSystemClient
+                if ident and ident in getattr(SharedSystemClient, "_identifier_to_system", {}):
+                    SharedSystemClient._identifier_to_system.pop(ident, None)
+            except Exception:
+                pass
 
     def ensure_collection(self) -> Any | None:
         """Ensure PersistentClient and memory_embeddings collection are ready."""
