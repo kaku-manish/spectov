@@ -14,18 +14,18 @@ const SCREENSHOT_DIR = path.resolve(
 );
 
 const ALL_ROUTES = [
-  { path: '/', titleMatch: /Dashboard|MemoryMesh/i },
-  { path: '/ask', titleMatch: /Ask MemoryMesh/i },
-  { path: '/add-memory', titleMatch: /Add Memory/i },
-  { path: '/explorer', titleMatch: /Memory Explorer/i },
-  { path: '/graph', titleMatch: /Memory Graph/i },
-  { path: '/conflicts', titleMatch: /Conflict Center/i },
-  { path: '/timeline', titleMatch: /Memory Timeline/i },
-  { path: '/decisions', titleMatch: /Decision History/i },
-  { path: '/demo', titleMatch: /Live Demo Lab/i },
-  { path: '/evaluation', titleMatch: /Evaluation/i },
-  { path: '/status', titleMatch: /System Status/i },
-  { path: '/settings', titleMatch: /Settings|Runtime Configuration/i },
+  { path: '/', slug: 'dashboard', titleMatch: /Dashboard|MemoryMesh/i },
+  { path: '/ask', slug: 'ask', titleMatch: /Ask MemoryMesh/i },
+  { path: '/add-memory', slug: 'add_memory', titleMatch: /Add Memory/i },
+  { path: '/explorer', slug: 'explorer', titleMatch: /Memory Explorer/i },
+  { path: '/graph', slug: 'graph', titleMatch: /Memory Graph/i },
+  { path: '/conflicts', slug: 'conflicts', titleMatch: /Conflict Center/i },
+  { path: '/timeline', slug: 'timeline', titleMatch: /Memory Timeline/i },
+  { path: '/decisions', slug: 'decisions', titleMatch: /Decision History/i },
+  { path: '/demo', slug: 'demo_lab', titleMatch: /Live Demo Lab/i },
+  { path: '/evaluation', slug: 'evaluation', titleMatch: /Evaluation/i },
+  { path: '/status', slug: 'status', titleMatch: /System Status/i },
+  { path: '/settings', slug: 'settings', titleMatch: /Settings|Runtime Configuration/i },
 ];
 
 const VIEWPORTS = [
@@ -62,17 +62,86 @@ async function run() {
     });
     page.on('pageerror', (err) => pageErrors.push(String(err)));
 
-    // 1. All 12 routes render cleanly
+    // 1. All 12 routes render cleanly in Neural Atlas design system & capture screenshots
+    let designTelemetry = null;
     for (const r of ALL_ROUTES) {
       await page.goto(`${FRONTEND_URL}${r.path}`, { waitUntil: 'domcontentloaded' });
       await page.locator('h1, h2').first().waitFor({ timeout: 10000 });
-      await page.waitForTimeout(250);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(450);
       const bodyText = await page.locator('body').innerText();
       if (!r.titleMatch.test(bodyText)) {
         throw new Error(`Route ${r.path} missing expected heading (${r.titleMatch})`);
       }
-      console.log(`[ROUTE OK] ${r.path}`);
+
+      const audit = await page.evaluate(async () => {
+        await Promise.all([
+          document.fonts.load('700 16px "Space Grotesk"'),
+          document.fonts.load('400 16px "Plus Jakarta Sans"'),
+          document.fonts.load('400 14px "JetBrains Mono"'),
+        ]);
+        const bodyStyle = getComputedStyle(document.body);
+        const h1 = document.querySelector('h1');
+        const h1Style = h1 ? getComputedStyle(h1) : null;
+        const monoEl = document.querySelector('.font-mono, code');
+        const monoStyle = monoEl ? getComputedStyle(monoEl) : null;
+        const header = document.querySelector('header');
+        const legacySidebar = document.querySelector('aside nav');
+        return {
+          hasDarkHtmlClass: document.documentElement.classList.contains('dark'),
+          bodyBg: bodyStyle.backgroundColor,
+          bodyColor: bodyStyle.color,
+          bodyFont: bodyStyle.fontFamily,
+          h1Font: h1Style ? h1Style.fontFamily : '',
+          monoFont: monoStyle ? monoStyle.fontFamily : '',
+          hasHeaderNav: Boolean(header),
+          hasLegacySidebarNav: Boolean(legacySidebar),
+          fontsLoaded: {
+            spaceGrotesk700: document.fonts.check('700 16px "Space Grotesk"'),
+            plusJakarta400: document.fonts.check('400 16px "Plus Jakarta Sans"'),
+            jetbrainsMono400: document.fonts.check('400 14px "JetBrains Mono"'),
+          },
+          fontFacesCount: document.fonts.size,
+        };
+      });
+
+      if (audit.hasDarkHtmlClass) {
+        throw new Error(`Legacy html.dark class found on ${r.path}`);
+      }
+      if (audit.bodyBg !== 'rgb(247, 247, 242)') {
+        throw new Error(`Unexpected body background on ${r.path}: ${audit.bodyBg}`);
+      }
+      if (audit.bodyColor !== 'rgb(32, 36, 32)') {
+        throw new Error(`Unexpected body color on ${r.path}: ${audit.bodyColor}`);
+      }
+      if (!audit.hasHeaderNav || audit.hasLegacySidebarNav) {
+        throw new Error(
+          `Contextual top navigation check failed on ${r.path}: header=${audit.hasHeaderNav}, legacySidebar=${audit.hasLegacySidebarNav}`
+        );
+      }
+      if (
+        !audit.fontsLoaded.spaceGrotesk700 ||
+        !audit.fontsLoaded.plusJakarta400 ||
+        !audit.fontsLoaded.jetbrainsMono400 ||
+        !audit.bodyFont.toLowerCase().includes('plus jakarta sans') ||
+        (audit.h1Font && !audit.h1Font.toLowerCase().includes('space grotesk')) ||
+        (audit.monoFont && !audit.monoFont.toLowerCase().includes('jetbrains mono'))
+      ) {
+        throw new Error(
+          `Neural Atlas fonts missing/inactive on ${r.path}: ${JSON.stringify(audit)}`
+        );
+      }
+      if (!designTelemetry) {
+        designTelemetry = audit;
+      }
+
+      await page.screenshot({
+        path: path.join(SCREENSHOT_DIR, `after_${r.slug}.png`),
+        fullPage: true,
+      });
+      console.log(`[ROUTE OK] ${r.path} -> after_${r.slug}.png`);
     }
+    console.log(`[DESIGN TELEMETRY] ${JSON.stringify(designTelemetry)}`);
 
     // 2. Dashboard interactive Refresh & live backend phase check
     await page.goto(`${FRONTEND_URL}/`, { waitUntil: 'domcontentloaded' });
@@ -80,6 +149,7 @@ async function run() {
     await page.getByRole('button', { name: /Refresh/i }).first().click();
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'phase8_dashboard.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'after_dashboard.png'), fullPage: true });
 
     // 3. System Status: trigger "Test All Connections" & inspect dependency statuses
     await page.goto(`${FRONTEND_URL}/status`, { waitUntil: 'domcontentloaded' });
@@ -87,6 +157,7 @@ async function run() {
     await page.getByRole('button', { name: /Test All Connections|Checking Connections/i }).click();
     await page.waitForTimeout(1000);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'phase8_status.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'after_status.png'), fullPage: true });
     console.log('[STATUS OK] Diagnostics tested & rendered');
 
     // 4. Settings: verify read-only policy metadata without secrets
@@ -133,10 +204,18 @@ async function run() {
     await page.getByLabel('Ask MemoryMesh question input').fill('What Python version does Server A use?');
     console.log('[ASK OK] Question input & temporal override controls verified');
 
-    // 6. Evaluation: Verify Phase 7 measured charts, slice filters, JSON/CSV/Markdown exports
+    // 6. Evaluation: Verify Phase 7 measured charts, slice filters, JSON/CSV/Markdown exports, and Neural Atlas palette
     await page.goto(`${FRONTEND_URL}/evaluation`, { waitUntil: 'domcontentloaded' });
     await page.locator('h1, h2').first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(500);
+    const chartFills = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('svg path, svg rect'))
+        .map((el) => (el.getAttribute('fill') || '').toLowerCase())
+        .filter(Boolean)
+    );
+    if (chartFills.includes('#22d3ee') || chartFills.includes('#a855f7')) {
+      throw new Error('Legacy cyan/purple chart colors detected on /evaluation');
+    }
     await page.getByLabel('Split Filter').selectOption('held_out');
     await page.waitForTimeout(200);
     await page.getByLabel('Split Filter').selectOption('all');
@@ -148,6 +227,7 @@ async function run() {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'phase8_evaluation.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'after_evaluation.png'), fullPage: true });
 
     // 7. Live Demo Lab: all 8 guided steps + unseen multi-domain Add Fact + unseen Ask Sandbox + tabs + Reset
     await page.goto(`${FRONTEND_URL}/demo`, { waitUntil: 'domcontentloaded' });
@@ -205,6 +285,7 @@ async function run() {
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'phase8_demo_lab.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'after_demo_lab.png'), fullPage: true });
     console.log('[DEMO LAB OK] 8 guided steps + unseen multi-domain Add & Ask + tabs verified');
 
     await page.getByRole('button', { name: /Reset Demo Session/i }).click();
@@ -215,7 +296,7 @@ async function run() {
     // 8. Responsive viewports check across key interactive pages
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const route of ['/', '/ask', '/demo', '/evaluation']) {
+      for (const route of ['/', '/ask', '/add-memory', '/graph', '/demo', '/evaluation', '/status', '/settings']) {
         await page.goto(`${FRONTEND_URL}${route}`, { waitUntil: 'domcontentloaded' });
         await page.waitForTimeout(250);
         const overflow = await page.evaluate(

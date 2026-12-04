@@ -22,24 +22,24 @@ export default function Drawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-black/65 backdrop-blur-xs"
+      className="fixed inset-0 z-40 flex justify-end bg-[#202420]/45 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <aside
-        className={`relative z-10 flex h-full w-full ${widthClass} flex-col border-l border-[#253247] bg-[#0d1628] shadow-2xl`}
+        className={`relative z-10 flex h-full w-full ${widthClass} flex-col border-l-2 border-[#202420] bg-[#F7F7F2] shadow-2xl`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#253247] px-6 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#202420]/15 bg-white px-6 py-4">
           <div className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-white">{title}</h2>
-            {subtitle && <p className="mt-0.5 truncate text-xs text-slate-400">{subtitle}</p>}
+            <h2 className="truncate font-heading text-base font-bold text-[#202420]">{title}</h2>
+            {subtitle && <p className="mt-0.5 truncate text-xs text-[#5C635C]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-[#172438] hover:text-white"
+            className="rounded-lg border border-[#202420]/15 bg-[#F7F7F2] p-1.5 text-[#4C524C] hover:bg-[#D5F24B] hover:text-[#202420]"
             aria-label="Close details drawer"
           >
             <X className="h-4 w-4" aria-hidden="true" />

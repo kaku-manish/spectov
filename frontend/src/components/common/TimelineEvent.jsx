@@ -17,54 +17,54 @@ export default function TimelineEvent({
     <div className="relative pl-7 pb-6">
       {!isLast && (
         <span
-          className="absolute left-[9px] top-4 bottom-0 w-0.5 bg-[#253247]"
+          className="absolute left-[9px] top-4 bottom-0 w-0.5 bg-[#202420]/15"
           aria-hidden="true"
         />
       )}
       <span
-        className={`absolute left-0 top-1.5 h-5 w-5 rounded-full border-2 border-[#080f1e] ${
+        className={`absolute left-0 top-1.5 h-5 w-5 rounded-full border-2 border-[#F7F7F2] ${
           memory.status === 'current'
-            ? 'bg-emerald-400'
+            ? 'bg-[#D5F24B] ring-1 ring-[#202420]'
             : memory.status === 'disputed'
-            ? 'bg-amber-400'
+            ? 'bg-[#E76F51]'
             : isCorrectedFalse
-            ? 'bg-rose-400'
-            : 'bg-blue-400'
+            ? 'bg-[#C84A2A]'
+            : 'bg-[#625BF6]'
         }`}
         aria-hidden="true"
       />
 
-      <div className="rounded-xl border border-[#253247] bg-[#111d30] p-4">
+      <div className="atlas-card p-4 transition-all hover:border-[#202420]/35">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-cyan-300">{memory.memory_id}</span>
+              <span className="font-mono text-xs font-bold text-[#625BF6]">{memory.memory_id}</span>
               <MemoryStatusBadge status={memory.status} size="sm" />
               {isCorrectedFalse ? (
-                <span className="rounded-full border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 text-[11px] font-medium text-rose-300">
+                <span className="rounded-full border border-[#E76F51]/45 bg-[#E76F51]/14 px-2 py-0.5 text-[11px] font-semibold text-[#9F361C]">
                   Corrected False Claim
                 </span>
               ) : memory.status === 'historical' ? (
-                <span className="rounded-full border border-blue-500/35 bg-blue-500/15 px-2 py-0.5 text-[11px] font-medium text-blue-300">
+                <span className="rounded-full border border-[#625BF6]/35 bg-[#625BF6]/10 px-2 py-0.5 text-[11px] font-semibold text-[#3F37C9]">
                   Valid Historical Fact
                 </span>
               ) : null}
               {memory.temporal_precision && memory.temporal_precision !== 'none' && (
-                <span className="rounded bg-[#172438] px-2 py-0.5 text-[11px] text-slate-300">
+                <span className="rounded-md border border-[#202420]/15 bg-[#EFEFE8] px-2 py-0.5 font-mono text-[10px] text-[#4C524C]">
                   precision: {memory.temporal_precision}
                 </span>
               )}
             </div>
-            <p className="text-sm font-medium text-white">
-              <span className="text-slate-400">{memory.property}:</span> {memory.value}
+            <p className="font-heading text-sm font-bold text-[#202420]">
+              <span className="font-medium text-[#5C635C]">{memory.property}:</span> {memory.value}
             </p>
           </div>
           <ConfidenceIndicator score={memory.confidence} compact />
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-          <span className="inline-flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[#4C524C]">
+          <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+            <Calendar className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
             <span>
               Valid: {memory.valid_from || 'Unspecified start'} →{' '}
               {memory.valid_until || (memory.status === 'current' ? 'Present' : 'Closed')}
@@ -79,7 +79,7 @@ export default function TimelineEvent({
             <button
               type="button"
               onClick={() => onInspect(memory)}
-              className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+              className="ml-auto inline-flex items-center gap-1 rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B]"
             >
               <span>Inspect</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

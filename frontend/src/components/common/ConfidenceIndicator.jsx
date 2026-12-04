@@ -1,17 +1,17 @@
 const BAND_STYLES = {
   high: {
-    bar: 'bg-emerald-400',
-    text: 'text-emerald-300',
+    bar: 'bg-[#625BF6]',
+    text: 'text-[#3F37C9]',
     label: 'High',
   },
   medium: {
-    bar: 'bg-amber-400',
-    text: 'text-amber-300',
+    bar: 'bg-[#D97706]',
+    text: 'text-[#92400E]',
     label: 'Medium',
   },
   low: {
-    bar: 'bg-rose-400',
-    text: 'text-rose-300',
+    bar: 'bg-[#E76F51]',
+    text: 'text-[#9F361C]',
     label: 'Low',
   },
 };
@@ -23,7 +23,7 @@ export default function ConfidenceIndicator({
   compact = false,
 }) {
   if (score === null || score === undefined || Number.isNaN(Number(score))) {
-    return <span className="text-xs text-slate-500">Unscored</span>;
+    return <span className="font-mono text-xs text-[#6C726B]">Unscored</span>;
   }
 
   const numeric = Math.max(0, Math.min(1, Number(score)));
@@ -33,12 +33,12 @@ export default function ConfidenceIndicator({
 
   return (
     <div className={`inline-flex items-center gap-2 ${compact ? 'min-w-[84px]' : 'min-w-[116px]'}`}>
-      <span className={`font-mono text-xs font-semibold ${style.text}`}>
+      <span className={`font-mono text-xs font-bold ${style.text}`}>
         {numeric.toFixed(2)}
       </span>
       {showBar && (
         <div
-          className="h-1.5 w-14 overflow-hidden rounded-full bg-slate-800"
+          className="h-2 w-14 overflow-hidden rounded-full border border-[#202420]/15 bg-[#EFEFE8]"
           role="progressbar"
           aria-valuenow={Math.round(numeric * 100)}
           aria-valuemin={0}
@@ -52,7 +52,7 @@ export default function ConfidenceIndicator({
         </div>
       )}
       {!compact && (
-        <span className="text-[11px] capitalize text-slate-400">({style.label})</span>
+        <span className="text-[11px] font-medium capitalize text-[#5C635C]">({style.label})</span>
       )}
     </div>
   );

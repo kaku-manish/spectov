@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import ConfidenceBreakdown from '../components/ConfidenceBreakdown';
-import MemoryStatusBadge from '../components/MemoryStatusBadge';
 import ConfirmationDialog from '../components/common/ConfirmationDialog';
 import DecisionBadge from '../components/common/DecisionBadge';
 import ErrorState from '../components/common/ErrorState';
@@ -46,20 +45,28 @@ function buildFlowLayout(graph) {
   const nodes = rawNodes.slice(0, 80).map((node, index) => {
     const col = index % 4;
     const row = Math.floor(index / 4);
-    const borderColor =
-      node.node_type === 'Entity'
-        ? '#22d3ee'
-        : node.node_type === 'Conflict'
-        ? '#f59e0b'
-        : node.node_type === 'MemoryDecision'
-        ? '#a855f7'
-        : node.status === 'current'
-        ? '#22c55e'
-        : node.status === 'historical'
-        ? '#3b82f6'
-        : node.status === 'disputed'
-        ? '#f59e0b'
-        : '#64748b';
+    const isEntity = node.node_type === 'Entity';
+    const isConflict = node.node_type === 'Conflict' || node.status === 'disputed';
+    const isDecision = node.node_type === 'MemoryDecision';
+    const isCurrent = node.status === 'current';
+
+    const bg = isEntity
+      ? '#202420'
+      : isConflict
+      ? '#FDF0EC'
+      : isDecision
+      ? '#EEF0FF'
+      : isCurrent
+      ? '#F4FBE0'
+      : '#FFFFFF';
+    const color = isEntity ? '#F7F7F2' : '#202420';
+    const borderColor = isConflict
+      ? '#E76F51'
+      : isDecision || node.status === 'historical'
+      ? '#625BF6'
+      : isCurrent || isEntity
+      ? '#202420'
+      : '#717871';
 
     return {
       id: node.id,
@@ -68,13 +75,16 @@ function buildFlowLayout(graph) {
         label: `${node.node_type}: ${node.label}`,
       },
       style: {
-        background: '#111d30',
-        color: '#f1f5f9',
+        background: bg,
+        color,
         border: `1.5px solid ${borderColor}`,
         borderRadius: 10,
         fontSize: 11,
+        fontWeight: 600,
+        fontFamily: 'JetBrains Mono',
         padding: '8px 10px',
-        width: 210,
+        width: 215,
+        boxShadow: '2px 2px 0px rgba(32, 36, 32, 0.14)',
       },
     };
   });
@@ -91,15 +101,16 @@ function buildFlowLayout(graph) {
       style: {
         stroke:
           e.relationship_type === 'CONTRADICTS'
-            ? '#ef4444'
+            ? '#E76F51'
             : e.relationship_type === 'SUPERSEDES'
-            ? '#3b82f6'
+            ? '#625BF6'
             : e.relationship_type === 'DEPENDS_ON'
-            ? '#a855f7'
-            : '#475569',
-        strokeWidth: 1.5,
+            ? '#3F37C9'
+            : '#5C635C',
+        strokeWidth: 1.8,
       },
-      labelStyle: { fill: '#94a3b8', fontSize: 10 },
+      labelStyle: { fill: '#202420', fontSize: 10, fontWeight: 700 },
+      labelBgStyle: { fill: '#FFFFFF', fillOpacity: 0.9 },
     }));
 
   return { nodes, edges };
@@ -120,7 +131,6 @@ export default function LiveDemoPage() {
   const [lastAskResult, setLastAskResult] = useState(null);
   const [completedStepNums, setCompletedStepNums] = useState([]);
 
-  // Custom sandbox controls
   const [customMode, setCustomMode] = useState('ingest');
   const [customInput, setCustomInput] = useState('');
   const [customSourceId, setCustomSourceId] = useState('DEMO-SRC-DEPLOY');
@@ -354,8 +364,8 @@ export default function LiveDemoPage() {
         title="Interactive Live Demo Lab"
         subtitle="Walk through end-to-end extraction, Phase 4 conflict reasoning, temporal versioning, and grounded QA in a strictly isolated per-session namespace."
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/15 px-3 py-1 text-xs font-medium text-cyan-200">
-            <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#202420] bg-[#D5F24B] px-3 py-1 font-mono text-xs font-bold text-[#202420]">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Isolated Session: {session?.session_id}
           </span>
         }
@@ -363,7 +373,7 @@ export default function LiveDemoPage() {
           <button
             type="button"
             onClick={() => setResetOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2 text-xs font-medium text-amber-200 hover:bg-amber-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E76F51] bg-[#E76F51]/12 px-4 py-2 text-xs font-bold text-[#9F361C] hover:bg-[#E76F51] hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset Demo Session</span>
@@ -371,70 +381,67 @@ export default function LiveDemoPage() {
         }
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/25 bg-[#0d1c2e] px-4 py-2.5 text-xs text-cyan-100">
+      <div className="atlas-card flex flex-wrap items-center justify-between gap-2 border-[#625BF6]/35 bg-[#EEF0FF] px-4 py-3 text-xs text-[#202420]">
         <span className="flex items-center gap-2">
-          <FlaskConical className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+          <FlaskConical className="h-4 w-4 shrink-0 text-[#625BF6]" aria-hidden="true" />
           <span>
             <strong>Isolation Guaranteed:</strong> This sandbox uses temporary in-memory graph state
             + an isolated ChromaDB namespace. Resetting clears ONLY this demo session — real Neo4j
             and primary ChromaDB memories remain completely untouched.
           </span>
         </span>
-        <span className="font-mono text-[11px] text-cyan-300">
+        <span className="rounded-md border border-[#202420]/20 bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#625BF6]">
           Steps Completed: {completedStepNums.length} / {session?.guided_steps?.length || 8}
         </span>
       </div>
 
       {error && <ErrorState title="Demo action error" message={error} />}
 
-      {/* Live Demo Session Telemetry Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Memories</p>
-          <p className="mt-1 font-mono text-xl font-bold text-white">
+        <div className="atlas-card p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">Memories</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#202420]">
             {session?.counts?.total_memories ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Current Active</p>
-          <p className="mt-1 font-mono text-xl font-bold text-emerald-400">
+        <div className="atlas-card bg-[#F4FBE0] p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#202420]">Current Active</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#202420]">
             {session?.counts?.current_memories ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Historical</p>
-          <p className="mt-1 font-mono text-xl font-bold text-blue-400">
+        <div className="atlas-card p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">Historical</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#625BF6]">
             {session?.counts?.historical_memories ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Open Conflicts</p>
-          <p className="mt-1 font-mono text-xl font-bold text-amber-400">
+        <div className="atlas-card bg-[#FDF0EC] p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#9F361C]">Open Conflicts</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#E76F51]">
             {session?.counts?.open_conflicts ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Decisions</p>
-          <p className="mt-1 font-mono text-xl font-bold text-purple-400">
+        <div className="atlas-card p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">Decisions</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#625BF6]">
             {session?.counts?.total_decisions ?? 0}
           </p>
         </div>
-        <div className="rounded-xl border border-[#253247] bg-[#111d30] p-3.5">
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">Sources</p>
-          <p className="mt-1 font-mono text-xl font-bold text-cyan-300">
+        <div className="atlas-card p-3.5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">Sources</p>
+          <p className="mt-1 font-heading text-xl font-bold text-[#202420]">
             {session?.sources?.length ?? 0}
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* LEFT COLUMN: 8-Step Guided Scenario & Custom Interactive Controls */}
         <div className="space-y-4 xl:col-span-5">
-          {/* Pending Analysis Preview & Confirmation */}
           {pendingAnalyze?.preview && (
-            <div className="rounded-2xl border border-cyan-500/45 bg-[#0d1c2e] p-4 space-y-3 shadow-lg shadow-cyan-500/10">
+            <div className="atlas-card-tactile space-y-3 border-[#625BF6] bg-white p-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#625BF6]">
                   Stage 2 Reasoning Preview ({pendingAnalyze.extraction_mode})
                 </h3>
                 {pendingAnalyze.preview.decisions?.[0]?.recommended_action && (
@@ -448,21 +455,21 @@ export default function LiveDemoPage() {
               {(pendingAnalyze.preview.extracted_facts || []).map((f) => (
                 <div
                   key={f.fact_id}
-                  className="rounded-xl border border-[#253247] bg-[#080f1e]/90 p-3 text-xs space-y-1"
+                  className="space-y-1 rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3 text-xs"
                 >
-                  <p className="font-semibold text-white">
-                    {f.entity} · <span className="text-cyan-300">{f.property}</span> ={' '}
-                    <span className="text-emerald-300">{f.value}</span>
+                  <p className="font-heading font-bold text-[#202420]">
+                    {f.entity} · <span className="text-[#625BF6]">{f.property}</span> ={' '}
+                    <span className="font-mono">{f.value}</span>
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="font-mono text-[11px] text-[#5C635C]">
                     Context: {JSON.stringify(f.context || {})} · Effective: {f.valid_from || 'Now'}
                   </p>
                 </div>
               ))}
 
               {pendingAnalyze.preview.decisions?.[0] && (
-                <div className="space-y-2 rounded-xl border border-[#253247] bg-[#111d30] p-3 text-xs">
-                  <p className="text-slate-200">
+                <div className="space-y-2 rounded-xl border border-[#202420]/12 bg-[#EFEFE8] p-3 text-xs">
+                  <p className="text-[#202420]">
                     {pendingAnalyze.preview.decisions[0].explanation}
                   </p>
                   {pendingAnalyze.preview.decisions[0].confidence && (
@@ -481,7 +488,7 @@ export default function LiveDemoPage() {
                     setPendingAnalyze(null);
                     setPendingStepSpec(null);
                   }}
-                  className="rounded-lg border border-[#253247] px-3 py-1.5 text-xs text-slate-300 hover:text-white"
+                  className="rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-1.5 text-xs font-semibold text-[#202420] hover:bg-[#EFEFE8]"
                 >
                   Cancel
                 </button>
@@ -489,7 +496,7 @@ export default function LiveDemoPage() {
                   type="button"
                   disabled={Boolean(busyStep)}
                   onClick={handleConfirmPending}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+                  className="atlas-pill-lime inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-bold disabled:opacity-50"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Confirm &amp; Apply</span>
@@ -498,13 +505,13 @@ export default function LiveDemoPage() {
             </div>
           )}
 
-          <div className="rounded-2xl border border-[#253247] bg-[#111d30] p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-white">Guided 8-Step Walkthrough</h2>
-            <p className="text-xs text-slate-400">
+          <div className="atlas-card space-y-3 p-4">
+            <h2 className="font-heading text-sm font-bold text-[#202420]">Guided 8-Step Walkthrough</h2>
+            <p className="text-xs text-[#5C635C]">
               Each step invokes real extraction, reasoning, and retrieval services without hardcoded outcomes.
             </p>
 
-            <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+            <div className="max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
               {(session?.guided_steps || []).map((step) => {
                 const isDone = completedStepNums.includes(step.step_number);
                 const isAnalyzingThis =
@@ -516,33 +523,35 @@ export default function LiveDemoPage() {
                     key={step.step_number}
                     className={`rounded-xl border p-3.5 transition-colors ${
                       isAnalyzingThis
-                        ? 'border-cyan-500/60 bg-cyan-500/10'
+                        ? 'border-[#625BF6] bg-[#EEF0FF]'
                         : isDone
-                        ? 'border-emerald-500/35 bg-[#0d1f1e]/50'
-                        : 'border-[#253247] bg-[#080f1e]/80'
+                        ? 'border-[#202420]/30 bg-[#F4FBE0]'
+                        : 'border-[#202420]/15 bg-[#F7F7F2]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-semibold text-white">{step.title}</span>
+                          <span className="font-heading text-xs font-bold text-[#202420]">
+                            {step.title}
+                          </span>
                           {isDone && (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#202420]" aria-hidden="true" />
                           )}
                         </div>
-                        <p className="mt-1 font-mono text-[11px] text-cyan-200">
+                        <p className="mt-1 font-mono text-[11px] font-medium text-[#625BF6]">
                           “{step.statement_or_question}”
                         </p>
                       </div>
-                      <span className="shrink-0 rounded border border-[#253247] bg-[#111d30] px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="shrink-0 rounded-md border border-[#202420]/20 bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#202420]">
                         {step.expected_label}
                       </span>
                     </div>
 
-                    <p className="mt-1.5 text-[11px] text-slate-400">{step.explanation}</p>
+                    <p className="mt-1.5 text-[11px] text-[#4C524C]">{step.explanation}</p>
 
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-[10px] font-medium text-[#5C635C]">
                         {step.recommended_source_label || 'Hybrid Query Engine'}
                       </span>
 
@@ -551,7 +560,7 @@ export default function LiveDemoPage() {
                           type="button"
                           disabled={Boolean(busyStep)}
                           onClick={() => handleAnalyzeStep(step)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-medium text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#202420] bg-[#D5F24B] px-3 py-1 text-[11px] font-bold text-[#202420] hover:bg-[#C8E933] disabled:opacity-50"
                         >
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
                           <span>{isBusy ? 'Analyzing...' : 'Analyze Step'}</span>
@@ -561,7 +570,7 @@ export default function LiveDemoPage() {
                           type="button"
                           disabled={Boolean(busyStep)}
                           onClick={() => handleAskStep(step)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-purple-500/40 bg-purple-500/15 px-3 py-1 text-[11px] font-medium text-purple-200 hover:bg-purple-500/25 disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#202420] bg-[#625BF6] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#524BE5] disabled:opacity-50"
                         >
                           <HelpCircle className="h-3 w-3" aria-hidden="true" />
                           <span>{isBusy ? 'Retrieving...' : 'Ask Step'}</span>
@@ -574,19 +583,20 @@ export default function LiveDemoPage() {
             </div>
           </div>
 
-          {/* Custom Free-Form Input */}
           <form
             onSubmit={handleCustomSubmit}
-            className="rounded-2xl border border-[#253247] bg-[#111d30] p-4 space-y-3"
+            className="atlas-card space-y-3 p-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-white">Custom Sandbox Input</h3>
-              <div className="flex rounded-lg border border-[#253247] bg-[#080f1e] p-0.5 text-[11px]">
+              <h3 className="font-heading text-xs font-bold text-[#202420]">Custom Sandbox Input</h3>
+              <div className="flex rounded-xl border border-[#202420]/15 bg-[#EFEFE8] p-0.5 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setCustomMode('ingest')}
-                  className={`rounded-md px-2.5 py-1 ${
-                    customMode === 'ingest' ? 'bg-cyan-500/20 text-cyan-200' : 'text-slate-400'
+                  className={`rounded-lg px-2.5 py-1 ${
+                    customMode === 'ingest'
+                      ? 'bg-[#D5F24B] text-[#202420] shadow-xs'
+                      : 'text-[#5C635C]'
                   }`}
                 >
                   Add Fact
@@ -594,8 +604,10 @@ export default function LiveDemoPage() {
                 <button
                   type="button"
                   onClick={() => setCustomMode('ask')}
-                  className={`rounded-md px-2.5 py-1 ${
-                    customMode === 'ask' ? 'bg-purple-500/20 text-purple-200' : 'text-slate-400'
+                  className={`rounded-lg px-2.5 py-1 ${
+                    customMode === 'ask'
+                      ? 'bg-[#625BF6] text-white shadow-xs'
+                      : 'text-[#5C635C]'
                   }`}
                 >
                   Ask Sandbox
@@ -608,7 +620,7 @@ export default function LiveDemoPage() {
                 value={customSourceId}
                 onChange={(e) => setCustomSourceId(e.target.value)}
                 aria-label="Custom sandbox source"
-                className="w-full rounded-lg border border-[#253247] bg-[#080f1e] px-3 py-1.5 text-xs text-slate-200"
+                className="w-full rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-2 text-xs text-[#202420]"
               >
                 {(session?.sources || []).map((s) => (
                   <option key={s.source_id} value={s.source_id}>
@@ -628,12 +640,12 @@ export default function LiveDemoPage() {
                     ? 'e.g., Server Demo uses PostgreSQL 16 in production.'
                     : 'Ask any question about the demo graph...'
                 }
-                className="flex-1 rounded-lg border border-[#253247] bg-[#080f1e] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-2 text-xs text-[#202420] placeholder:text-[#6C726B] focus:border-[#625BF6] focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={Boolean(busyStep) || !customInput.trim()}
-                className="rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-cyan-500 disabled:opacity-50"
+                className="atlas-pill-lime rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-50"
               >
                 Run
               </button>
@@ -641,25 +653,24 @@ export default function LiveDemoPage() {
           </form>
         </div>
 
-        {/* RIGHT COLUMN: Live Answer + Live Reactive Graph, Timeline, Decisions, Trace */}
         <div className="space-y-4 xl:col-span-7">
           {lastAskResult?.answer_response && (
-            <div className="rounded-2xl border border-purple-500/35 bg-[#111d30] p-5 space-y-3">
+            <div className="atlas-card-tactile space-y-3 border-[#625BF6] bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="font-heading text-sm font-bold text-[#202420]">
                   Grounded Answer Output ({lastAskResult.answer_response.answer_mode})
                 </h2>
-                <span className="rounded bg-[#172438] px-2 py-0.5 font-mono text-[11px] text-purple-200">
+                <span className="rounded-md border border-[#625BF6]/30 bg-[#EEF0FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#3F37C9]">
                   intent: {lastAskResult.answer_response.intent}
                 </span>
               </div>
-              <p className="rounded-xl border border-[#253247] bg-[#080f1e] p-3.5 text-xs leading-relaxed text-slate-100">
+              <p className="rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3.5 text-xs leading-relaxed text-[#202420]">
                 {lastAskResult.answer_response.answer}
               </p>
 
               {lastAskResult.answer_response.conflict_notes?.length > 0 && (
-                <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-200">
-                  <p className="font-semibold">Detected Conflict Disclosure:</p>
+                <div className="rounded-xl border border-[#E76F51]/45 bg-[#FDF0EC] p-3 text-xs text-[#8C2D15]">
+                  <p className="font-bold">Detected Conflict Disclosure:</p>
                   <ul className="mt-1 list-disc pl-4">
                     {lastAskResult.answer_response.conflict_notes.map((n, i) => (
                       <li key={i}>{n}</li>
@@ -670,7 +681,7 @@ export default function LiveDemoPage() {
 
               {lastAskResult.answer_response.selected_memories?.length > 0 && (
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
                     Cited Supporting Evidence ({lastAskResult.answer_response.selected_memories.length})
                   </p>
                   <div className="grid grid-cols-1 gap-2">
@@ -683,9 +694,8 @@ export default function LiveDemoPage() {
             </div>
           )}
 
-          {/* Reactive Inspection Tabs */}
-          <div className="rounded-2xl border border-[#253247] bg-[#111d30] p-4 space-y-4">
-            <div className="flex flex-wrap gap-1.5 border-b border-[#253247] pb-3">
+          <div className="atlas-card space-y-4 p-4">
+            <div className="flex flex-wrap gap-1.5 border-b border-[#202420]/12 pb-3">
               {[
                 { id: 'graph', label: `Live Graph (${flowData.nodes.length} nodes)` },
                 {
@@ -702,10 +712,10 @@ export default function LiveDemoPage() {
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
                     activeTab === t.id
-                      ? 'border border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-                      : 'text-slate-400 hover:bg-[#172438] hover:text-white'
+                      ? 'border border-[#202420] bg-[#D5F24B] text-[#202420]'
+                      : 'border border-transparent text-[#5C635C] hover:bg-[#EFEFE8] hover:text-[#202420]'
                   }`}
                 >
                   {t.label}
@@ -716,19 +726,19 @@ export default function LiveDemoPage() {
             {activeTab === 'graph' && (
               <div className="space-y-3">
                 <GraphLegend />
-                <div className="h-[420px] w-full overflow-hidden rounded-xl border border-[#253247] bg-[#080f1e]">
+                <div className="h-[420px] w-full overflow-hidden rounded-xl border border-[#202420]/20 bg-[#FFFFFF]">
                   {flowData.nodes.length === 0 ? (
-                    <div className="flex h-full items-center justify-center text-xs text-slate-400">
+                    <div className="flex h-full items-center justify-center text-xs font-medium text-[#5C635C]">
                       Run Step 1 on the left to watch entities, memories, and decisions appear live.
                     </div>
                   ) : (
                     <ReactFlow nodes={flowData.nodes} edges={flowData.edges} fitView>
-                      <Background color="#1e2d45" gap={18} />
+                      <Background color="rgba(32, 36, 32, 0.16)" gap={18} />
                       <Controls />
                       <MiniMap
-                        style={{ background: '#0d1628' }}
-                        nodeColor="#22d3ee"
-                        maskColor="rgba(8, 15, 30, 0.7)"
+                        style={{ background: '#EFEFE8', border: '1px solid #202420' }}
+                        nodeColor="#625BF6"
+                        maskColor="rgba(247, 247, 242, 0.72)"
                       />
                     </ReactFlow>
                   )}
@@ -739,7 +749,7 @@ export default function LiveDemoPage() {
             {activeTab === 'timeline' && (
               <div className="max-h-[460px] overflow-y-auto pr-1">
                 {!session?.timeline?.entries?.length ? (
-                  <p className="py-10 text-center text-xs text-slate-400">
+                  <p className="py-10 text-center text-xs text-[#5C635C]">
                     No timeline entries yet in this demo session.
                   </p>
                 ) : (
@@ -755,53 +765,53 @@ export default function LiveDemoPage() {
             )}
 
             {activeTab === 'decisions' && (
-              <div className="space-y-4 max-h-[460px] overflow-y-auto pr-1 text-xs">
+              <div className="max-h-[460px] space-y-4 overflow-y-auto pr-1 text-xs">
                 {session?.conflicts?.length > 0 && (
                   <div className="space-y-2">
-                    <p className="font-semibold text-amber-300">
+                    <p className="font-heading font-bold text-[#9F361C]">
                       Open Conflicts ({session.conflicts.length})
                     </p>
                     {session.conflicts.map((cf) => (
                       <div
                         key={cf.conflict_id}
-                        className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 space-y-1"
+                        className="space-y-1 rounded-xl border border-[#E76F51]/45 bg-[#FDF0EC] p-3"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-amber-200">{cf.conflict_id}</span>
-                          <span className="rounded bg-[#080f1e] px-2 py-0.5 text-[10px] uppercase text-amber-300">
+                          <span className="font-mono font-bold text-[#9F361C]">{cf.conflict_id}</span>
+                          <span className="rounded border border-[#E76F51]/40 bg-white px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#9F361C]">
                             {cf.status} · {cf.conflict_type}
                           </span>
                         </div>
-                        <p className="text-slate-200">{cf.reason}</p>
+                        <p className="text-[#202420]">{cf.reason}</p>
                       </div>
                     ))}
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <p className="font-semibold text-slate-200">
+                  <p className="font-heading font-bold text-[#202420]">
                     Phase 4 Decisions ({session?.decisions?.length || 0})
                   </p>
                   {(session?.decisions || []).length === 0 ? (
-                    <p className="text-slate-400">No decisions executed yet.</p>
+                    <p className="text-[#5C635C]">No decisions executed yet.</p>
                   ) : (
                     session.decisions.map((dec) => (
                       <div
                         key={dec.decision_id}
-                        className="rounded-xl border border-[#253247] bg-[#080f1e]/80 p-3 space-y-1.5"
+                        className="space-y-1.5 rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <DecisionBadge action={dec.selected_action || dec.recommended_action} size="sm" />
-                            <span className="font-mono text-[11px] text-slate-400">
+                            <span className="font-mono text-[11px] font-medium text-[#4C524C]">
                               {dec.conflict_type}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="font-mono text-[11px] font-semibold text-[#625BF6]">
                             score {dec.confidence?.confidence_score?.toFixed(2) ?? '—'}
                           </span>
                         </div>
-                        <p className="text-slate-300">{dec.explanation}</p>
+                        <p className="text-[#3A3F3A]">{dec.explanation}</p>
                       </div>
                     ))
                   )}
@@ -810,27 +820,27 @@ export default function LiveDemoPage() {
             )}
 
             {activeTab === 'trace' && (
-              <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1 text-xs">
+              <div className="max-h-[460px] space-y-2 overflow-y-auto pr-1 text-xs">
                 {(session?.step_history || []).length === 0 ? (
-                  <p className="py-10 text-center text-slate-400">
+                  <p className="py-10 text-center text-xs text-[#5C635C]">
                     Execute any guided step or custom input to view live execution trace events.
                   </p>
                 ) : (
                   [...session.step_history].reverse().map((ev) => (
                     <div
                       key={ev.action_id}
-                      className="rounded-xl border border-[#253247] bg-[#080f1e]/80 p-3"
+                      className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] text-cyan-300">
+                        <span className="font-mono text-[11px] font-bold text-[#625BF6]">
                           {ev.step_number ? `Step ${ev.step_number}` : 'Custom'} · {ev.action_kind}
                         </span>
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[10px] text-[#5C635C]">
                           {formatDateTime(ev.timestamp)}
                         </span>
                       </div>
-                      <p className="mt-1 text-slate-200">{ev.input_text}</p>
-                      <p className="mt-1 text-[11px] text-emerald-300">
+                      <p className="mt-1 font-medium text-[#202420]">{ev.input_text}</p>
+                      <p className="mt-1 font-mono text-[11px] text-[#15803D]">
                         Actual Outcome: {ev.actual_outcome}
                       </p>
                     </div>

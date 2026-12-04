@@ -1,20 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0B1224"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#1E293B" stroke-width="2"/>
-  <path d="M18 22L32 14L46 22V42L32 50L18 42V22Z" stroke="url(#grad)" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M18 22L32 32L46 22M32 32V50" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-  <circle cx="32" cy="14" r="3.5" fill="#22D3EE"/>
-  <circle cx="18" cy="22" r="3.5" fill="#3B82F6"/>
-  <circle cx="46" cy="22" r="3.5" fill="#8B5CF6"/>
-  <circle cx="32" cy="32" r="4" fill="#22D3EE"/>
-  <circle cx="18" cy="42" r="3.5" fill="#3B82F6"/>
-  <circle cx="46" cy="42" r="3.5" fill="#8B5CF6"/>
-  <circle cx="32" cy="50" r="3.5" fill="#38BDF8"/>
-  <defs>
-    <linearGradient id="grad" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE"/>
-      <stop offset="0.5" stop-color="#3B82F6"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
-    </linearGradient>
-  </defs>
+  <rect width="64" height="64" rx="16" fill="#202420"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#D5F24B" stroke-width="2.5"/>
+  <path d="M18 22L32 14L46 22V42L32 50L18 42V22Z" stroke="#D5F24B" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 22L32 32L46 22M32 32V50" stroke="#625BF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="14" r="3.5" fill="#D5F24B"/>
+  <circle cx="18" cy="22" r="3.5" fill="#F7F7F2"/>
+  <circle cx="46" cy="22" r="3.5" fill="#625BF6"/>
+  <circle cx="32" cy="32" r="4.5" fill="#D5F24B"/>
+  <circle cx="18" cy="42" r="3.5" fill="#625BF6"/>
+  <circle cx="46" cy="42" r="3.5" fill="#E76F51"/>
+  <circle cx="32" cy="50" r="3.5" fill="#F7F7F2"/>
 </svg>

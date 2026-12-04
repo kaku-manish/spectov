@@ -25,7 +25,7 @@ flowchart LR
 - **Phase 5 — Context-Aware Retrieval and Ask MemoryMesh:** 14-intent query understanding, dual-path Neo4j + ChromaDB hybrid retrieval, temporal `[valid_from, valid_until)` interval reconstruction, context scoping & disambiguation, conflict-aware eligibility filtering, 6-factor explainable ranking, citation-verified Gemini answer synthesis with safe abstention, isolated multi-turn sessions (`ConversationService`), full `AskMemoryMeshPage` UI + `CitationEvidenceModal`, and Baseline RAG comparison (`evaluate_phase5.py`).
 - **Phase 6 — Frontend Completion, Interactive Demo Lab & Optimization:** Unified dark enterprise design system (`#080F1E`/`#111D30`), 15 reusable UI primitives & toast notifications, 4 grouped navigation sections across 12 routes, Recharts analytics dashboards, sortable Memory Explorer table, relationship-filtered Memory Graph + `GraphLegend`, `/decisions` ledger, isolated `/demo` Live Demo Lab (8 guided steps + custom sandbox + session-only reset), `/evaluation` Baseline RAG comparison charts, and read-only `/settings` runtime view.
 - **Phase 7 — Integration Testing, Benchmarking & Performance Evaluation:** Disjoint `60/20/20` evaluation datasets (`220` ingestion/decision scenarios, `120` retrieval/QA queries over `350` memories, `12` security vectors), 6-step ablation & fair Baseline Vector RAG comparison (`+94.17 pp` deterministic / `+90.0 pp` live Gemini), scalability (`100`–`2,500` records) & concurrent HTTP load (`0.0%` errors across `160` requests), fault recovery, and complete Phase 7 evaluation reports.
-- **Phase 8 — Final Deployment, Persistence & Hackathon Submission (Current):** Local-first Docker + Nginx manifests (`docker-compose.yml` with explicit `local-neo4j` fallback profile), one-command Windows PowerShell lifecycle (`scripts/setup.ps1`, `start.ps1`, `health-check.ps1`, `start-demo.ps1`, `stop.ps1`), safe graph/vector backup & isolated restore CLI (`backup_restore.py`), repository/history secret scan (`security_secret_scan.py`), **`132 / 132` passing pytest tests** (including Task 2 `FLAG` vs. `DISPUTE` regression tests), interactive Playwright verification across all `12` routes & `5` viewports, and complete hackathon submission documentation.
+- **Phase 8 — Final Deployment, Neural Atlas UI Transformation & Hackathon Submission (Current):** Full **Neural Atlas** frontend redesign (`#F7F7F2` Porcelain White canvas, `#D5F24B` Electric Lime actions, `#202420` Obsidian typography, `#625BF6` Royal Indigo AI highlights, `#E76F51` Burnt Orange contradictions, bundled `Space Grotesk` / `Plus Jakarta Sans` / `JetBrains Mono` typography, and two-tier contextual `TopNavbar` replacing the permanent left sidebar across all `12` routes), local-first Docker + Nginx manifests (`docker-compose.yml` with explicit `local-neo4j` fallback profile), one-command Windows PowerShell lifecycle (`scripts/setup.ps1`, `start.ps1`, `health-check.ps1`, `start-demo.ps1`, `stop.ps1`), safe graph/vector backup & isolated restore CLI (`backup_restore.py`), repository/history secret scan (`security_secret_scan.py`), **`132 / 132` passing pytest tests**, Playwright 12-route visual & 5-viewport E2E verification, and complete hackathon submission documentation.
 
 > **Scope & Operational Boundary Note (Phase 5):** `Ask MemoryMesh` QA (`POST /api/query` and `/api/conversations/{id}/messages`) is strictly **read-only** on factual knowledge graph storage (`allow_general_knowledge_fallback=false`), enforces citation validation against retrieved evidence IDs, and requires an active reachable Neo4j instance to serve live graph-backed answers.
 
@@ -51,15 +51,17 @@ flowchart LR
 | `pytest` | `9.2.0` | Automated unit, integration & evaluation test suite |
 
 ### Frontend (Node.js `v24.16.0` / npm `11.6.2`)
-| Package | Verified Version | Purpose |
+| Package | Verified Version (`frontend/package.json`) | Purpose |
 | --- | --- | --- |
-| `react` / `react-dom` | `19.3.1` | UI runtime |
-| `vite` | `6.4.6` | Frontend build tool & dev server |
-| `tailwindcss` / `@tailwindcss/vite` | `4.3.5` | Dark navy & charcoal utility-first styling |
-| `react-router-dom` | `7.18.7` | Client-side routing across all 9 sidebar pages |
-| `axios` | `1.21.1` | HTTP API client |
-| `lucide-react` | `0.475.0` | Icon library |
-| `@xyflow/react` | `13.0.3` | Interactive React Flow knowledge graph viewer |
+| `react` / `react-dom` | `^19.0.0` | UI runtime |
+| `vite` | `^6.1.0` | Frontend build tool & dev server |
+| `tailwindcss` / `@tailwindcss/vite` | `^4.0.0` | Neural Atlas Porcelain (`#F7F7F2`), Obsidian (`#202420`), Electric Lime (`#D5F24B`), Royal Indigo (`#625BF6`), Burnt Orange (`#E76F51`) styling |
+| `@fontsource/space-grotesk`, `plus-jakarta-sans`, `jetbrains-mono` | `^5.3.0` | Bundled local Neural Atlas headings, body & monospace fonts |
+| `react-router-dom` | `^7.1.5` | Client-side routing across all `12` contextual top-bar routes |
+| `axios` | `^1.7.9` | HTTP API client |
+| `lucide-react` | `^0.475.0` | Icon library |
+| `recharts` | `^3.11.3` | Benchmark & analytics data visualizations |
+| `@xyflow/react` | `^13.0.3` | Interactive React Flow knowledge graph viewer |
 
 ---
 
@@ -400,7 +402,7 @@ cd d:\spectov
 cd d:\spectov
 .\backend\.venv\Scripts\pytest.exe -c backend\pytest.ini backend\tests -v --tb=short
 ```
-Latest post-edit execution: **`132 passed` (`0` failed, `0` skipped) in `247.78s` (`0:04:07`)**.
+Latest post-edit execution: **`132 passed` (`0` failed, `0` skipped) in `216.65s` (`0:03:36`)**.
 
 ### Reproducible Phase 7 Benchmark Pipeline
 ```powershell
@@ -417,7 +419,7 @@ Key verified Phase 7 results ([phase7_summary.json](file:///d:/spectov/evaluatio
 - **8-Class Decision Engine & State Integrity (`N=220`):** `100.0%` overall and `held_out` (`44/44`) classification accuracy, `100.0%` post-apply graph/vector integrity, `0` unsafe replaces.
 - **Retrieval & 6-Step Ablation (`N=120` Queries / `350` Memories):** `MRR = 1.000`, `Recall@5 = 1.000`; ablation progressed from `9.17%` (vector-only) to `100.0%` (full pipeline).
 - **MemoryMesh vs Baseline Vector RAG:** `100.0%` vs `5.83%` deterministic factual correctness (`+94.17 pp`, `0.0%` unsafe auth citations vs `90.09%`, `33.341 ms` mean QA / `40.18 ms` P95; isolated warm QA `36.626 ms` mean / `41.19 ms` P95); live `gemini-3.5-flash-lite` sample (`N=10` held-out) achieved `100.0%` (`10/10`) vs `10.0%` (`1/10`) factual correctness (`77.78%` strict citation match vs `88.89%`).
-- **Scalability, Concurrency & Security:** `114.78 ms` full retrieval P95 at `2,500` records; `0.0%` HTTP errors (`0/160`) across `1–20` concurrent threads; `12/12` adversarial security & isolation checks passed; repository & Git history secret scan (`308` files) returned `passed: true`.
+- **Scalability, Concurrency & Security:** `114.78 ms` full retrieval P95 at `2,500` records; `0.0%` HTTP errors (`0/160`) across `1–20` concurrent threads; `12/12` adversarial security & isolation checks passed; repository & Git history secret scan (`333` files) returned `passed: true`.
 
 ### Frontend Production Build & Playwright Phase 8 E2E
 ```powershell
@@ -426,14 +428,14 @@ npm.cmd --prefix frontend run build
 .\backend\.venv\Scripts\python.exe frontend\run_phase8_e2e.py
 .\backend\.venv\Scripts\python.exe -m backend.scripts.security_secret_scan
 ```
-- **Production Vite Build:** Passed (`0` errors, `1m 12s`).
-- **Playwright Phase 8 Browser Verification:** Passed (`ALL_PHASE8_E2E_CHECKS_PASSED`) across all `12` routes (`/` through `/settings`), `8` Demo Lab steps + unseen multi-domain `Add Fact` / `Ask Sandbox` (`Cold Vault Zurich` `-20C`) + reset, `/evaluation` exports (`JSON`, `CSV`, `Markdown`), `/status` live diagnostics, and `<=4px` overflow across `5` viewports (`1920`, `1440`, `1366`, `768`, `390`).
+- **Production Vite Build:** Passed (`0` errors, `20.85s`, `2357` modules transformed, bundled `@fontsource` fonts).
+- **Playwright Phase 8 & Neural Atlas Browser Verification:** Passed (`ALL_PHASE8_E2E_CHECKS_PASSED`) with live Chromium design telemetry (`Porcelain #F7F7F2`, `Obsidian #202420`, active `Space Grotesk` / `Plus Jakarta Sans` / `JetBrains Mono`, contextual top navbar, zero left sidebar, zero console/page errors) across all `12` routes (`/` through `/settings`), `8` Demo Lab steps + unseen multi-domain `Add Fact` / `Ask Sandbox` (`Cold Vault Zurich` `-20C`) + reset, `/evaluation` exports (`JSON`, `CSV`, `Markdown`), `/status` live diagnostics, and `<=4px` overflow across `5` viewports (`1920`, `1440`, `1366`, `768`, `390`).
 
 ---
 
 ## 9. Documentation, Verified Screenshots & Known Limitations
-- **Final Submission & Phase 8 Reports:** [Phase 8 Final Report](file:///d:/spectov/docs/PHASE_8_FINAL_REPORT.md), [Final Project Report](file:///d:/spectov/docs/FINAL_PROJECT_REPORT.md), [Database Schema](file:///d:/spectov/docs/DATABASE_SCHEMA.md), [Hackathon Presentation](file:///d:/spectov/docs/HACKATHON_PRESENTATION.md), [Demo Video Script](file:///d:/spectov/docs/DEMO_VIDEO_SCRIPT.md), [Submission Checklist](file:///d:/spectov/docs/SUBMISSION_CHECKLIST.md), [Phase 8 Deployment Guide](file:///d:/spectov/docs/PHASE_8_DEPLOYMENT_GUIDE.md), [Phase 8 Final Validation & Security Report](file:///d:/spectov/docs/PHASE_8_FINAL_VALIDATION_AND_SECURITY_REPORT.md).
+- **Final Submission & UI Transformation Reports:** [Final UI Transformation Report](file:///d:/spectov/docs/FINAL_UI_TRANSFORMATION_REPORT.md), [Phase 8 Final Report](file:///d:/spectov/docs/PHASE_8_FINAL_REPORT.md), [Final Project Report](file:///d:/spectov/docs/FINAL_PROJECT_REPORT.md), [Database Schema](file:///d:/spectov/docs/DATABASE_SCHEMA.md), [Hackathon Presentation](file:///d:/spectov/docs/HACKATHON_PRESENTATION.md), [Demo Video Script](file:///d:/spectov/docs/DEMO_VIDEO_SCRIPT.md), [Submission Checklist](file:///d:/spectov/docs/SUBMISSION_CHECKLIST.md), [Phase 8 Deployment Guide](file:///d:/spectov/docs/PHASE_8_DEPLOYMENT_GUIDE.md), [Phase 8 Final Validation & Security Report](file:///d:/spectov/docs/PHASE_8_FINAL_VALIDATION_AND_SECURITY_REPORT.md).
 - **Phase 7 Engineering Reports:** [Test Strategy](file:///d:/spectov/docs/PHASE_7_TEST_STRATEGY.md), [Dataset Documentation](file:///d:/spectov/docs/PHASE_7_DATASET_DOCUMENTATION.md), [Evaluation Report](file:///d:/spectov/docs/PHASE_7_EVALUATION_REPORT.md), [Baseline Comparison](file:///d:/spectov/docs/PHASE_7_BASELINE_COMPARISON.md), [Performance Report](file:///d:/spectov/docs/PHASE_7_PERFORMANCE_REPORT.md), [Security Report](file:///d:/spectov/docs/PHASE_7_SECURITY_REPORT.md), [Defect Log](file:///d:/spectov/docs/PHASE_7_DEFECT_LOG.md), and [Phase 7 Progress & Readiness Report](file:///d:/spectov/docs/PHASE_7_PROGRESS_REPORT.md).
-- **Captured Application Screenshots:** [Dashboard](file:///d:/spectov/docs/screenshots/phase8_dashboard.png), [System Status](file:///d:/spectov/docs/screenshots/phase8_status.png), [Evaluation](file:///d:/spectov/docs/screenshots/phase8_evaluation.png), [Live Demo Lab](file:///d:/spectov/docs/screenshots/phase8_demo_lab.png).
+- **Captured Application Screenshots:** [Before Dashboard](file:///d:/spectov/docs/screenshots/before_dashboard.png), [Dashboard](file:///d:/spectov/docs/screenshots/after_dashboard.png), [System Status](file:///d:/spectov/docs/screenshots/after_status.png), [Evaluation](file:///d:/spectov/docs/screenshots/after_evaluation.png), [Live Demo Lab](file:///d:/spectov/docs/screenshots/after_demo_lab.png).
 - **External AuraDB & Docker Boundaries:** Configured AuraDB host `a8592f19.databases.neo4j.io:7687` returned `DNS NXDOMAIN`; Neo4j-backed endpoints cleanly return redacted `503 Service Unavailable` (`***:7687`) while isolated Demo Lab, Evaluation, and isolated backup/restore operate independently. Docker (`docker compose up -d --build` and `--profile local-neo4j`) manifests are provided and audited for secret exclusions, but runtime container execution could not be executed locally because Docker CLI is not installed on this Windows machine.
 - **Trusted Single-User Demonstration Scope:** Authentication/RBAC, multi-tenant partitioning, and GPU/batched embedding workers (beyond synchronous CPU concurrency tiers) are scoped outside this trusted local prototype.

@@ -151,7 +151,6 @@ export default function EvaluationPage() {
   const p7Sec = p7?.security || null;
   const p7Env = p7?.environment || {};
 
-  // Split-aware view of Phase 7 headline numbers
   const activeConStats = useMemo(() => {
     if (!p7Con) return null;
     if (splitFilter !== 'all' && p7Con.by_split?.[splitFilter]) {
@@ -188,7 +187,6 @@ export default function EvaluationPage() {
     };
   }, [p7Ans, p7Base, splitFilter, domainFilter]);
 
-  // Comparison bar data (uses Phase 7 active split/domain if loaded, else Phase 5 quick metrics)
   const comparisonChartData = useMemo(() => {
     if (!isEvaluated) return [];
     const mmSrc = activeAnsSplit?.memorymesh || p5mm;
@@ -281,16 +279,16 @@ export default function EvaluationPage() {
         subtitle="Real measured Phase 7 benchmarking across 220 ingestion scenarios, 120 retrieval QA queries, scalability profiling, security validation, and Baseline RAG comparison."
         badge={
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
               isEvaluated
-                ? 'border-[#15803d]/45 bg-[#15803d]/20 text-emerald-200'
-                : 'border-[#c85a32]/45 bg-[#c85a32]/20 text-amber-200'
+                ? 'border-[#202420] bg-[#D5F24B] text-[#202420]'
+                : 'border-[#E76F51]/50 bg-[#E76F51]/15 text-[#9F361C]'
             }`}
           >
             {isEvaluated ? (
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#22c55e]" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#202420]" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-3.5 w-3.5 text-[#e07a5f]" aria-hidden="true" />
+              <AlertCircle className="h-3.5 w-3.5 text-[#E76F51]" aria-hidden="true" />
             )}
             {isEvaluated ? 'Evaluated' : 'Not evaluated'}
           </span>
@@ -303,27 +301,27 @@ export default function EvaluationPage() {
                   type="button"
                   disabled={Boolean(exporting)}
                   onClick={() => handleExport('json')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#253247] bg-[#111d30] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#84a98c]/50 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-white px-3 py-2 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#84a98c]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
                   <span>JSON</span>
                 </button>
                 <button
                   type="button"
                   disabled={Boolean(exporting)}
                   onClick={() => handleExport('csv')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#253247] bg-[#111d30] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#84a98c]/50 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-white px-3 py-2 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#84a98c]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
                   <span>CSV</span>
                 </button>
                 <button
                   type="button"
                   disabled={Boolean(exporting)}
                   onClick={() => handleExport('markdown')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#253247] bg-[#111d30] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#84a98c]/50 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-white px-3 py-2 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#84a98c]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
                   <span>Markdown</span>
                 </button>
               </>
@@ -332,7 +330,7 @@ export default function EvaluationPage() {
               type="button"
               disabled={running}
               onClick={() => handleRunEvaluation('quick')}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#15803d] to-[#166534] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[#15803d]/20 hover:from-[#16a34a] hover:to-[#15803d] disabled:opacity-50"
+              className="atlas-pill-lime inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-50"
             >
               {running ? (
                 <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -352,44 +350,44 @@ export default function EvaluationPage() {
       {loading ? (
         <LoadingSkeleton variant="cards" rows={4} />
       ) : !isEvaluated ? (
-        <div className="rounded-2xl border border-[#253247] bg-[#111d30] p-8 text-center">
-          <TrendingUp className="mx-auto mb-3 h-10 w-10 text-[#22c55e]" aria-hidden="true" />
-          <h2 className="text-lg font-semibold text-white">Status: Not evaluated</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
+        <div className="atlas-card-tactile p-8 text-center">
+          <TrendingUp className="mx-auto mb-3 h-10 w-10 text-[#625BF6]" aria-hidden="true" />
+          <h2 className="font-heading text-lg font-bold text-[#202420]">Status: Not evaluated</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-[#4C524C]">
             MemoryMesh never fabricates benchmark metrics. Click{' '}
-            <strong className="text-slate-200">Run Benchmark Evaluation</strong> above to execute
+            <strong className="text-[#202420]">Run Benchmark Evaluation</strong> above to execute
             real verification benchmarks inside isolated stores.
           </p>
         </div>
       ) : (
         <>
-          {/* Scope & Hardware Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#253247] bg-[#0d1628] px-4 py-2.5 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#202420]/15 bg-[#EFEFE8] px-4 py-2.5 text-xs text-[#4C524C]">
             <span>
               Last measured run:{' '}
-              <span className="font-mono text-slate-200">{formatDateTime(data.executed_at)}</span>
+              <span className="font-mono font-semibold text-[#202420]">
+                {formatDateTime(data.executed_at)}
+              </span>
             </span>
-            <span className="font-mono text-[11px] text-slate-300">
+            <span className="font-mono text-[11px] font-medium text-[#202420]">
               {p7
                 ? `${p7.dataset_scope?.ingestion_cases ?? 220} Ingestion Cases · ${p7.dataset_scope?.retrieval_questions ?? 120} Queries · ${p7.dataset_scope?.security_cases ?? 12} Security Vectors · Policy ${p7Env.reasoning_policy_version || '1.0'}`
                 : `${p5scope.dataset_records ?? 0} isolated memories · ${p5scope.total_queries ?? 0} queries`}
             </span>
           </div>
 
-          {/* Interactive Filters when Phase 7 data is loaded */}
           {p7 && (
-            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#253247] bg-[#111d30] px-4 py-3 text-xs">
-              <div className="inline-flex items-center gap-1.5 font-medium text-[#84a98c]">
+            <div className="atlas-card flex flex-wrap items-center gap-3 px-4 py-3 text-xs">
+              <div className="inline-flex items-center gap-1.5 font-heading font-bold text-[#625BF6]">
                 <Filter className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Slice Filters</span>
               </div>
-              <label className="flex items-center gap-1.5 text-slate-400">
+              <label className="flex items-center gap-1.5 text-[#5C635C]">
                 <span>Split</span>
                 <select
                   aria-label="Split Filter"
                   value={splitFilter}
                   onChange={(e) => setSplitFilter(e.target.value)}
-                  className="rounded-lg border border-[#253247] bg-[#080f1e] px-2.5 py-1 text-slate-200"
+                  className="rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
                 >
                   <option value="all">All Splits (100%)</option>
                   <option value="dev">Dev (60%)</option>
@@ -397,13 +395,13 @@ export default function EvaluationPage() {
                   <option value="held_out">Held-Out Test (20%)</option>
                 </select>
               </label>
-              <label className="flex items-center gap-1.5 text-slate-400">
+              <label className="flex items-center gap-1.5 text-[#5C635C]">
                 <span>Domain</span>
                 <select
                   aria-label="Domain Filter"
                   value={domainFilter}
                   onChange={(e) => setDomainFilter(e.target.value)}
-                  className="rounded-lg border border-[#253247] bg-[#080f1e] px-2.5 py-1 text-slate-200"
+                  className="rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
                 >
                   <option value="all">All 5 Domains</option>
                   {domains.map((dom) => (
@@ -413,13 +411,13 @@ export default function EvaluationPage() {
                   ))}
                 </select>
               </label>
-              <label className="flex items-center gap-1.5 text-slate-400">
+              <label className="flex items-center gap-1.5 text-[#5C635C]">
                 <span>Pipeline</span>
                 <select
                   aria-label="Pipeline Filter"
                   value={pipelineFilter}
                   onChange={(e) => setPipelineFilter(e.target.value)}
-                  className="rounded-lg border border-[#253247] bg-[#080f1e] px-2.5 py-1 text-slate-200"
+                  className="rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
                 >
                   <option value="all">All Pipelines</option>
                   <option value="contradiction">Contradiction</option>
@@ -431,75 +429,87 @@ export default function EvaluationPage() {
             </div>
           )}
 
-          {/* Key Metric Cards — Forest Green, Sage & Terracotta accents */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
               label="MemoryMesh Factual Correctness"
               value={pct(activeAnsSplit?.memorymesh?.factual_correctness ?? p5mm.factual_correctness)}
               sublabel={`Baseline Vector RAG: ${pct(activeAnsSplit?.baseline_rag?.factual_correctness ?? p5base.factual_correctness)}`}
               icon={ShieldCheck}
-              accent="forest"
+              accent="lime"
             />
             <MetricCard
               label="Contradiction F1 / Decision Acc"
               value={`${pct(activeConStats?.contradiction_binary_metrics?.f1 ?? activeConStats?.contradiction?.f1 ?? p4.conflict_f1)} / ${pct(activeDecStats?.decision_classification_accuracy ?? p4.decision_accuracy)}`}
               sublabel={`State integrity: ${pct(activeDecStats?.decision_application_state_accuracy ?? 1.0)} · Unsafe replace: ${p7Dec?.unsafe_replace_count ?? p4.unsafe_replace_count ?? 0}`}
               icon={CheckCircle2}
-              accent={(p7Dec?.unsafe_replace_count ?? p4.unsafe_replace_count ?? 0) === 0 ? 'sage' : 'terracotta'}
+              accent={(p7Dec?.unsafe_replace_count ?? p4.unsafe_replace_count ?? 0) === 0 ? 'indigo' : 'terracotta'}
             />
             <MetricCard
               label="Retrieval MRR / Recall@5"
               value={p7Ret ? `${Number(p7Ret.mrr).toFixed(3)} / ${pct(p7Ret.metrics_by_k?.['k=5']?.recall_at_k)}` : pct(p5mm.citation_correctness)}
               sublabel={p7Ret ? `Held-out retrieval acc: ${pct(p7Ret.by_split?.held_out?.accuracy)}` : `Citation validity: ${pct(p5mm.citation_correctness)}`}
               icon={Layers}
-              accent="forest"
+              accent="lime"
             />
             <MetricCard
               label="Latency & Security Gate"
               value={p7Perf ? `${p7Perf.stage_profiling?.warm_steady_state_n25?.end_to_end_qa?.p95_ms ?? 0} ms P95` : `${p5mm.avg_retrieval_latency_ms ?? 0} ms`}
               sublabel={p7Sec ? `Security vectors passed: ${p7Sec.passed_cases}/${p7Sec.total_cases}` : `Phase 4 avg: ${p4.avg_reasoning_latency_ms ?? 0} ms`}
               icon={Gauge}
-              accent={p7Sec && p7Sec.passed_cases < p7Sec.total_cases ? 'terracotta' : 'sage'}
+              accent={p7Sec && p7Sec.passed_cases < p7Sec.total_cases ? 'terracotta' : 'indigo'}
             />
           </div>
 
-          {/* Primary Forest Green vs Neutral Gray + Ablation Charts */}
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-            <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
-              <h2 className="text-sm font-semibold text-white">
+            <div className="atlas-card p-5">
+              <h2 className="font-heading text-sm font-bold text-[#202420]">
                 MemoryMesh vs Baseline Vector RAG (%)
               </h2>
-              <p className="mb-4 text-xs text-slate-400">
-                Forest Green (#22c55e) = MemoryMesh · Neutral Gray (#64748b) = Conventional ChromaDB RAG
+              <p className="mb-4 text-xs text-[#5C635C]">
+                Electric Lime (#D5F24B) = MemoryMesh · Royal Indigo (#625BF6) = Baseline ChromaDB RAG
               </p>
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={comparisonChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e2d45" vertical={false} />
-                    <XAxis dataKey="metric" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                    <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(32, 36, 32, 0.1)" vertical={false} />
+                    <XAxis dataKey="metric" tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
+                    <YAxis domain={[0, 100]} tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0d1628',
-                        borderColor: '#253247',
+                        backgroundColor: '#FFFFFF',
+                        borderColor: '#202420',
                         borderRadius: '0.75rem',
                         fontSize: '12px',
-                        color: '#f1f5f9',
+                        color: '#202420',
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="MemoryMesh" name="MemoryMesh" fill="#22c55e" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                    <Bar dataKey="BaselineRAG" name="Baseline Vector RAG" fill="#64748b" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                    <Bar
+                      dataKey="MemoryMesh"
+                      name="MemoryMesh"
+                      fill="#D5F24B"
+                      stroke="#202420"
+                      strokeWidth={1}
+                      radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
+                    />
+                    <Bar
+                      dataKey="BaselineRAG"
+                      name="Baseline Vector RAG"
+                      fill="#625BF6"
+                      radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
-              <h2 className="text-sm font-semibold text-white">
+            <div className="atlas-card p-5">
+              <h2 className="font-heading text-sm font-bold text-[#202420]">
                 {p7Ret ? '6-Step Retrieval & Reasoning Ablation (%)' : 'Phase 4 Reasoning Engine Dimensions (%)'}
               </h2>
-              <p className="mb-4 text-xs text-slate-400">
+              <p className="mb-4 text-xs text-[#5C635C]">
                 {p7Ret
                   ? 'Incremental contribution from raw vector similarity (C1) to full MemoryMesh pipeline (C6).'
                   : 'Measured precision, recall, F1, temporal, and context accuracy.'}
@@ -507,50 +517,49 @@ export default function EvaluationPage() {
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ablationChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e2d45" vertical={false} />
-                    <XAxis dataKey="step" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                    <YAxis domain={[0, 100]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(32, 36, 32, 0.1)" vertical={false} />
+                    <XAxis dataKey="step" tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
+                    <YAxis domain={[0, 100]} tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0d1628',
-                        borderColor: '#253247',
+                        backgroundColor: '#FFFFFF',
+                        borderColor: '#202420',
                         borderRadius: '0.75rem',
                         fontSize: '12px',
-                        color: '#f1f5f9',
+                        color: '#202420',
                       }}
                     />
-                    <Bar dataKey="accuracy" name="Accuracy (%)" fill="#15803d" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                    <Bar dataKey="accuracy" name="Accuracy (%)" fill="#625BF6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
           </div>
 
-          {/* 8x8 Decision Engine Confusion Matrix & Scalability Latency */}
           {p7 && (
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
               {decisionConfusion && (
-                <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
-                  <h2 className="mb-1 text-sm font-semibold text-white">
+                <div className="atlas-card p-5">
+                  <h2 className="mb-1 font-heading text-sm font-bold text-[#202420]">
                     8x8 Decision Engine Confusion Matrix ({p7Dec?.dataset_size ?? 220} Cases)
                   </h2>
-                  <p className="mb-4 text-xs text-slate-400">
-                    Rows = Expected Action · Columns = Predicted Action · Forest Green diagonal / Terracotta mismatches
+                  <p className="mb-4 text-xs text-[#5C635C]">
+                    Rows = Expected Action · Columns = Predicted Action · Electric Lime diagonal / Burnt Orange mismatches
                   </p>
                   <div className="overflow-x-auto">
                     <table className="min-w-full border-collapse text-center font-mono text-[11px]">
                       <thead>
-                        <tr className="border-b border-[#253247] text-slate-400">
+                        <tr className="border-b border-[#202420]/15 text-[#5C635C]">
                           <th className="px-2 py-1.5 text-left">EXP \ PRED</th>
                           {DECISION_OPS.map((op) => (
                             <th key={op} className="px-1.5 py-1.5">{op.slice(0, 3)}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#1e2d45]">
+                      <tbody className="divide-y divide-[#202420]/8">
                         {DECISION_OPS.map((expOp) => (
                           <tr key={expOp}>
-                            <td className="px-2 py-1.5 text-left font-semibold text-slate-300">{expOp}</td>
+                            <td className="px-2 py-1.5 text-left font-bold text-[#202420]">{expOp}</td>
                             {DECISION_OPS.map((predOp) => {
                               const val = decisionConfusion[expOp]?.[predOp] ?? 0;
                               const isDiag = expOp === predOp;
@@ -559,10 +568,10 @@ export default function EvaluationPage() {
                                   key={predOp}
                                   className={`px-1.5 py-1.5 ${
                                     val === 0
-                                      ? 'text-slate-600'
+                                      ? 'text-[#6C726B]/60'
                                       : isDiag
-                                        ? 'bg-[#15803d]/25 font-bold text-[#22c55e]'
-                                        : 'bg-[#c85a32]/25 font-bold text-[#e07a5f]'
+                                        ? 'bg-[#D5F24B] font-bold text-[#202420]'
+                                        : 'bg-[#E76F51]/25 font-bold text-[#9F361C]'
                                   }`}
                                 >
                                   {val}
@@ -578,31 +587,31 @@ export default function EvaluationPage() {
               )}
 
               {scalabilityChartData.length > 0 && (
-                <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
-                  <h2 className="mb-1 text-sm font-semibold text-white">
+                <div className="atlas-card p-5">
+                  <h2 className="mb-1 font-heading text-sm font-bold text-[#202420]">
                     Scalability P95 Latency (100 to 2,500 Memories)
                   </h2>
-                  <p className="mb-4 text-xs text-slate-400">
+                  <p className="mb-4 text-xs text-[#5C635C]">
                     P95 milliseconds under increasing vector &amp; graph corpus sizes (Isolated CPU Stack).
                   </p>
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={scalabilityChartData} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1e2d45" vertical={false} />
-                        <XAxis dataKey="records" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                        <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(32, 36, 32, 0.1)" vertical={false} />
+                        <XAxis dataKey="records" tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
+                        <YAxis tick={{ fill: '#4C524C', fontSize: 11, fontFamily: 'JetBrains Mono' }} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#0d1628',
-                            borderColor: '#253247',
+                            backgroundColor: '#FFFFFF',
+                            borderColor: '#202420',
                             borderRadius: '0.75rem',
                             fontSize: '12px',
-                            color: '#f1f5f9',
+                            color: '#202420',
                           }}
                         />
                         <Legend wrapperStyle={{ fontSize: '12px' }} />
-                        <Bar dataKey="RetrievalP95" name="Retrieval P95 (ms)" fill="#22c55e" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                        <Bar dataKey="SemanticP95" name="Semantic Search P95 (ms)" fill="#84a98c" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                        <Bar dataKey="RetrievalP95" name="Retrieval P95 (ms)" fill="#625BF6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                        <Bar dataKey="SemanticP95" name="Semantic Search P95 (ms)" fill="#E76F51" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -611,26 +620,25 @@ export default function EvaluationPage() {
             </div>
           )}
 
-          {/* Failed Case Inspector Table (Terracotta badges) */}
           {p7 && (
-            <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
+            <div className="atlas-card p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="font-heading text-sm font-bold text-[#202420]">
                   Failed Case Inspector ({filteredFailures.length} matched)
                 </h2>
-                <span className="font-mono text-xs text-[#e07a5f]">
+                <span className="font-mono text-xs font-bold text-[#E76F51]">
                   Total logged across suite: {p7.failed_cases_summary?.total_failed ?? 0}
                 </span>
               </div>
               {filteredFailures.length === 0 ? (
-                <p className="rounded-lg border border-[#15803d]/30 bg-[#15803d]/10 px-4 py-3 text-xs text-emerald-200">
+                <p className="rounded-xl border border-[#202420]/20 bg-[#D5F24B]/45 px-4 py-3 text-xs font-semibold text-[#202420]">
                   Zero failed cases match the active filter.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="min-w-full border-collapse text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#253247] text-[11px] uppercase tracking-wider text-slate-400">
+                      <tr className="border-b border-[#202420]/15 bg-[#EFEFE8] font-mono text-[10px] uppercase tracking-wider text-[#4C524C]">
                         <th className="px-3 py-2">Case ID</th>
                         <th className="px-3 py-2">Pipeline</th>
                         <th className="px-3 py-2">Split</th>
@@ -639,15 +647,15 @@ export default function EvaluationPage() {
                         <th className="px-3 py-2">Identified Cause</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#1e2d45]">
+                    <tbody className="divide-y divide-[#202420]/10">
                       {filteredFailures.slice(0, 40).map((f) => (
-                        <tr key={`${f.pipeline}-${f.case_id}`} className="hover:bg-[#172438]/60">
-                          <td className="px-3 py-2 font-mono text-[#e07a5f]">{f.case_id}</td>
-                          <td className="px-3 py-2 font-mono text-slate-300">{f.pipeline}</td>
-                          <td className="px-3 py-2 font-mono text-slate-400">{f.split}</td>
-                          <td className="px-3 py-2 text-slate-200">{f.expected}</td>
-                          <td className="px-3 py-2 text-slate-300">{f.predicted}</td>
-                          <td className="px-3 py-2 text-slate-400">{f.identified_cause}</td>
+                        <tr key={`${f.pipeline}-${f.case_id}`} className="hover:bg-[#F7F7F2]">
+                          <td className="px-3 py-2 font-mono font-bold text-[#E76F51]">{f.case_id}</td>
+                          <td className="px-3 py-2 font-mono text-[#202420]">{f.pipeline}</td>
+                          <td className="px-3 py-2 font-mono text-[#5C635C]">{f.split}</td>
+                          <td className="px-3 py-2 font-medium text-[#202420]">{f.expected}</td>
+                          <td className="px-3 py-2 text-[#4C524C]">{f.predicted}</td>
+                          <td className="px-3 py-2 text-[#5C635C]">{f.identified_cause}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -657,16 +665,15 @@ export default function EvaluationPage() {
             </div>
           )}
 
-          {/* Phase 5 Quick Per-Query Verification Table (when quick suite cases are populated) */}
           {p5cases.length > 0 && (
-            <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5">
-              <h2 className="mb-3 text-sm font-semibold text-white">
+            <div className="atlas-card p-5">
+              <h2 className="mb-3 font-heading text-sm font-bold text-[#202420]">
                 Quick Verification Cases ({p5cases.length} Cases)
               </h2>
               <div className="overflow-x-auto">
                 <table className="min-w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#253247] text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-[#202420]/15 bg-[#EFEFE8] font-mono text-[10px] uppercase tracking-wider text-[#4C524C]">
                       <th className="px-3 py-2.5">Case ID</th>
                       <th className="px-3 py-2.5">Category</th>
                       <th className="px-3 py-2.5">Question</th>
@@ -674,18 +681,18 @@ export default function EvaluationPage() {
                       <th className="px-3 py-2.5">Baseline RAG</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1e2d45]">
+                  <tbody className="divide-y divide-[#202420]/10">
                     {p5cases.map((c) => (
-                      <tr key={c.id} className="hover:bg-[#172438]/60">
-                        <td className="px-3 py-2.5 font-mono text-[#84a98c]">{c.id}</td>
-                        <td className="px-3 py-2.5 font-mono text-slate-300">{c.category}</td>
-                        <td className="px-3 py-2.5 text-slate-200">{c.question}</td>
+                      <tr key={c.id} className="hover:bg-[#F7F7F2]">
+                        <td className="px-3 py-2.5 font-mono font-semibold text-[#625BF6]">{c.id}</td>
+                        <td className="px-3 py-2.5 font-mono text-[#4C524C]">{c.category}</td>
+                        <td className="px-3 py-2.5 font-medium text-[#202420]">{c.question}</td>
                         <td className="px-3 py-2.5">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                            className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
                               c.memorymesh_passed
-                                ? 'bg-[#15803d]/20 text-[#22c55e]'
-                                : 'bg-[#c85a32]/20 text-[#e07a5f]'
+                                ? 'bg-[#D5F24B] text-[#202420]'
+                                : 'bg-[#E76F51]/20 text-[#9F361C]'
                             }`}
                           >
                             {c.memorymesh_passed ? 'PASS' : 'FAIL'}
@@ -693,10 +700,10 @@ export default function EvaluationPage() {
                         </td>
                         <td className="px-3 py-2.5">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                            className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
                               c.baseline_passed
-                                ? 'bg-[#15803d]/20 text-[#22c55e]'
-                                : 'bg-[#c85a32]/20 text-[#e07a5f]'
+                                ? 'bg-[#D5F24B] text-[#202420]'
+                                : 'bg-[#E76F51]/20 text-[#9F361C]'
                             }`}
                           >
                             {c.baseline_passed ? 'PASS' : 'FAIL'}
@@ -710,14 +717,13 @@ export default function EvaluationPage() {
             </div>
           )}
 
-          {/* Methodology & Environment Disclosure */}
-          <div className="rounded-xl border border-[#253247] bg-[#0d1628] p-4 text-xs text-slate-400 space-y-1">
-            <p className="font-semibold text-slate-200">Evaluation Methodology &amp; Constraints</p>
+          <div className="space-y-1 rounded-2xl border border-[#202420]/15 bg-[#EFEFE8] p-4 text-xs text-[#4C524C]">
+            <p className="font-heading font-bold text-[#202420]">Evaluation Methodology &amp; Constraints</p>
             <p>{data?.methodology?.phase4_source}</p>
             <p>{data?.methodology?.phase5_source}</p>
             <p>{data?.methodology?.note}</p>
             {p7Env?.os && (
-              <p className="font-mono text-[11px] text-slate-500">
+              <p className="font-mono text-[11px] text-[#5C635C]">
                 Environment: {p7Env.os} · Python {p7Env.python_version} · Commit {p7Env.git_commit || 'local'} · Primary Neo4j: {p7Env.primary_neo4j_status}
               </p>
             )}

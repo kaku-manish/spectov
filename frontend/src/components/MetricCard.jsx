@@ -3,31 +3,33 @@ export default function MetricCard({
   value,
   sublabel,
   icon: Icon,
-  accent = 'cyan',
+  accent = 'lime',
   muted = false,
 }) {
   const accentStyles = {
-    cyan: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
-    blue: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-    purple: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
-    emerald: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25',
-    forest: 'text-[#22c55e] bg-[#15803d]/15 border-[#15803d]/35',
-    sage: 'text-[#84a98c] bg-[#84a98c]/15 border-[#84a98c]/35',
-    terracotta: 'text-[#e07a5f] bg-[#c85a32]/15 border-[#c85a32]/35',
-    amber: 'text-amber-400 bg-amber-500/10 border-amber-500/25',
-    red: 'text-rose-400 bg-rose-500/10 border-rose-500/25',
+    lime: 'text-[#202420] bg-[#D5F24B] border-[#202420]',
+    cyan: 'text-[#202420] bg-[#D5F24B] border-[#202420]',
+    indigo: 'text-white bg-[#625BF6] border-[#202420]',
+    purple: 'text-white bg-[#625BF6] border-[#202420]',
+    blue: 'text-[#3F37C9] bg-[#625BF6]/12 border-[#625BF6]/40',
+    emerald: 'text-[#14532D] bg-[#D5F24B]/65 border-[#202420]/30',
+    forest: 'text-[#14532D] bg-[#D5F24B]/70 border-[#202420]/30',
+    sage: 'text-[#202420] bg-[#EFEFE8] border-[#202420]/25',
+    terracotta: 'text-white bg-[#E76F51] border-[#202420]',
+    amber: 'text-[#78350F] bg-[#FDE68A] border-[#D97706]/45',
+    red: 'text-white bg-[#E76F51] border-[#202420]',
   };
 
   return (
-    <div className="rounded-xl border border-[#253247] bg-[#111d30] p-5 transition-colors hover:border-[#334663]">
+    <div className="atlas-card p-5 transition-all hover:-translate-y-0.5 hover:border-[#202420]/40 hover:shadow-[3px_3px_0px_0px_rgba(32,36,32,0.12)]">
       <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+        <div className="min-w-0 space-y-1.5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5C635C]">
             {label}
           </p>
           <p
-            className={`text-2xl font-semibold tracking-tight ${
-              muted ? 'text-slate-300' : 'text-white'
+            className={`font-heading text-2xl font-bold tracking-tight ${
+              muted ? 'text-[#4C524C]' : 'text-[#202420]'
             }`}
           >
             {value}
@@ -35,15 +37,19 @@ export default function MetricCard({
         </div>
         {Icon && (
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-              accentStyles[accent] || accentStyles.cyan
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+              accentStyles[accent] || accentStyles.lime
             }`}
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
         )}
       </div>
-      {sublabel && <p className="mt-3 text-xs text-slate-500">{sublabel}</p>}
+      {sublabel && (
+        <p className="mt-3 border-t border-[#202420]/8 pt-2.5 text-xs text-[#5C635C]">
+          {sublabel}
+        </p>
+      )}
     </div>
   );
 }

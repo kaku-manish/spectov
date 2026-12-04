@@ -1,30 +1,39 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 :root {
-  --mm-bg-primary: #080f1e;
-  --mm-bg-secondary: #0d1628;
-  --mm-bg-card: #111d30;
-  --mm-bg-elevated: #172438;
-  --mm-border-subtle: #1e2d45;
-  --mm-border-default: #253247;
-  --mm-text-primary: #f1f5f9;
-  --mm-text-secondary: #94a3b8;
-  --mm-text-muted: #64748b;
-  --mm-accent: #22d3ee;
-  --mm-accent-hover: #06b6d4;
-  --mm-info: #3b82f6;
-  --mm-success: #22c55e;
-  --mm-warning: #f59e0b;
-  --mm-danger: #ef4444;
-  --mm-purple: #a855f7;
+  --atlas-bg: #F7F7F2;
+  --atlas-surface: #FFFFFF;
+  --atlas-surface-alt: #EFEFE8;
+  --atlas-surface-muted: #E6E6DE;
+  --atlas-border: rgba(32, 36, 32, 0.16);
+  --atlas-border-strong: rgba(32, 36, 32, 0.34);
+  --atlas-ink: #202420;
+  --atlas-ink-secondary: #4C524C;
+  --atlas-ink-muted: #6C726B;
+  --atlas-lime: #D5F24B;
+  --atlas-lime-hover: #C8E933;
+  --atlas-indigo: #625BF6;
+  --atlas-indigo-soft: rgba(98, 91, 246, 0.1);
+  --atlas-orange: #E76F51;
+  --atlas-orange-soft: rgba(231, 111, 81, 0.12);
+  --atlas-font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --atlas-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --atlas-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
-    background-color: var(--mm-bg-primary);
-    color: var(--mm-text-primary);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+    background-color: var(--atlas-bg);
+    color: var(--atlas-ink);
+    font-family: var(--atlas-font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -32,42 +41,84 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--mm-bg-primary);
-    color: var(--mm-text-primary);
+    background-color: var(--atlas-bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(32, 36, 32, 0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+    color: var(--atlas-ink);
+    font-family: var(--atlas-font-body);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading,
+  .font-display {
+    font-family: var(--atlas-font-heading);
+    letter-spacing: -0.02em;
   }
 
   code,
   pre,
   kbd,
   .font-mono {
-    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--atlas-font-mono);
   }
 
   *:focus-visible {
-    outline: 2px solid var(--mm-accent);
+    outline: 2px solid var(--atlas-indigo);
     outline-offset: 2px;
   }
 }
 
-/* Subtle dark enterprise scrollbars */
+.atlas-card {
+  background-color: var(--atlas-surface);
+  border: 1px solid rgba(32, 36, 32, 0.15);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(32, 36, 32, 0.04);
+}
+
+.atlas-card-tactile {
+  background-color: var(--atlas-surface);
+  border: 1.5px solid var(--atlas-ink);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0px 0px rgba(32, 36, 32, 0.9);
+}
+
+.atlas-pill-lime {
+  background-color: var(--atlas-lime);
+  color: var(--atlas-ink);
+  border: 1.5px solid var(--atlas-ink);
+  box-shadow: 2px 2px 0px 0px var(--atlas-ink);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.atlas-pill-lime:hover:not(:disabled) {
+  background-color: var(--atlas-lime-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px 0px var(--atlas-ink);
+}
+
+/* Porcelain & Obsidian Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--mm-bg-secondary);
+  background: var(--atlas-surface-alt);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--mm-border-default);
+  background: rgba(32, 36, 32, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334663;
+  background: rgba(32, 36, 32, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

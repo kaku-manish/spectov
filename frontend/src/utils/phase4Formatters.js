@@ -1,42 +1,50 @@
 export const DECISION_ACTION_STYLES = {
   ADD: {
     label: 'ADD',
-    badgeClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+    badgeClass: 'border-[#202420]/30 bg-[#D5F24B]/80 text-[#202420]',
+    badge: 'border-[#202420]/30 bg-[#D5F24B]/80 text-[#202420]',
     description: 'Create new memory cleanly',
   },
   UPDATE: {
     label: 'UPDATE',
-    badgeClass: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
+    badgeClass: 'border-[#625BF6]/35 bg-[#625BF6]/12 text-[#3F37C9]',
+    badge: 'border-[#625BF6]/35 bg-[#625BF6]/12 text-[#3F37C9]',
     description: 'Supersede prior version historically',
   },
   MERGE: {
     label: 'MERGE',
-    badgeClass: 'border-indigo-500/40 bg-indigo-500/15 text-indigo-300',
+    badgeClass: 'border-[#202420]/25 bg-[#E0F2FE] text-[#075985]',
+    badge: 'border-[#202420]/25 bg-[#E0F2FE] text-[#075985]',
     description: 'Attach corroborating provenance without duplicate row',
   },
   COEXIST: {
     label: 'COEXIST',
-    badgeClass: 'border-teal-500/40 bg-teal-500/15 text-teal-300',
+    badgeClass: 'border-[#625BF6]/40 bg-[#625BF6] text-white',
+    badge: 'border-[#625BF6]/40 bg-[#625BF6] text-white',
     description: 'Keep distinct context / multi-valued facts active',
   },
   REPLACE: {
     label: 'REPLACE',
-    badgeClass: 'border-purple-500/40 bg-purple-500/15 text-purple-300',
+    badgeClass: 'border-[#E76F51]/45 bg-[#E76F51] text-white',
+    badge: 'border-[#E76F51]/45 bg-[#E76F51] text-white',
     description: 'Authorized factual correction (requires explicit confirmation)',
   },
   REJECT: {
     label: 'REJECT',
-    badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
+    badgeClass: 'border-[#C84A2A] bg-[#E76F51]/20 text-[#8C2D15]',
+    badge: 'border-[#C84A2A] bg-[#E76F51]/20 text-[#8C2D15]',
     description: 'Record claim as rejected while preserving authoritative state',
   },
   DISPUTE: {
     label: 'DISPUTE',
-    badgeClass: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+    badgeClass: 'border-[#E76F51]/50 bg-[#E76F51]/15 text-[#9F361C]',
+    badge: 'border-[#E76F51]/50 bg-[#E76F51]/15 text-[#9F361C]',
     description: 'Preserve active state and register unresolved Conflict',
   },
   FLAG: {
     label: 'FLAG',
-    badgeClass: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
+    badgeClass: 'border-[#202420]/25 bg-[#EFEFE8] text-[#4C524C]',
+    badge: 'border-[#202420]/25 bg-[#EFEFE8] text-[#4C524C]',
     description: 'Flag ambiguous claim as pending_review',
   },
 };

@@ -10,44 +10,37 @@ export function getStatusTheme(status) {
   switch (status) {
     case SERVICE_STATUS.CONNECTED:
       return {
-        badge: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
-        dot: 'bg-emerald-400',
-        ring: 'border-emerald-500/20',
-        accentText: 'text-emerald-400',
-        glow: 'shadow-[0_0_24px_-12px_rgba(16,185,129,0.45)]',
+        badge: 'bg-[#D5F24B] text-[#202420] border-[#202420]/35 font-semibold',
+        dot: 'bg-[#202420]',
+        ring: 'border-[#202420]/20',
+        accentText: 'text-[#202420]',
+        glow: 'shadow-[3px_3px_0px_0px_rgba(32,36,32,0.14)]',
       };
     case SERVICE_STATUS.NOT_CONFIGURED:
       return {
-        badge: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-        dot: 'bg-amber-400',
-        ring: 'border-amber-500/20',
-        accentText: 'text-amber-400',
-        glow: 'shadow-[0_0_24px_-12px_rgba(245,158,11,0.35)]',
+        badge: 'bg-[#EFEFE8] text-[#4C524C] border-[#202420]/25',
+        dot: 'bg-[#6C726B]',
+        ring: 'border-[#202420]/20',
+        accentText: 'text-[#4C524C]',
+        glow: 'shadow-xs',
       };
     case SERVICE_STATUS.CHECKING:
       return {
-        badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
-        dot: 'bg-cyan-400',
-        ring: 'border-cyan-500/25',
-        accentText: 'text-cyan-400',
-        glow: 'shadow-[0_0_24px_-12px_rgba(6,182,212,0.4)]',
+        badge: 'bg-[#625BF6]/12 text-[#4338CA] border-[#625BF6]/35',
+        dot: 'bg-[#625BF6]',
+        ring: 'border-[#625BF6]/25',
+        accentText: 'text-[#625BF6]',
+        glow: 'shadow-xs',
       };
     case SERVICE_STATUS.DISCONNECTED:
-      return {
-        badge: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
-        dot: 'bg-rose-400',
-        ring: 'border-rose-500/20',
-        accentText: 'text-rose-400',
-        glow: 'shadow-[0_0_24px_-12px_rgba(244,63,94,0.35)]',
-      };
     case SERVICE_STATUS.ERROR:
     default:
       return {
-        badge: 'bg-red-500/10 text-red-300 border-red-500/30',
-        dot: 'bg-red-400',
-        ring: 'border-red-500/20',
-        accentText: 'text-red-400',
-        glow: 'shadow-[0_0_24px_-12px_rgba(239,68,68,0.35)]',
+        badge: 'bg-[#E76F51]/14 text-[#A93B1F] border-[#E76F51]/45 font-semibold',
+        dot: 'bg-[#E76F51]',
+        ring: 'border-[#E76F51]/35',
+        accentText: 'text-[#C84A2A]',
+        glow: 'shadow-[3px_3px_0px_0px_rgba(231,111,81,0.18)]',
       };
   }
 }
@@ -57,66 +50,66 @@ export function getMemoryStatusTheme(status) {
     case 'current':
       return {
         label: 'Current',
-        badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-        dot: 'bg-emerald-400',
-        nodeBg: '#06281e',
-        nodeBorder: '#10b981',
-        nodeText: '#6ee7b7',
+        badge: 'bg-[#D5F24B]/80 text-[#202420] border-[#202420]/30 font-semibold',
+        dot: 'bg-[#202420]',
+        nodeBg: '#F4FBE0',
+        nodeBorder: '#202420',
+        nodeText: '#202420',
       };
     case 'historical':
       return {
         label: 'Historical',
-        badge: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
-        dot: 'bg-slate-400',
-        nodeBg: '#161f2e',
-        nodeBorder: '#64748b',
-        nodeText: '#cbd5e1',
+        badge: 'bg-[#EFEFE8] text-[#4C524C] border-[#202420]/25',
+        dot: 'bg-[#6C726B]',
+        nodeBg: '#EFEFE8',
+        nodeBorder: '#5C635C',
+        nodeText: '#202420',
       };
     case 'disputed':
       return {
         label: 'Disputed',
-        badge: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
-        dot: 'bg-rose-400',
-        nodeBg: '#2b0b12',
-        nodeBorder: '#ef4444',
-        nodeText: '#fda4af',
+        badge: 'bg-[#E76F51]/16 text-[#9F361C] border-[#E76F51]/45 font-semibold',
+        dot: 'bg-[#E76F51]',
+        nodeBg: '#FDF0EC',
+        nodeBorder: '#E76F51',
+        nodeText: '#8C2D15',
       };
     case 'pending_review':
       return {
         label: 'Pending Review',
-        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-        dot: 'bg-amber-400',
-        nodeBg: '#2a1c06',
-        nodeBorder: '#f59e0b',
-        nodeText: '#fcd34d',
+        badge: 'bg-[#FDE68A]/70 text-[#78350F] border-[#D97706]/40 font-semibold',
+        dot: 'bg-[#D97706]',
+        nodeBg: '#FEF7DF',
+        nodeBorder: '#D97706',
+        nodeText: '#78350F',
       };
     case 'scheduled':
       return {
         label: 'Scheduled',
-        badge: 'bg-blue-500/15 text-blue-300 border-blue-500/35',
-        dot: 'bg-blue-400',
-        nodeBg: '#091e3a',
-        nodeBorder: '#3b82f6',
-        nodeText: '#93c5fd',
+        badge: 'bg-[#625BF6]/12 text-[#3F37C9] border-[#625BF6]/35 font-semibold',
+        dot: 'bg-[#625BF6]',
+        nodeBg: '#EEF0FF',
+        nodeBorder: '#625BF6',
+        nodeText: '#2E27A6',
       };
     case 'rejected':
       return {
         label: 'Rejected',
-        badge: 'bg-red-950/60 text-red-300 border-red-800/60',
-        dot: 'bg-red-500',
-        nodeBg: '#25090d',
-        nodeBorder: '#b91c1c',
-        nodeText: '#fca5a5',
+        badge: 'bg-[#E76F51]/22 text-[#8C2D15] border-[#E76F51]/55 font-semibold',
+        dot: 'bg-[#C84A2A]',
+        nodeBg: '#FCE7E1',
+        nodeBorder: '#C84A2A',
+        nodeText: '#7C2410',
       };
     case 'archived':
     default:
       return {
         label: 'Archived',
-        badge: 'bg-slate-800/70 text-slate-400 border-slate-700/80',
-        dot: 'bg-slate-500',
-        nodeBg: '#0f172a',
-        nodeBorder: '#475569',
-        nodeText: '#94a3b8',
+        badge: 'bg-[#E6E6DE] text-[#5C635C] border-[#202420]/20',
+        dot: 'bg-[#6C726B]',
+        nodeBg: '#E6E6DE',
+        nodeBorder: '#717871',
+        nodeText: '#4C524C',
       };
   }
 }
@@ -124,14 +117,14 @@ export function getMemoryStatusTheme(status) {
 export function getConflictStatusTheme(status) {
   switch (status) {
     case 'open':
-      return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      return 'bg-[#E76F51]/16 text-[#9F361C] border-[#E76F51]/45 font-semibold';
     case 'under_review':
-      return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-[#625BF6]/12 text-[#3F37C9] border-[#625BF6]/35 font-semibold';
     case 'resolved':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      return 'bg-[#D5F24B]/80 text-[#202420] border-[#202420]/30 font-semibold';
     case 'dismissed':
     default:
-      return 'bg-slate-700/40 text-slate-300 border-slate-600/40';
+      return 'bg-[#E6E6DE] text-[#4C524C] border-[#202420]/20';
   }
 }
 

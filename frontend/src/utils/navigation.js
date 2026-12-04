@@ -1,7 +1,6 @@
 import {
   Activity,
   FlaskConical,
-  GitCommitHorizontal,
   History,
   LayoutDashboard,
   MessageSquareText,
@@ -17,7 +16,8 @@ import {
 export const NAV_GROUPS = [
   {
     id: 'workspace',
-    label: 'Workspace',
+    label: 'Command Workspace',
+    shortLabel: 'Workspace',
     items: [
       {
         key: 'dashboard',
@@ -48,6 +48,7 @@ export const NAV_GROUPS = [
   {
     id: 'intelligence',
     label: 'Memory Intelligence',
+    shortLabel: 'Intelligence',
     items: [
       {
         key: 'graph',
@@ -77,7 +78,8 @@ export const NAV_GROUPS = [
   },
   {
     id: 'demonstration',
-    label: 'Demonstration',
+    label: 'Lab & Benchmarks',
+    shortLabel: 'Benchmarks',
     items: [
       {
         key: 'demo',
@@ -96,7 +98,8 @@ export const NAV_GROUPS = [
   },
   {
     id: 'system',
-    label: 'System',
+    label: 'System Diagnostics',
+    shortLabel: 'System',
     items: [
       {
         key: 'status',

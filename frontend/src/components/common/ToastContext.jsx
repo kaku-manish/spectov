@@ -5,24 +5,24 @@ const ToastContext = createContext(null);
 
 const TONE_STYLES = {
   success: {
-    box: 'border-emerald-500/40 bg-[#0d1f1e] text-emerald-200',
+    box: 'border-[#202420] bg-[#D5F24B] text-[#202420]',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-400',
+    iconColor: 'text-[#202420]',
   },
   error: {
-    box: 'border-rose-500/40 bg-[#221118] text-rose-200',
+    box: 'border-[#202420] bg-[#E76F51] text-white',
     icon: AlertCircle,
-    iconColor: 'text-rose-400',
+    iconColor: 'text-white',
   },
   warning: {
-    box: 'border-amber-500/40 bg-[#21190d] text-amber-200',
+    box: 'border-[#202420] bg-[#FEF3C7] text-[#78350F]',
     icon: AlertCircle,
-    iconColor: 'text-amber-400',
+    iconColor: 'text-[#D97706]',
   },
   info: {
-    box: 'border-cyan-500/40 bg-[#0d1c2e] text-cyan-100',
+    box: 'border-[#202420] bg-white text-[#202420]',
     icon: Info,
-    iconColor: 'text-cyan-400',
+    iconColor: 'text-[#625BF6]',
   },
 };
 
@@ -59,19 +59,19 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl shadow-black/50 backdrop-blur ${style.box}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border-2 px-4 py-3 shadow-[4px_4px_0px_0px_#202420] ${style.box}`}
             >
               <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`} aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold tracking-tight">{toast.title}</p>
+                <p className="font-heading text-xs font-bold tracking-tight">{toast.title}</p>
                 {toast.description && (
-                  <p className="mt-0.5 text-xs opacity-85">{toast.description}</p>
+                  <p className="mt-0.5 text-xs opacity-90">{toast.description}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded p-0.5 opacity-70 hover:bg-black/10 hover:opacity-100"
                 aria-label="Dismiss notification"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />

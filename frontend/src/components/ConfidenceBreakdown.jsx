@@ -10,15 +10,15 @@ const FACTOR_LABELS = [
 ];
 
 const BAND_STYLES = {
-  high: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  medium: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  low: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+  high: 'bg-[#D5F24B]/80 text-[#202420] border-[#202420]/30',
+  medium: 'bg-[#FDE68A]/70 text-[#78350F] border-[#D97706]/40',
+  low: 'bg-[#E76F51]/15 text-[#9F361C] border-[#E76F51]/45',
 };
 
 const BAR_STYLES = {
-  high: 'bg-emerald-400',
-  medium: 'bg-amber-400',
-  low: 'bg-rose-400',
+  high: 'bg-[#625BF6]',
+  medium: 'bg-[#D97706]',
+  low: 'bg-[#E76F51]',
 };
 
 export default function ConfidenceBreakdown({ confidence, compact = false }) {
@@ -36,20 +36,20 @@ export default function ConfidenceBreakdown({ confidence, compact = false }) {
     : [];
 
   return (
-    <div className="rounded-lg border border-slate-700/80 bg-slate-900/70 p-3 text-xs text-slate-200 space-y-2.5">
+    <div className="space-y-2.5 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3.5 text-xs text-[#202420]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-medium text-slate-100">
-          <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+        <div className="flex items-center gap-1.5 font-heading font-bold text-[#202420]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#625BF6]" />
           <span>Heuristic Evidence Strength</span>
         </div>
         <div className="flex items-center gap-2">
           {confidence.policy_version && (
-            <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400 border border-slate-700">
+            <span className="rounded border border-[#202420]/15 bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#5C635C]">
               Policy v{confidence.policy_version}
             </span>
           )}
           <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase ${bandStyle}`}
+            className={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${bandStyle}`}
           >
             {scorePct}% · {band}
           </span>
@@ -66,14 +66,14 @@ export default function ConfidenceBreakdown({ confidence, compact = false }) {
           const barBand = val >= 0.75 ? 'high' : val >= 0.45 ? 'medium' : 'low';
           return (
             <div key={key} className="space-y-0.5">
-              <div className="flex items-center justify-between text-[11px] text-slate-300">
+              <div className="flex items-center justify-between text-[11px] text-[#3A3F3A]">
                 <span>
                   {label}{' '}
-                  <span className="text-slate-500">({weightPct}%)</span>
+                  <span className="text-[#6C726B]">({weightPct}%)</span>
                 </span>
-                <span className="font-mono text-slate-200">{pct}%</span>
+                <span className="font-mono font-semibold text-[#202420]">{pct}%</span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-1.5 w-full overflow-hidden rounded-full border border-[#202420]/10 bg-[#E6E6DE]">
                 <div
                   className={`h-full rounded-full transition-all ${BAR_STYLES[barBand]}`}
                   style={{ width: `${pct}%` }}
@@ -85,16 +85,16 @@ export default function ConfidenceBreakdown({ confidence, compact = false }) {
       </div>
 
       {missing.length > 0 && (
-        <div className="pt-1 border-t border-slate-800/80">
-          <div className="flex items-center gap-1 text-[11px] font-medium text-amber-300 mb-1">
-            <AlertTriangle className="h-3 w-3" />
+        <div className="border-t border-[#202420]/10 pt-2">
+          <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-[#9F361C]">
+            <AlertTriangle className="h-3 w-3 text-[#E76F51]" />
             <span>Evidence Gaps</span>
           </div>
           <div className="flex flex-wrap gap-1">
             {missing.map((flag) => (
               <span
                 key={flag}
-                className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono text-amber-200"
+                className="rounded border border-[#E76F51]/40 bg-[#E76F51]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#9F361C]"
               >
                 {flag}
               </span>
@@ -104,7 +104,7 @@ export default function ConfidenceBreakdown({ confidence, compact = false }) {
       )}
 
       {!compact && confidence.disclaimer && (
-        <p className="text-[10px] leading-snug text-slate-400">
+        <p className="text-[10px] leading-snug text-[#5C635C]">
           {confidence.disclaimer}
         </p>
       )}

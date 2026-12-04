@@ -83,8 +83,8 @@ export default function SystemStatusPage({ systemState }) {
         title="System Status"
         subtitle="Real-time connectivity checks across FastAPI, Gemini AI, Neo4j, ChromaDB, SentenceTransformer embeddings, and vector index sync."
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
-            <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#625BF6]/35 bg-[#625BF6]/10 px-3 py-1 text-xs font-semibold text-[#3F37C9]">
+            <Activity className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
             Live Diagnostics
           </span>
         }
@@ -93,7 +93,7 @@ export default function SystemStatusPage({ systemState }) {
             type="button"
             onClick={refreshAll}
             disabled={isChecking}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-cyan-500/15 transition hover:from-cyan-400 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+            className="atlas-pill-lime inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RefreshCw
               className={`h-4 w-4 ${isChecking ? 'animate-spin' : ''}`}
@@ -104,31 +104,40 @@ export default function SystemStatusPage({ systemState }) {
         }
       />
 
-      <section className="grid grid-cols-1 gap-4 rounded-xl border border-slate-800/80 bg-[#0b1120]/90 p-4 sm:grid-cols-4">
+      <section className="atlas-card-tactile grid grid-cols-1 gap-4 p-5 sm:grid-cols-4">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Connected</p>
-          <p className="font-mono text-xl font-semibold text-emerald-400">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
+            Connected
+          </p>
+          <p className="font-heading text-2xl font-bold text-[#202420]">
             {connectedCount} / {serviceList.length}
           </p>
         </div>
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Not Configured</p>
-          <p className="font-mono text-xl font-semibold text-amber-400">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
+            Not Configured
+          </p>
+          <p className="font-heading text-2xl font-bold text-[#4C524C]">
             {notConfiguredCount}
           </p>
         </div>
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-slate-400">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
             Disconnected / Error
           </p>
-          <p className="font-mono text-xl font-semibold text-rose-400">{issueCount}</p>
+          <p className="font-heading text-2xl font-bold text-[#E76F51]">{issueCount}</p>
         </div>
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Last Verified</p>
-          <p className="font-mono text-sm font-medium text-slate-200">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
+            Last Verified
+          </p>
+          <p className="font-mono text-sm font-bold text-[#202420]">
             {formatTimestamp(lastUpdated)}
           </p>
-          <p className="truncate font-mono text-[11px] text-slate-500" title={API_BASE_URL || 'Same-Origin (/api)'}>
+          <p
+            className="truncate font-mono text-[11px] text-[#5C635C]"
+            title={API_BASE_URL || 'Same-Origin (/api)'}
+          >
             {API_BASE_URL || 'Same-Origin (/api)'}
           </p>
         </div>
@@ -146,14 +155,13 @@ export default function SystemStatusPage({ systemState }) {
         ))}
       </section>
 
-      {/* Vector Index Synchronization Card */}
-      <section className="rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-5">
+      <section className="atlas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="font-heading text-base font-bold text-[#202420]">
               Vector Index Synchronization (Neo4j ↔ ChromaDB)
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5C635C]">
               Tracks indexed, pending, failed, stale, and orphaned vector records against Neo4j.
             </p>
           </div>
@@ -161,7 +169,7 @@ export default function SystemStatusPage({ systemState }) {
             type="button"
             onClick={handleBackfill}
             disabled={backfilling || !indexStatus?.neo4j_available}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-3.5 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420] bg-[#625BF6] px-4 py-2 text-xs font-bold text-white shadow-[2px_2px_0px_0px_#202420] hover:bg-[#524BE5] disabled:opacity-40"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${backfilling ? 'animate-spin' : ''}`}
@@ -172,45 +180,45 @@ export default function SystemStatusPage({ systemState }) {
         </div>
 
         {backfillMsg && (
-          <p className="mt-3 rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs text-cyan-200">
+          <p className="mt-3 rounded-xl border border-[#625BF6]/35 bg-[#625BF6]/10 p-3 text-xs font-medium text-[#3F37C9]">
             {backfillMsg}
           </p>
         )}
 
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-6">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Neo4j Total</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-white">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3">
+            <dt className="text-[11px] font-medium text-[#5C635C]">Neo4j Total</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#202420]">
               {indexStatus?.neo4j_total ?? 0}
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Chroma Vectors</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-cyan-300">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3">
+            <dt className="text-[11px] font-medium text-[#5C635C]">Chroma Vectors</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#625BF6]">
               {indexStatus?.chroma_total ?? 0}
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Indexed</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-emerald-400">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#D5F24B]/45 p-3">
+            <dt className="text-[11px] font-medium text-[#202420]">Indexed</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#202420]">
               {indexStatus?.indexed_count ?? 0}
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Pending Index</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-amber-400">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3">
+            <dt className="text-[11px] font-medium text-[#5C635C]">Pending Index</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#92400E]">
               {indexStatus?.pending_index_count ?? 0}
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Failed</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-rose-400">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#E76F51]/12 p-3">
+            <dt className="text-[11px] font-medium text-[#9F361C]">Failed</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#9F361C]">
               {indexStatus?.failed_index_count ?? 0}
             </dd>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <dt className="text-[11px] text-slate-400">Stale / Orphaned</dt>
-            <dd className="mt-1 font-mono text-lg font-semibold text-slate-300">
+          <div className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3">
+            <dt className="text-[11px] font-medium text-[#5C635C]">Stale / Orphaned</dt>
+            <dd className="mt-1 font-heading text-xl font-bold text-[#202420]">
               {(indexStatus?.stale_in_chroma_count ?? 0) +
                 (indexStatus?.orphaned_in_chroma_count ?? 0)}
             </dd>
@@ -218,21 +226,21 @@ export default function SystemStatusPage({ systemState }) {
         </dl>
       </section>
 
-      <section className="rounded-xl border border-[#253247] bg-[#111d30] p-5 space-y-3">
+      <section className="atlas-card space-y-3 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="font-heading text-base font-bold text-[#202420]">
               8-Component Platform Readiness Summary
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5C635C]">
               Live status across infrastructure dependencies and internal reasoning/retrieval pipelines.
             </p>
           </div>
           <span
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+            className={`rounded-full border px-3 py-0.5 font-mono text-[11px] font-semibold ${
               indexStatus?.synchronized
-                ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
-                : 'border-amber-500/35 bg-amber-500/15 text-amber-300'
+                ? 'border-[#202420]/30 bg-[#D5F24B] text-[#202420]'
+                : 'border-[#E76F51]/45 bg-[#E76F51]/14 text-[#9F361C]'
             }`}
           >
             Index Consistency:{' '}
@@ -244,7 +252,7 @@ export default function SystemStatusPage({ systemState }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+        <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
           {[
             { name: 'FastAPI Backend', status: systemState?.services?.backend?.status || 'Unknown' },
             { name: 'Neo4j Graph Store', status: systemState?.services?.neo4j?.status || 'Unknown' },
@@ -257,22 +265,22 @@ export default function SystemStatusPage({ systemState }) {
           ].map((comp) => (
             <div
               key={comp.name}
-              className="flex items-center justify-between rounded-lg border border-[#253247] bg-[#080f1e]/80 px-3 py-2"
+              className="flex items-center justify-between rounded-xl border border-[#202420]/12 bg-[#F7F7F2] px-3 py-2.5"
             >
-              <span className="text-slate-300">{comp.name}</span>
-              <span className="font-mono text-[11px] text-cyan-300">{comp.status}</span>
+              <span className="font-medium text-[#202420]">{comp.name}</span>
+              <span className="font-mono text-[11px] font-semibold text-[#625BF6]">{comp.status}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4 text-xs text-slate-400">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+      <section className="flex items-start gap-3 rounded-2xl border border-[#202420]/15 bg-[#EFEFE8] p-4 text-xs text-[#4C524C]">
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#625BF6]" aria-hidden="true" />
         <p>
-          All external credentials (<code className="text-slate-300">GEMINI_API_KEY</code>,{' '}
-          <code className="text-slate-300">NEO4J_URI</code>,{' '}
-          <code className="text-slate-300">NEO4J_PASSWORD</code>) remain strictly on the
-          FastAPI backend inside <code className="text-slate-300">backend/.env</code>. Only
+          All external credentials (<code className="font-semibold text-[#202420]">GEMINI_API_KEY</code>,{' '}
+          <code className="font-semibold text-[#202420]">NEO4J_URI</code>,{' '}
+          <code className="font-semibold text-[#202420]">NEO4J_PASSWORD</code>) remain strictly on the
+          FastAPI backend inside <code className="font-semibold text-[#202420]">backend/.env</code>. Only
           sanitized status codes, latency measurements, and safe diagnostic summaries are
           returned to the UI.
         </p>

@@ -1,8 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
-  AlertTriangle,
-  ArrowRight,
   Calendar,
   ChevronDown,
   ChevronUp,
@@ -13,12 +11,10 @@ import {
   GitBranch,
   Layers,
   Loader2,
-  MessageSquare,
   Plus,
   RefreshCw,
   Send,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
   Trash2,
 } from 'lucide-react';
@@ -47,15 +43,15 @@ const CONTEXT_OPTIONS = [
 const ANSWER_MODE_BADGES = {
   gemini_grounded: {
     label: 'Gemini Grounded',
-    cls: 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300',
+    cls: 'border-[#202420]/30 bg-[#D5F24B] text-[#202420] font-bold',
   },
   deterministic_fallback: {
     label: 'Deterministic Evidence Synthesis',
-    cls: 'border-cyan-500/30 bg-cyan-500/15 text-cyan-300',
+    cls: 'border-[#625BF6]/35 bg-[#EEF0FF] text-[#3F37C9] font-semibold',
   },
   abstention: {
     label: 'Safe Abstention',
-    cls: 'border-amber-500/30 bg-amber-500/15 text-amber-300',
+    cls: 'border-[#E76F51]/45 bg-[#FDF0EC] text-[#9F361C] font-semibold',
   },
 };
 
@@ -130,7 +126,7 @@ function AnswerWithClickableCitations({ text, citations = [], onSelectCitation }
   const parts = String(text || '').split(/(\[[A-Za-z0-9_-]+\])/g);
 
   return (
-    <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-100">
+    <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#202420]">
       {parts.map((part, idx) => {
         const match = part.match(/^\[([A-Za-z0-9_-]+)\]$/);
         if (match && citationMap[match[1]]) {
@@ -141,7 +137,7 @@ function AnswerWithClickableCitations({ text, citations = [], onSelectCitation }
               type="button"
               onClick={() => onSelectCitation(memId)}
               title={`Inspect evidence for ${memId}`}
-              className="mx-0.5 inline-flex items-center rounded border border-cyan-500/40 bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300 transition hover:bg-cyan-500/30"
+              className="mx-0.5 inline-flex items-center rounded-md border border-[#625BF6]/40 bg-[#EEF0FF] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#3F37C9] transition hover:border-[#202420] hover:bg-[#D5F24B] hover:text-[#202420]"
             >
               [{memId}]
             </button>
@@ -156,40 +152,40 @@ function AnswerWithClickableCitations({ text, citations = [], onSelectCitation }
 function CandidateCard({ item, tone = 'eligible', onInspectCitation }) {
   const borderCls =
     tone === 'conflicting'
-      ? 'border-amber-500/40 bg-amber-500/5'
+      ? 'border-[#E76F51]/50 bg-[#FDF0EC]'
       : tone === 'scheduled'
-      ? 'border-sky-500/40 bg-sky-500/5'
-      : 'border-slate-800 bg-slate-950/70';
+      ? 'border-[#625BF6]/40 bg-[#EEF0FF]'
+      : 'border-[#202420]/15 bg-[#F7F7F2]';
 
   const factors = item.ranking_factors || {};
 
   return (
-    <div className={`rounded-xl border p-3 text-xs space-y-2 ${borderCls}`}>
+    <div className={`space-y-2 rounded-xl border p-3 text-xs ${borderCls}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => onInspectCitation(item.memory_id)}
-          className="font-mono text-xs font-semibold text-cyan-300 hover:underline"
+          className="font-mono text-xs font-bold text-[#625BF6] hover:underline"
         >
           {item.memory_id}
         </button>
         <div className="flex items-center gap-1.5">
           <MemoryStatusBadge status={item.status} size="sm" />
-          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+          <span className="rounded border border-[#202420]/15 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#202420]">
             Score {(item.ranking_score ?? 0).toFixed(2)}
           </span>
         </div>
       </div>
 
-      <p className="font-medium text-white">
-        {item.entity} · <span className="text-slate-300">{item.property}</span> ={' '}
-        <span className="font-mono text-cyan-300">{item.value}</span>
+      <p className="font-heading font-bold text-[#202420]">
+        {item.entity} · <span className="font-medium text-[#5C635C]">{item.property}</span> ={' '}
+        <span className="font-mono text-[#625BF6]">{item.value}</span>
       </p>
-      <p className="text-[11px] text-slate-400 line-clamp-2">{item.raw_text}</p>
+      <p className="line-clamp-2 text-[11px] text-[#4C524C]">{item.raw_text}</p>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
-        <span>{formatContextSummary(item.context)}</span>
-        <span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#5C635C]">
+        <span className="font-mono">{formatContextSummary(item.context)}</span>
+        <span className="font-mono">
           via {(item.retrieval_sources || []).join(' + ') || 'hybrid'}
         </span>
       </div>
@@ -200,15 +196,15 @@ function CandidateCard({ item, tone = 'eligible', onInspectCitation }) {
             const val = Number(factors[key] ?? 0);
             return (
               <div key={key} className="space-y-0.5">
-                <div className="flex items-center justify-between text-[10px] text-slate-400">
+                <div className="flex items-center justify-between text-[10px] text-[#5C635C]">
                   <span>{label}</span>
-                  <span className="font-mono text-slate-300">
+                  <span className="font-mono font-semibold text-[#202420]">
                     {Math.round(val * 100)}%
                   </span>
                 </div>
-                <div className="h-1 w-full rounded-full bg-slate-800">
+                <div className="h-1.5 w-full rounded-full bg-[#E6E6DE]">
                   <div
-                    className="h-1 rounded-full bg-cyan-400"
+                    className="h-1.5 rounded-full bg-[#625BF6]"
                     style={{ width: `${Math.min(100, Math.round(val * 100))}%` }}
                   />
                 </div>
@@ -238,7 +234,7 @@ export default function AskMemoryMeshPage() {
   const [error, setError] = useState(null);
 
   const [showInspector, setShowInspector] = useState(true);
-  const [inspectorTab, setInspectorTab] = useState('evidence'); // 'evidence' | 'trace'
+  const [inspectorTab, setInspectorTab] = useState('evidence');
   const [showExcluded, setShowExcluded] = useState(false);
   const [modalMemoryId, setModalMemoryId] = useState('');
 
@@ -408,16 +404,16 @@ export default function AskMemoryMeshPage() {
             <button
               type="button"
               onClick={() => setShowInspector((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-500/50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#202420] hover:bg-[#EFEFE8]"
             >
               {showInspector ? (
                 <>
-                  <EyeOff className="h-3.5 w-3.5 text-cyan-400" />
+                  <EyeOff className="h-3.5 w-3.5 text-[#625BF6]" />
                   Hide Evidence Panel
                 </>
               ) : (
                 <>
-                  <Eye className="h-3.5 w-3.5 text-cyan-400" />
+                  <Eye className="h-3.5 w-3.5 text-[#625BF6]" />
                   Show Evidence Panel
                 </>
               )}
@@ -425,7 +421,7 @@ export default function AskMemoryMeshPage() {
             <button
               type="button"
               onClick={handleNewConversation}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="atlas-pill-lime inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
             >
               <Plus className="h-3.5 w-3.5" />
               New Chat
@@ -434,81 +430,66 @@ export default function AskMemoryMeshPage() {
         }
       />
 
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
-        {/* Left Conversation Sidebar */}
-        <aside className="w-full shrink-0 rounded-2xl border border-slate-800/80 bg-[#0b1120]/90 p-3.5 lg:w-64 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Sessions ({conversations.length})
+      {/* Horizontal Session Rail (Replaces legacy 3rd vertical sidebar column) */}
+      <div className="atlas-card flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-0.5">
+          <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
+            Sessions ({conversations.length}):
+          </span>
+          {conversations.length === 0 ? (
+            <span className="text-xs text-[#6C726B]">
+              Local runtime session starts automatically on first question
             </span>
-            <button
-              type="button"
-              onClick={refreshConversations}
-              title="Refresh sessions"
-              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 text-[11px] text-slate-400">
-            Sessions are stored in local backend runtime memory (isolated from factual memory).
-          </div>
-
-          <div className="max-h-72 space-y-1.5 overflow-y-auto lg:max-h-[540px]">
-            {conversations.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-800 p-4 text-center text-xs text-slate-500">
-                Start asking below to open your first conversation thread.
-              </p>
-            ) : (
-              conversations.map((conv) => {
-                const active = conv.conversation_id === activeConversationId;
-                return (
-                  <div
-                    key={conv.conversation_id}
-                    onClick={() => handleSelectConversation(conv.conversation_id)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleSelectConversation(conv.conversation_id);
-                    }}
-                    className={`group flex cursor-pointer items-start justify-between gap-2 rounded-xl border p-2.5 text-left transition ${
-                      active
-                        ? 'border-cyan-500/60 bg-cyan-500/10 text-white'
-                        : 'border-slate-800/80 bg-slate-950/50 text-slate-300 hover:border-slate-700'
-                    }`}
+          ) : (
+            conversations.map((conv) => {
+              const active = conv.conversation_id === activeConversationId;
+              return (
+                <div
+                  key={conv.conversation_id}
+                  onClick={() => handleSelectConversation(conv.conversation_id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleSelectConversation(conv.conversation_id);
+                  }}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                    active
+                      ? 'border-[#202420] bg-[#D5F24B] text-[#202420]'
+                      : 'border-[#202420]/15 bg-[#F7F7F2] text-[#4C524C] hover:bg-white hover:text-[#202420]'
+                  }`}
+                >
+                  <span className="max-w-[160px] truncate">{conv.title}</span>
+                  <span className="font-mono text-[10px] opacity-75">({conv.message_count})</span>
+                  <button
+                    type="button"
+                    onClick={(e) => handleDeleteConversation(conv.conversation_id, e)}
+                    aria-label={`Delete ${conv.title}`}
+                    className="rounded-full p-0.5 text-[#5C635C] hover:bg-[#E76F51] hover:text-white"
                   >
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-medium">{conv.title}</p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        {conv.message_count} messages
-                        {conv.active_entities?.length > 0
-                          ? ` · ${conv.active_entities[0]}`
-                          : ''}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => handleDeleteConversation(conv.conversation_id, e)}
-                      aria-label={`Delete ${conv.title}`}
-                      className="rounded p-1 text-slate-500 opacity-70 hover:bg-rose-500/20 hover:text-rose-300 group-hover:opacity-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </aside>
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              );
+            })
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={refreshConversations}
+          title="Refresh sessions"
+          className="shrink-0 rounded-lg border border-[#202420]/15 bg-[#F7F7F2] p-1.5 text-[#5C635C] hover:bg-white hover:text-[#202420]"
+        >
+          <RefreshCw className="h-3.5 w-3.5" />
+        </button>
+      </div>
 
-        {/* Center Main QA Thread */}
-        <section className="flex min-w-0 flex-1 flex-col rounded-2xl border border-slate-800/80 bg-[#0b1120]/90">
-          {/* Temporal & Context Filters */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+      {/* Main Two-Pane Editorial Grounded QA Workbench */}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch">
+        <section className="atlas-card-tactile flex min-w-0 flex-1 flex-col bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#202420]/12 bg-[#EFEFE8]/70 px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                <Calendar className="h-3.5 w-3.5 text-cyan-400" />
+              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#202420]">
+                <Calendar className="h-3.5 w-3.5 text-[#625BF6]" />
                 <span>As-of Date:</span>
                 <input
                   type="text"
@@ -516,17 +497,17 @@ export default function AskMemoryMeshPage() {
                   onChange={(e) => setAsOfDate(e.target.value)}
                   placeholder="YYYY-MM-DD"
                   aria-label="As-of date filter"
-                  className="w-28 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+                  className="w-28 rounded-lg border border-[#202420]/20 bg-white px-2.5 py-1 font-mono text-xs text-[#202420] placeholder:text-[#6C726B] focus:border-[#625BF6] focus:outline-none"
                 />
               </label>
 
-              <label className="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                <Layers className="h-3.5 w-3.5 text-purple-400" />
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#202420]">
+                <Layers className="h-3.5 w-3.5 text-[#625BF6]" />
                 <select
                   value={contextEnv}
                   onChange={(e) => setContextEnv(e.target.value)}
                   aria-label="Context environment override"
-                  className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                  className="rounded-lg border border-[#202420]/20 bg-white px-2.5 py-1 text-xs font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
                 >
                   {CONTEXT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -543,38 +524,37 @@ export default function AskMemoryMeshPage() {
                     setAsOfDate('');
                     setContextEnv('');
                   }}
-                  className="text-[11px] text-cyan-400 hover:underline"
+                  className="text-[11px] font-semibold text-[#625BF6] hover:underline"
                 >
                   Reset filters
                 </button>
               )}
             </div>
 
-            <span className="text-[11px] text-slate-500">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C635C]">
               Read-only factual QA · Zero write mutations
             </span>
           </div>
 
-          {/* Chat Thread */}
-          <div className="flex-1 space-y-4 overflow-y-auto p-4 min-h-[380px] max-h-[560px]">
+          <div className="min-h-[380px] max-h-[560px] flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
             {thread.length === 0 ? (
-              <div className="space-y-4 py-4">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5 text-center space-y-2">
-                  <Sparkles className="mx-auto h-7 w-7 text-cyan-400" />
-                  <h3 className="text-sm font-semibold text-white">
+              <div className="space-y-5 py-3">
+                <div className="space-y-2 rounded-2xl border border-[#202420]/15 bg-[#F7F7F2] p-6 text-center">
+                  <Sparkles className="mx-auto h-7 w-7 text-[#625BF6]" />
+                  <h3 className="font-heading text-base font-bold text-[#202420]">
                     Ask a Verified Question About Stored Memories
                   </h3>
-                  <p className="mx-auto max-w-xl text-xs text-slate-400">
+                  <p className="mx-auto max-w-xl text-xs text-[#4C524C]">
                     MemoryMesh combines Neo4j graph traversal, ChromaDB semantic retrieval,
                     temporal validity filtering, context scoping, and conflict disclosure.
                   </p>
                 </div>
 
                 <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="mb-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
                     Suggested Dataset Queries
                   </p>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {suggestedQuestions.map((s) => (
                       <button
                         key={s.label}
@@ -587,12 +567,12 @@ export default function AskMemoryMeshPage() {
                             context_override: s.context_override,
                           });
                         }}
-                        className="flex flex-col items-start rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-left transition hover:border-cyan-500/50 hover:bg-slate-900"
+                        className="flex flex-col items-start rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3 text-left transition hover:border-[#202420] hover:bg-[#D5F24B]/45"
                       >
-                        <span className="text-[11px] font-semibold text-cyan-300">
+                        <span className="font-mono text-[11px] font-bold text-[#625BF6]">
                           {s.label}
                         </span>
-                        <span className="mt-1 text-xs text-slate-200">{s.question}</span>
+                        <span className="mt-1 text-xs font-medium text-[#202420]">{s.question}</span>
                       </button>
                     ))}
                   </div>
@@ -603,10 +583,10 @@ export default function AskMemoryMeshPage() {
                 if (msg.role === 'user') {
                   return (
                     <div key={msg.message_id} className="flex justify-end">
-                      <div className="max-w-2xl rounded-2xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-white">
+                      <div className="max-w-2xl rounded-2xl border border-[#202420] bg-[#202420] px-4 py-3 text-sm text-[#F7F7F2] shadow-[2px_2px_0px_0px_#D5F24B]">
                         <p>{msg.content}</p>
                         {(msg.as_of_date || msg.context_override) && (
-                          <div className="mt-1.5 flex flex-wrap gap-2 text-[10px] text-cyan-200">
+                          <div className="mt-1.5 flex flex-wrap gap-2 font-mono text-[10px] text-[#D5F24B]">
                             {msg.as_of_date && <span>As of: {msg.as_of_date}</span>}
                             {msg.context_override && (
                               <span>Context: {msg.context_override}</span>
@@ -630,27 +610,24 @@ export default function AskMemoryMeshPage() {
                 return (
                   <div key={msg.message_id} className="flex justify-start">
                     <div
-                      className={`w-full max-w-3xl rounded-2xl border p-4 space-y-3 ${
+                      className={`w-full max-w-3xl space-y-3 rounded-2xl border p-4 ${
                         isInspected
-                          ? 'border-cyan-500/40 bg-slate-950/90'
-                          : 'border-slate-800 bg-slate-950/70'
+                          ? 'border-[#625BF6] bg-[#F7F7F2]'
+                          : 'border-[#202420]/15 bg-[#F7F7F2]'
                       }`}
                     >
-                      {/* Assistant Header Meta */}
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`rounded-full border px-2 py-0.5 font-medium ${modeInfo.cls}`}
-                          >
+                          <span className={`rounded-full border px-2.5 py-0.5 ${modeInfo.cls}`}>
                             {modeInfo.label}
                           </span>
                           {(res?.intent || msg.intent) && (
-                            <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-slate-300">
+                            <span className="rounded border border-[#202420]/15 bg-white px-2 py-0.5 font-mono text-[#202420]">
                               {res?.intent || msg.intent}
                             </span>
                           )}
                           {res?.processing_time_ms !== undefined && (
-                            <span className="inline-flex items-center gap-1 font-mono text-slate-400">
+                            <span className="inline-flex items-center gap-1 font-mono text-[#5C635C]">
                               <Clock className="h-3 w-3" />
                               {res.processing_time_ms} ms
                             </span>
@@ -665,7 +642,7 @@ export default function AskMemoryMeshPage() {
                                 setInspectorTab('trace');
                                 setShowInspector(true);
                               }}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-300 hover:underline"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#625BF6] hover:underline"
                             >
                               Why This Answer
                             </button>
@@ -676,26 +653,24 @@ export default function AskMemoryMeshPage() {
                                 setInspectorTab('evidence');
                                 setShowInspector(true);
                               }}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-400 hover:underline"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#202420] hover:underline"
                             >
-                              <FileSearch className="h-3.5 w-3.5" />
+                              <FileSearch className="h-3.5 w-3.5 text-[#625BF6]" />
                               Inspect Evidence ({res.selected_memories?.length || 0})
                             </button>
                           </div>
                         )}
                       </div>
 
-                      {/* Grounded Answer Body */}
                       <AnswerWithClickableCitations
                         text={msg.content}
                         citations={citations}
                         onSelectCitation={(id) => setModalMemoryId(id)}
                       />
 
-                      {/* Clickable Citation Pills */}
                       {citations.length > 0 && (
-                        <div className="space-y-1.5 border-t border-slate-800/80 pt-2.5">
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        <div className="space-y-1.5 border-t border-[#202420]/10 pt-2.5">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
                             Verified Citations (Click to inspect provenance &amp; history)
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -704,12 +679,12 @@ export default function AskMemoryMeshPage() {
                                 key={c.memory_id}
                                 type="button"
                                 onClick={() => setModalMemoryId(c.memory_id)}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-cyan-500/60 hover:text-cyan-200"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#202420]/20 bg-white px-2.5 py-1 text-[11px] text-[#202420] transition hover:border-[#202420] hover:bg-[#D5F24B]"
                               >
-                                <span className="font-mono font-semibold text-cyan-300">
+                                <span className="font-mono font-bold text-[#625BF6]">
                                   [{c.memory_id}]
                                 </span>
-                                <span className="truncate max-w-[210px]">
+                                <span className="max-w-[210px] truncate font-medium">
                                   {c.entity} · {c.property} = {c.value}
                                 </span>
                               </button>
@@ -718,22 +693,21 @@ export default function AskMemoryMeshPage() {
                         </div>
                       )}
 
-                      {/* Conflict Disclosure */}
                       {conflictNotes.length > 0 && (
-                        <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-100 space-y-1">
+                        <div className="space-y-1 rounded-xl border border-[#E76F51]/50 bg-[#FDF0EC] p-3 text-xs text-[#8C2D15]">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300">
-                              <ShieldAlert className="h-4 w-4" />
+                            <span className="inline-flex items-center gap-1.5 font-bold text-[#9F361C]">
+                              <ShieldAlert className="h-4 w-4 text-[#E76F51]" />
                               Conflict / Disputed Claim Notice
                             </span>
                             <Link
                               to="/conflicts"
-                              className="text-[11px] font-medium text-cyan-300 hover:underline"
+                              className="text-[11px] font-semibold text-[#625BF6] hover:underline"
                             >
                               Conflict Center →
                             </Link>
                           </div>
-                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-amber-100/90">
+                          <ul className="list-disc space-y-0.5 pl-4 text-[11px]">
                             {conflictNotes.map((note, idx) => (
                               <li key={idx}>{note}</li>
                             ))}
@@ -741,22 +715,19 @@ export default function AskMemoryMeshPage() {
                         </div>
                       )}
 
-                      {/* Clarification Prompt */}
                       {res?.clarification_needed && res?.suggested_clarification && (
-                        <div className="rounded-xl border border-sky-500/35 bg-sky-500/10 p-3 text-xs text-sky-200">
+                        <div className="rounded-xl border border-[#625BF6]/35 bg-[#EEF0FF] p-3 text-xs text-[#2E27A6]">
                           <strong>Clarification helpful:</strong> {res.suggested_clarification}
                         </div>
                       )}
 
-                      {/* Limitations */}
                       {limitations.length > 0 && (
-                        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5 text-[11px] text-slate-400">
-                          <span className="font-semibold text-slate-300">Limitations: </span>
+                        <div className="rounded-xl border border-[#202420]/12 bg-white p-2.5 text-[11px] text-[#5C635C]">
+                          <span className="font-semibold text-[#202420]">Limitations: </span>
                           {limitations.join(' · ')}
                         </div>
                       )}
 
-                      {/* Historical turn summary without live cached response */}
                       {!res && msg.cited_memory_ids?.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {msg.cited_memory_ids.map((id) => (
@@ -764,7 +735,7 @@ export default function AskMemoryMeshPage() {
                               key={id}
                               type="button"
                               onClick={() => setModalMemoryId(id)}
-                              className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-cyan-300 hover:border-cyan-500"
+                              className="rounded border border-[#625BF6]/35 bg-[#EEF0FF] px-2 py-0.5 font-mono text-[11px] font-bold text-[#3F37C9] hover:bg-[#D5F24B] hover:text-[#202420]"
                             >
                               [{id}]
                             </button>
@@ -778,8 +749,8 @@ export default function AskMemoryMeshPage() {
             )}
 
             {asking && (
-              <div className="flex items-center gap-2.5 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-300">
-                <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
+              <div className="flex items-center gap-2.5 rounded-2xl border border-[#625BF6]/35 bg-[#EEF0FF] p-4 text-xs font-medium text-[#3F37C9]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#625BF6]" />
                 <span>
                   Running hybrid graph + vector retrieval, temporal/context filters, and citation checks...
                 </span>
@@ -788,11 +759,10 @@ export default function AskMemoryMeshPage() {
             <div ref={threadEndRef} />
           </div>
 
-          {/* Error + Retry */}
           {error && (
-            <div className="mx-4 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200">
+            <div className="mx-4 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E76F51]/50 bg-[#FDF0EC] px-3.5 py-2.5 text-xs text-[#8C2D15]">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#E76F51]" />
                 <span>{error}</span>
               </div>
               {lastFailedPayload && (
@@ -804,7 +774,7 @@ export default function AskMemoryMeshPage() {
                       lastFailedPayload.overrides
                     )
                   }
-                  className="rounded-lg border border-rose-400/40 bg-rose-500/20 px-2.5 py-1 font-medium text-white hover:bg-rose-500/30"
+                  className="rounded-lg border border-[#E76F51] bg-white px-2.5 py-1 font-semibold text-[#9F361C] hover:bg-[#E76F51] hover:text-white"
                 >
                   Retry Query
                 </button>
@@ -812,10 +782,9 @@ export default function AskMemoryMeshPage() {
             </div>
           )}
 
-          {/* Input Composer */}
           <form
             onSubmit={handleFormSubmit}
-            className="border-t border-slate-800 p-4 space-y-2"
+            className="space-y-2 border-t border-[#202420]/12 bg-[#F7F7F2] p-4"
           >
             <div className="flex items-end gap-2">
               <textarea
@@ -830,12 +799,12 @@ export default function AskMemoryMeshPage() {
                 }}
                 placeholder="Ask about current facts, historical values, staging/dev contexts, unresolved conflicts, or dependency impact..."
                 aria-label="Ask MemoryMesh question input"
-                className="flex-1 resize-none rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="flex-1 resize-none rounded-xl border border-[#202420]/20 bg-white px-3.5 py-2.5 text-sm text-[#202420] placeholder:text-[#6C726B] focus:border-[#625BF6] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={asking || !question.trim()}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-500 px-4 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="atlas-pill-lime inline-flex h-11 items-center gap-2 rounded-xl px-5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 Ask
@@ -844,28 +813,27 @@ export default function AskMemoryMeshPage() {
           </form>
         </section>
 
-        {/* Right Evidence & Retrieval Trace Panel */}
         {showInspector && (
-          <aside className="w-full shrink-0 rounded-2xl border border-slate-800/80 bg-[#0b1120]/90 p-4 xl:w-96 flex flex-col gap-3">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <aside className="atlas-card flex w-full shrink-0 flex-col gap-3 p-4 lg:w-96">
+            <div className="flex items-center justify-between border-b border-[#202420]/12 pb-3">
               <div>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="font-heading text-sm font-bold text-[#202420]">
                   Evidence &amp; Retrieval Trace
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="font-mono text-[11px] text-[#5C635C]">
                   {inspectedResponse
                     ? `Query ${inspectedResponse.query_id}`
                     : 'Run a question to inspect retrieval factors'}
                 </p>
               </div>
-              <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-[11px]">
+              <div className="inline-flex rounded-xl border border-[#202420]/15 bg-[#EFEFE8] p-0.5 text-[11px] font-bold">
                 <button
                   type="button"
                   onClick={() => setInspectorTab('evidence')}
-                  className={`rounded-md px-2.5 py-1 font-medium ${
+                  className={`rounded-lg px-2.5 py-1 ${
                     inspectorTab === 'evidence'
-                      ? 'bg-cyan-500/20 text-cyan-300'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#D5F24B] text-[#202420]'
+                      : 'text-[#5C635C] hover:text-[#202420]'
                   }`}
                 >
                   Evidence
@@ -873,10 +841,10 @@ export default function AskMemoryMeshPage() {
                 <button
                   type="button"
                   onClick={() => setInspectorTab('trace')}
-                  className={`rounded-md px-2.5 py-1 font-medium ${
+                  className={`rounded-lg px-2.5 py-1 ${
                     inspectorTab === 'trace'
-                      ? 'bg-cyan-500/20 text-cyan-300'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#625BF6] text-white'
+                      : 'text-[#5C635C] hover:text-[#202420]'
                   }`}
                 >
                   Why This Answer
@@ -885,13 +853,13 @@ export default function AskMemoryMeshPage() {
             </div>
 
             {!inspectedResponse ? (
-              <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/40 p-6 text-center text-xs text-slate-500">
+              <div className="rounded-xl border border-dashed border-[#202420]/20 bg-[#F7F7F2] p-6 text-center text-xs text-[#5C635C]">
                 Selected memories, conflicting candidates, dependency paths, and filtering traces will appear here.
               </div>
             ) : inspectorTab === 'evidence' ? (
               <div className="max-h-[600px] space-y-3 overflow-y-auto pr-1">
                 <div>
-                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
                     Selected Supporting Memories ({inspectedResponse.selected_memories?.length || 0})
                   </p>
                   {inspectedResponse.selected_memories?.length ? (
@@ -906,7 +874,7 @@ export default function AskMemoryMeshPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-500">
+                    <p className="rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3 text-xs text-[#5C635C]">
                       No eligible supporting memories matched this query scope.
                     </p>
                   )}
@@ -914,7 +882,7 @@ export default function AskMemoryMeshPage() {
 
                 {inspectedResponse.conflicting_memories?.length > 0 && (
                   <div>
-                    <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                    <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9F361C]">
                       Conflicting / Disputed ({inspectedResponse.conflicting_memories.length})
                     </p>
                     <div className="space-y-2">
@@ -932,7 +900,7 @@ export default function AskMemoryMeshPage() {
 
                 {inspectedResponse.scheduled_memories?.length > 0 && (
                   <div>
-                    <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+                    <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#3F37C9]">
                       Scheduled / Future Plans ({inspectedResponse.scheduled_memories.length})
                     </p>
                     <div className="space-y-2">
@@ -949,15 +917,15 @@ export default function AskMemoryMeshPage() {
                 )}
 
                 {inspectedResponse.dependency_paths?.length > 0 && (
-                  <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 p-3 text-xs space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-semibold text-purple-200">
-                      <GitBranch className="h-3.5 w-3.5 text-purple-400" />
+                  <div className="space-y-1.5 rounded-xl border border-[#625BF6]/30 bg-[#EEF0FF] p-3 text-xs">
+                    <div className="flex items-center gap-1.5 font-heading font-bold text-[#3F37C9]">
+                      <GitBranch className="h-3.5 w-3.5 text-[#625BF6]" />
                       <span>Dependency Paths ({inspectedResponse.dependency_paths.length})</span>
                     </div>
                     {inspectedResponse.dependency_paths.map((dep, idx) => (
-                      <div key={idx} className="text-[11px] text-slate-300">
-                        <span className="font-medium text-white">{dep.canonical_name}</span>{' '}
-                        <span className="text-slate-400">
+                      <div key={idx} className="text-[11px] text-[#202420]">
+                        <span className="font-bold">{dep.canonical_name}</span>{' '}
+                        <span className="text-[#5C635C]">
                           (hop {dep.depth} · {dep.impact_note})
                         </span>
                       </div>
@@ -966,63 +934,62 @@ export default function AskMemoryMeshPage() {
                 )}
 
                 {inspectedResponse.decision_explanations?.length > 0 && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs space-y-1.5">
-                    <p className="font-semibold text-slate-200">
+                  <div className="space-y-1.5 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3 text-xs">
+                    <p className="font-heading font-bold text-[#202420]">
                       Phase 4 Decision Logs ({inspectedResponse.decision_explanations.length})
                     </p>
                     {inspectedResponse.decision_explanations.map((dec) => (
                       <div
                         key={dec.decision_id}
-                        className="rounded-lg border border-slate-800 bg-[#0b1120] p-2 text-[11px]"
+                        className="rounded-lg border border-[#202420]/10 bg-white p-2 text-[11px]"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-cyan-300">
+                          <span className="font-mono font-bold text-[#625BF6]">
                             {dec.selected_action || dec.recommended_action}
                           </span>
-                          <span className="text-slate-500">{dec.decision_id}</span>
+                          <span className="font-mono text-[#5C635C]">{dec.decision_id}</span>
                         </div>
-                        <p className="mt-1 text-slate-400">{dec.explanation}</p>
+                        <p className="mt-1 text-[#4C524C]">{dec.explanation}</p>
                       </div>
                     ))}
                   </div>
                 )}
               </div>
             ) : (
-              /* Trace Tab */
               <div className="max-h-[600px] space-y-3 overflow-y-auto pr-1 text-xs">
                 {inspectedResponse.retrieval_trace && (
                   <>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-1.5">
-                      <p className="font-semibold text-slate-200">Query Parsing &amp; Scope</p>
-                      <div className="space-y-1 text-[11px] text-slate-300">
+                    <div className="space-y-1.5 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3">
+                      <p className="font-heading font-bold text-[#202420]">Query Parsing &amp; Scope</p>
+                      <div className="space-y-1 text-[11px] text-[#3A3F3A]">
                         <div>
-                          <span className="text-slate-500">Intent: </span>
-                          <span className="font-mono text-cyan-300">
+                          <span className="text-[#5C635C]">Intent: </span>
+                          <span className="font-mono font-bold text-[#625BF6]">
                             {inspectedResponse.retrieval_trace.query_intent}
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-500">Entities: </span>
+                          <span className="text-[#5C635C]">Entities: </span>
                           <span>
                             {(inspectedResponse.retrieval_trace.entities_resolved || []).join(', ') ||
                               'none resolved'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-500">Properties: </span>
+                          <span className="text-[#5C635C]">Properties: </span>
                           <span className="font-mono">
                             {(inspectedResponse.retrieval_trace.properties_resolved || []).join(', ') ||
                               'unspecified'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-500">Context: </span>
-                          <span className="text-purple-300">
+                          <span className="text-[#5C635C]">Context: </span>
+                          <span className="font-mono font-semibold text-[#625BF6]">
                             {formatContextSummary(inspectedResponse.retrieval_trace.context)}
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-500">Temporal Scope: </span>
+                          <span className="text-[#5C635C]">Temporal Scope: </span>
                           <span className="font-mono">
                             {inspectedResponse.retrieval_trace.temporal_scope?.type || 'current'}
                             {inspectedResponse.retrieval_trace.temporal_scope?.as_of
@@ -1033,35 +1000,35 @@ export default function AskMemoryMeshPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
-                      <p className="font-semibold text-slate-200">Candidate Funnel &amp; Exclusions</p>
+                    <div className="space-y-2 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3">
+                      <p className="font-heading font-bold text-[#202420]">Candidate Funnel &amp; Exclusions</p>
                       <div className="grid grid-cols-2 gap-2 text-[11px]">
-                        <div className="rounded-lg bg-[#0b1120] p-2">
-                          <span className="text-slate-500">Graph hits</span>
-                          <p className="font-mono text-sm font-bold text-white">
+                        <div className="rounded-lg border border-[#202420]/10 bg-white p-2">
+                          <span className="text-[#5C635C]">Graph hits</span>
+                          <p className="font-heading text-sm font-bold text-[#202420]">
                             {inspectedResponse.retrieval_trace.graph_candidate_count}
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0b1120] p-2">
-                          <span className="text-slate-500">Vector hits</span>
-                          <p className="font-mono text-sm font-bold text-white">
+                        <div className="rounded-lg border border-[#202420]/10 bg-white p-2">
+                          <span className="text-[#5C635C]">Vector hits</span>
+                          <p className="font-heading text-sm font-bold text-[#202420]">
                             {inspectedResponse.retrieval_trace.vector_candidate_count}
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0b1120] p-2">
-                          <span className="text-slate-500">Merged unique</span>
-                          <p className="font-mono text-sm font-bold text-white">
+                        <div className="rounded-lg border border-[#202420]/10 bg-white p-2">
+                          <span className="text-[#5C635C]">Merged unique</span>
+                          <p className="font-heading text-sm font-bold text-[#202420]">
                             {inspectedResponse.retrieval_trace.merged_candidate_count}
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0b1120] p-2">
-                          <span className="text-slate-500">Eligible</span>
-                          <p className="font-mono text-sm font-bold text-emerald-300">
+                        <div className="rounded-lg border border-[#202420]/20 bg-[#D5F24B]/70 p-2">
+                          <span className="font-semibold text-[#202420]">Eligible</span>
+                          <p className="font-heading text-sm font-bold text-[#202420]">
                             {inspectedResponse.retrieval_trace.eligible_memory_count}
                           </p>
                         </div>
                       </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] text-slate-400">
+                      <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] text-[#5C635C]">
                         <span>
                           Historical filtered: {inspectedResponse.retrieval_trace.historical_excluded_count}
                         </span>
@@ -1077,9 +1044,9 @@ export default function AskMemoryMeshPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
-                      <p className="font-semibold text-slate-200">Execution Timings &amp; Citation Audit</p>
-                      <div className="space-y-1 text-[11px] text-slate-300 font-mono">
+                    <div className="space-y-2 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3">
+                      <p className="font-heading font-bold text-[#202420]">Execution Timings &amp; Citation Audit</p>
+                      <div className="space-y-1 font-mono text-[11px] text-[#3A3F3A]">
                         <div>Retrieval: {inspectedResponse.retrieval_latency_ms} ms</div>
                         <div>Answer gen: {inspectedResponse.generation_latency_ms} ms</div>
                         <div>End-to-end: {inspectedResponse.processing_time_ms} ms</div>
@@ -1092,20 +1059,20 @@ export default function AskMemoryMeshPage() {
                     </div>
 
                     {inspectedResponse.retrieval_trace.excluded_candidates?.length > 0 && (
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                      <div className="rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3">
                         <button
                           type="button"
                           onClick={() => setShowExcluded((v) => !v)}
-                          className="flex w-full items-center justify-between text-left font-semibold text-slate-200"
+                          className="flex w-full items-center justify-between text-left font-heading font-bold text-[#202420]"
                         >
                           <span>
                             Excluded Candidates (
                             {inspectedResponse.retrieval_trace.excluded_candidates.length})
                           </span>
                           {showExcluded ? (
-                            <ChevronUp className="h-4 w-4 text-slate-400" />
+                            <ChevronUp className="h-4 w-4 text-[#5C635C]" />
                           ) : (
-                            <ChevronDown className="h-4 w-4 text-slate-400" />
+                            <ChevronDown className="h-4 w-4 text-[#5C635C]" />
                           )}
                         </button>
 
@@ -1114,17 +1081,17 @@ export default function AskMemoryMeshPage() {
                             {inspectedResponse.retrieval_trace.excluded_candidates.map((ex) => (
                               <div
                                 key={`${ex.memory_id}-${(ex.reason_codes || []).join(',')}`}
-                                className="rounded-lg border border-slate-800 bg-[#0b1120] p-2 text-[11px]"
+                                className="rounded-xl border border-[#E76F51]/35 bg-white p-2.5 text-[11px]"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="font-mono text-amber-300">
+                                  <span className="font-mono font-bold text-[#9F361C]">
                                     {ex.memory_id} ({ex.status})
                                   </span>
-                                  <span className="text-[10px] text-slate-500">
+                                  <span className="font-mono text-[10px] text-[#5C635C]">
                                     {(ex.reason_codes || []).join(', ')}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-slate-400">{ex.reason}</p>
+                                <p className="mt-1 text-[#4C524C]">{ex.reason}</p>
                               </div>
                             ))}
                           </div>
@@ -1139,7 +1106,6 @@ export default function AskMemoryMeshPage() {
         )}
       </div>
 
-      {/* Clickable Citation Evidence Modal */}
       {modalMemoryId && (
         <CitationEvidenceModal
           memoryId={modalMemoryId}

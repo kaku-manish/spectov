@@ -18,8 +18,8 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 function RouteLoader() {
   return (
-    <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-[#253247] bg-[#111d30] p-8 text-sm text-slate-400">
-      Loading workspace module...
+    <div className="atlas-card flex min-h-[320px] items-center justify-center p-8 text-sm font-medium text-[#4C524C]">
+      Loading Neural Atlas module...
     </div>
   );
 }

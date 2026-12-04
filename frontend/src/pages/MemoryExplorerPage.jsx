@@ -51,8 +51,8 @@ const STATUS_OPTIONS = [
 
 export default function MemoryExplorerPage({ systemState }) {
   const [searchParams] = useSearchParams();
-  const [searchMode, setSearchMode] = useState('keyword'); // 'keyword' | 'semantic'
-  const [viewMode, setViewMode] = useState('table'); // 'table' | 'cards'
+  const [searchMode, setSearchMode] = useState('keyword');
+  const [viewMode, setViewMode] = useState('table');
   const [sortKey, setSortKey] = useState('recorded_at');
   const [sortDir, setSortDir] = useState('desc');
   const [memories, setMemories] = useState([]);
@@ -61,7 +61,6 @@ export default function MemoryExplorerPage({ systemState }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Semantic search state
   const [semanticQuery, setSemanticQuery] = useState('');
   const [semanticHits, setSemanticHits] = useState([]);
   const [semanticMeta, setSemanticMeta] = useState(null);
@@ -145,9 +144,7 @@ export default function MemoryExplorerPage({ systemState }) {
           inspectMemory(mem);
         }
       })
-      .catch(() => {
-        // Ignore unavailable deep-link ID cleanly
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -294,24 +291,24 @@ export default function MemoryExplorerPage({ systemState }) {
         title="Memory Explorer"
         subtitle="Query stored Neo4j memories by structured attributes or search semantically via SentenceTransformer + ChromaDB."
         badge={
-          <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 font-mono text-xs text-cyan-300">
+          <span className="rounded-full border border-[#202420] bg-[#D5F24B] px-3 py-1 font-mono text-xs font-bold text-[#202420]">
             {searchMode === 'keyword'
               ? `${total} total records`
               : `${semanticHits.length} semantic match(es)`}
           </span>
         }
         actions={
-          <div className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1">
+          <div className="inline-flex rounded-xl border border-[#202420]/20 bg-[#EFEFE8] p-1">
             <button
               type="button"
               onClick={() => {
                 setError(null);
                 setSearchMode('keyword');
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 searchMode === 'keyword'
-                  ? 'bg-slate-800 text-white'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'border border-[#202420]/25 bg-white text-[#202420] shadow-xs'
+                  : 'text-[#5C635C] hover:text-[#202420]'
               }`}
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
@@ -323,10 +320,10 @@ export default function MemoryExplorerPage({ systemState }) {
                 setError(null);
                 setSearchMode('semantic');
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 searchMode === 'semantic'
-                  ? 'border border-cyan-500/30 bg-cyan-500/15 text-cyan-200'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'border border-[#202420] bg-[#625BF6] text-white shadow-xs'
+                  : 'text-[#5C635C] hover:text-[#202420]'
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -336,7 +333,7 @@ export default function MemoryExplorerPage({ systemState }) {
               <button
                 type="button"
                 onClick={() => setViewMode((v) => (v === 'table' ? 'cards' : 'table'))}
-                className="ml-1 rounded-lg border border-[#253247] bg-[#111d30] px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-500/40"
+                className="ml-1 rounded-lg border border-[#202420]/20 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B]"
               >
                 {viewMode === 'table' ? 'Cards View' : 'Table View'}
               </button>
@@ -346,10 +343,10 @@ export default function MemoryExplorerPage({ systemState }) {
       />
 
       {searchMode === 'keyword' ? (
-        <section className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-4 md:grid-cols-3 xl:grid-cols-6">
+        <section className="atlas-card grid grid-cols-1 gap-3 p-4 md:grid-cols-3 xl:grid-cols-6">
           <div className="relative xl:col-span-2">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6C726B]"
               aria-hidden="true"
             />
             <input
@@ -359,7 +356,7 @@ export default function MemoryExplorerPage({ systemState }) {
                 setFilters((p) => ({ ...p, search: e.target.value }));
               }}
               placeholder="Search entity, property, or value..."
-              className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pr-3 pl-9 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#202420]/20 bg-[#F7F7F2] py-2 pr-3 pl-9 text-xs text-[#202420] placeholder-[#6C726B] focus:border-[#625BF6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -369,7 +366,7 @@ export default function MemoryExplorerPage({ systemState }) {
               setPage(0);
               setFilters((p) => ({ ...p, status: e.target.value }));
             }}
-            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+            className="rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-2 text-xs font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
           >
             <option value="">All Statuses</option>
             {STATUS_OPTIONS.filter(Boolean).map((st) => (
@@ -386,7 +383,7 @@ export default function MemoryExplorerPage({ systemState }) {
               setFilters((p) => ({ ...p, context: e.target.value }));
             }}
             placeholder="Context (e.g., production)"
-            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+            className="rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-2 text-xs text-[#202420] placeholder-[#6C726B] focus:border-[#625BF6] focus:bg-white focus:outline-none"
           />
 
           <select
@@ -395,7 +392,7 @@ export default function MemoryExplorerPage({ systemState }) {
               setPage(0);
               setFilters((p) => ({ ...p, source_id: e.target.value }));
             }}
-            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+            className="rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-2 text-xs font-medium text-[#202420] focus:border-[#625BF6] focus:outline-none"
           >
             <option value="">All Sources</option>
             {sources.map((src) => (
@@ -414,7 +411,7 @@ export default function MemoryExplorerPage({ systemState }) {
                 setPage(0);
                 setFilters((p) => ({ ...p, date_from: e.target.value }));
               }}
-              className="w-1/2 rounded-xl border border-slate-800 bg-slate-950 px-2 py-2 text-[11px] text-white"
+              className="w-1/2 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-2 py-2 text-[11px] text-[#202420]"
             />
             <input
               type="date"
@@ -424,51 +421,51 @@ export default function MemoryExplorerPage({ systemState }) {
                 setPage(0);
                 setFilters((p) => ({ ...p, date_to: e.target.value }));
               }}
-              className="w-1/2 rounded-xl border border-slate-800 bg-slate-950 px-2 py-2 text-[11px] text-white"
+              className="w-1/2 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-2 py-2 text-[11px] text-[#202420]"
             />
           </div>
         </section>
       ) : (
-        <section className="space-y-3 rounded-2xl border border-cyan-500/25 bg-[#0b1120]/95 p-4">
+        <section className="atlas-card space-y-3 border-[#625BF6]/35 p-4">
           <form onSubmit={handleSemanticSearch} className="flex flex-wrap gap-3">
             <div className="relative min-w-[240px] flex-1">
               <Sparkles
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-cyan-400"
+                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#625BF6]"
                 aria-hidden="true"
               />
               <input
                 value={semanticQuery}
                 onChange={(e) => setSemanticQuery(e.target.value)}
                 placeholder="Ask a semantic lookup query, e.g. What software runtime is Server A using?"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2.5 pr-3 pl-9 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#202420]/20 bg-[#F7F7F2] py-2.5 pr-3 pl-9 text-xs text-[#202420] placeholder-[#6C726B] focus:border-[#625BF6] focus:bg-white focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={semanticLoading || !semanticQuery.trim()}
-              className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-xs font-medium text-white disabled:opacity-50"
+              className="atlas-pill-lime rounded-xl px-5 py-2.5 text-xs font-bold disabled:opacity-50"
             >
               {semanticLoading ? 'Searching...' : 'Semantic Search'}
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C635C]">
             <button
               type="button"
               onClick={() =>
                 setSemanticQuery('What software runtime is Server A using?')
               }
-              className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-cyan-300 hover:border-cyan-500/40"
+              className="rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-semibold text-[#625BF6] hover:bg-[#D5F24B] hover:text-[#202420]"
             >
-              Try: "What software runtime is Server A using?"
+              Try: &quot;What software runtime is Server A using?&quot;
             </button>
-            <span className="inline-flex items-center gap-1.5 text-amber-300/90">
-              <Info className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#9F361C]">
+              <Info className="h-3.5 w-3.5 text-[#E76F51]" aria-hidden="true" />
               Similarity indicates semantic closeness only — not factual truth (historical/disputed records may match).
             </span>
           </div>
           {semanticMeta && (
-            <p className="font-mono text-[11px] text-slate-500">
+            <p className="font-mono text-[11px] text-[#5C635C]">
               Model: {semanticMeta.model_name} ({semanticMeta.dimension}d) ·{' '}
               {semanticMeta.processing_time_ms} ms
             </p>
@@ -477,8 +474,8 @@ export default function MemoryExplorerPage({ systemState }) {
       )}
 
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-[#E76F51]/50 bg-[#E76F51]/12 p-4 text-xs text-[#8C2D15]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E76F51]" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
@@ -488,16 +485,16 @@ export default function MemoryExplorerPage({ systemState }) {
           {searchMode === 'keyword' ? (
             <>
               {loading ? (
-                <div className="rounded-2xl border border-slate-800/80 bg-[#0b1120]/90 p-8 text-center text-sm text-slate-400">
+                <div className="atlas-card p-8 text-center text-sm text-[#5C635C]">
                   Loading memories from Neo4j...
                 </div>
               ) : memories.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-800 bg-[#0b1120]/80 p-10 text-center">
-                  <Database className="mx-auto h-8 w-8 text-slate-600" aria-hidden="true" />
-                  <p className="mt-3 text-sm font-medium text-slate-300">
+                <div className="rounded-2xl border border-dashed border-[#202420]/25 bg-white/80 p-10 text-center">
+                  <Database className="mx-auto h-8 w-8 text-[#625BF6]/50" aria-hidden="true" />
+                  <p className="mt-3 font-heading text-sm font-bold text-[#202420]">
                     No memory records match your query
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[#5C635C]">
                     Create a memory via Add Memory, adjust filters, or load the synthetic
                     seed dataset.
                   </p>
@@ -524,7 +521,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       label: 'Memory ID',
                       sortable: true,
                       render: (m) => (
-                        <span className="font-mono text-[11px] font-medium text-cyan-300">
+                        <span className="font-mono text-[11px] font-bold text-[#625BF6]">
                           {m.memory_id}
                         </span>
                       ),
@@ -533,19 +530,19 @@ export default function MemoryExplorerPage({ systemState }) {
                       key: 'entity',
                       label: 'Entity',
                       sortable: true,
-                      render: (m) => <span className="font-semibold text-white">{m.entity}</span>,
+                      render: (m) => <span className="font-heading font-bold text-[#202420]">{m.entity}</span>,
                     },
                     {
                       key: 'property',
                       label: 'Property',
                       sortable: true,
-                      render: (m) => <span className="font-mono text-blue-300">{m.property}</span>,
+                      render: (m) => <span className="font-mono text-[#3F37C9]">{m.property}</span>,
                     },
                     {
                       key: 'value',
                       label: 'Value',
                       render: (m) => (
-                        <span className="max-w-[160px] truncate font-mono text-slate-200 inline-block">
+                        <span className="inline-block max-w-[160px] truncate font-mono font-semibold text-[#202420]">
                           {m.value}
                         </span>
                       ),
@@ -554,7 +551,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       key: 'context',
                       label: 'Context',
                       render: (m) => (
-                        <span className="text-purple-300">
+                        <span className="font-mono text-[11px] font-medium text-[#625BF6]">
                           {formatContextSummary(m.context)}
                         </span>
                       ),
@@ -588,7 +585,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       label: 'Validity',
                       sortable: true,
                       render: (m) => (
-                        <span className="whitespace-nowrap font-mono text-[11px] text-slate-400">
+                        <span className="whitespace-nowrap font-mono text-[11px] text-[#5C635C]">
                           {m.valid_from || '—'} → {m.valid_until || '∞'}
                         </span>
                       ),
@@ -604,14 +601,14 @@ export default function MemoryExplorerPage({ systemState }) {
                               e.stopPropagation();
                               inspectMemory(m);
                             }}
-                            className="rounded border border-[#253247] bg-[#080f1e] px-2 py-0.5 text-[11px] text-cyan-300 hover:border-cyan-500/40"
+                            className="rounded-md border border-[#202420]/20 bg-[#F7F7F2] px-2 py-0.5 text-[11px] font-semibold text-[#202420] hover:bg-[#D5F24B]"
                           >
                             Inspect
                           </button>
                           <Link
                             to={`/graph?entity_id=${encodeURIComponent(m.entity_id || '')}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="rounded border border-[#253247] bg-[#080f1e] px-2 py-0.5 text-[11px] text-slate-300 hover:border-cyan-500/40"
+                            className="rounded-md border border-[#202420]/20 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#625BF6] hover:bg-[#EEF0FF]"
                           >
                             Graph
                           </Link>
@@ -637,38 +634,38 @@ export default function MemoryExplorerPage({ systemState }) {
                         key={mem.memory_id}
                         type="button"
                         onClick={() => inspectMemory(mem)}
-                        className={`w-full rounded-xl border p-4 text-left transition ${
+                        className={`atlas-card w-full p-4 text-left transition ${
                           isSelected
-                            ? 'border-cyan-500/50 bg-[#0f192f]'
-                            : 'border-slate-800/80 bg-[#0b1120]/90 hover:border-slate-700'
+                            ? 'border-[#202420] bg-[#F4FBE0]'
+                            : 'hover:border-[#202420]/35'
                         }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-[11px] text-cyan-300">
+                              <span className="font-mono text-[11px] font-bold text-[#625BF6]">
                                 {mem.memory_id}
                               </span>
-                              <span className="text-sm font-semibold text-white">
+                              <span className="font-heading text-sm font-bold text-[#202420]">
                                 {mem.entity}
                               </span>
-                              <span className="text-xs text-slate-500">·</span>
-                              <span className="font-mono text-xs text-blue-300">
+                              <span className="text-xs text-[#6C726B]">·</span>
+                              <span className="font-mono text-xs font-semibold text-[#3F37C9]">
                                 {mem.property} = {mem.value}
                               </span>
                               {isSynthetic && (
-                                <span className="rounded border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-medium text-purple-300">
+                                <span className="rounded border border-[#625BF6]/30 bg-[#EEF0FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#3F37C9]">
                                   Demo / Synthetic
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-300">{mem.raw_text}</p>
+                            <p className="text-xs text-[#3A3F3A]">{mem.raw_text}</p>
                           </div>
                           <MemoryStatusBadge status={mem.status} size="sm" />
                         </div>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
-                          <span className="text-purple-300">
+                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#5C635C]">
+                          <span className="font-mono font-semibold text-[#625BF6]">
                             Context: {formatContextSummary(mem.context)}
                           </span>
                           <span>Source: {mem.source_name || mem.source_id}</span>
@@ -684,7 +681,7 @@ export default function MemoryExplorerPage({ systemState }) {
               )}
 
               {total > limit && (
-                <div className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#0b1120]/90 px-4 py-3 text-xs text-slate-400">
+                <div className="atlas-card flex items-center justify-between px-4 py-3 text-xs text-[#4C524C]">
                   <span>
                     Page {page + 1} of {totalPages}
                   </span>
@@ -693,7 +690,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       type="button"
                       disabled={page === 0}
                       onClick={() => setPage((p) => Math.max(0, p - 1))}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-slate-200 disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       Prev
@@ -702,7 +699,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       type="button"
                       disabled={(page + 1) * limit >= total}
                       onClick={() => setPage((p) => p + 1)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-slate-200 disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-40"
                     >
                       Next
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -712,16 +709,16 @@ export default function MemoryExplorerPage({ systemState }) {
               )}
             </>
           ) : semanticLoading ? (
-            <div className="rounded-2xl border border-slate-800/80 bg-[#0b1120]/90 p-8 text-center text-sm text-slate-400">
-              Generating query embedding & searching ChromaDB + Neo4j...
+            <div className="atlas-card p-8 text-center text-sm text-[#5C635C]">
+              Generating query embedding &amp; searching ChromaDB + Neo4j...
             </div>
           ) : semanticHits.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-[#0b1120]/80 p-10 text-center">
-              <Sparkles className="mx-auto h-8 w-8 text-slate-600" aria-hidden="true" />
-              <p className="mt-3 text-sm font-medium text-slate-300">
+            <div className="rounded-2xl border border-dashed border-[#202420]/25 bg-white/80 p-10 text-center">
+              <Sparkles className="mx-auto h-8 w-8 text-[#625BF6]/60" aria-hidden="true" />
+              <p className="mt-3 font-heading text-sm font-bold text-[#202420]">
                 Enter a semantic query above
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[#5C635C]">
                 Ensure embeddings are indexed (via AI confirmation or backfill) to match
                 records semantically.
               </p>
@@ -737,38 +734,36 @@ export default function MemoryExplorerPage({ systemState }) {
                 return (
                   <div
                     key={mem.memory_id}
-                    className={`rounded-xl border p-4 transition ${
-                      isSelected
-                        ? 'border-cyan-500/50 bg-[#0f192f]'
-                        : 'border-slate-800/80 bg-[#0b1120]/90'
+                    className={`atlas-card p-4 transition ${
+                      isSelected ? 'border-[#202420] bg-[#F4FBE0]' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
+                          <span className="rounded-md border border-[#202420]/20 bg-[#D5F24B] px-2 py-0.5 font-mono text-[11px] font-bold text-[#202420]">
                             Similarity: {Number(hit.semantic_similarity).toFixed(4)}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="font-mono text-[11px] text-[#5C635C]">
                             {mem.memory_id}
                           </span>
-                          <span className="text-sm font-semibold text-white">
+                          <span className="font-heading text-sm font-bold text-[#202420]">
                             {mem.entity} · {mem.property} = {mem.value}
                           </span>
                           {isSynthetic && (
-                            <span className="rounded border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 text-[10px] font-medium text-purple-300">
+                            <span className="rounded border border-[#625BF6]/30 bg-[#EEF0FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#3F37C9]">
                               Demo / Synthetic
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-300">{mem.raw_text}</p>
+                        <p className="text-xs text-[#3A3F3A]">{mem.raw_text}</p>
                       </div>
                       <MemoryStatusBadge status={mem.status} size="sm" />
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-2.5 text-[11px] text-slate-400">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#202420]/10 pt-2.5 text-[11px] text-[#5C635C]">
                       <div className="flex flex-wrap gap-3">
-                        <span className="text-purple-300">
+                        <span className="font-mono font-semibold text-[#625BF6]">
                           Context: {formatContextSummary(mem.context)}
                         </span>
                         <span>Source: {mem.source_name || mem.source_id}</span>
@@ -780,13 +775,13 @@ export default function MemoryExplorerPage({ systemState }) {
                         <button
                           type="button"
                           onClick={() => inspectMemory(mem)}
-                          className="rounded-lg border border-slate-700 px-2.5 py-1 text-slate-200 hover:border-cyan-500/40"
+                          className="rounded-lg border border-[#202420]/20 bg-[#F7F7F2] px-2.5 py-1 font-semibold text-[#202420] hover:bg-[#D5F24B]"
                         >
                           Details
                         </button>
                         <Link
                           to="/graph"
-                          className="inline-flex items-center gap-1 rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-blue-300"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#625BF6]/30 bg-[#EEF0FF] px-2.5 py-1 font-semibold text-[#3F37C9]"
                         >
                           <Share2 className="h-3 w-3" aria-hidden="true" />
                           Graph
@@ -800,75 +795,74 @@ export default function MemoryExplorerPage({ systemState }) {
           )}
         </section>
 
-        {/* Details, Provenance, History & Actions */}
-        <aside className="rounded-2xl border border-slate-800/80 bg-[#0b1120]/95 p-5">
+        <aside className="atlas-card-tactile p-5">
           {!selected ? (
-            <div className="py-12 text-center text-xs text-slate-400">
+            <div className="py-12 text-center text-xs text-[#5C635C]">
               Select a memory record to inspect provenance, version history, and audit
               events.
             </div>
           ) : (
             <div className="space-y-5">
-              <div className="flex items-start justify-between gap-2 border-b border-slate-800/80 pb-3">
+              <div className="flex items-start justify-between gap-2 border-b border-[#202420]/12 pb-3">
                 <div>
-                  <span className="font-mono text-xs text-cyan-300">
+                  <span className="font-mono text-xs font-bold text-[#625BF6]">
                     {selected.memory_id}
                   </span>
-                  <h2 className="text-base font-semibold text-white">
+                  <h2 className="font-heading text-base font-bold text-[#202420]">
                     {selected.entity} · {selected.property}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                  className="rounded-lg p-1 text-[#5C635C] hover:bg-[#EFEFE8] hover:text-[#202420]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
               {actionError && (
-                <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+                <div className="rounded-xl border border-[#E76F51]/50 bg-[#E76F51]/12 p-3 text-xs font-medium text-[#8C2D15]">
                   {actionError}
                 </div>
               )}
 
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Status</span>
+                  <span className="text-[#5C635C]">Status</span>
                   <MemoryStatusBadge status={selected.status} size="sm" />
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Value ({selected.data_type})</span>
-                  <span className="font-mono text-white">{selected.value}</span>
+                  <span className="text-[#5C635C]">Value ({selected.data_type})</span>
+                  <span className="font-mono font-bold text-[#202420]">{selected.value}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Context</span>
-                  <span className="text-purple-300">
+                  <span className="text-[#5C635C]">Context</span>
+                  <span className="font-mono font-semibold text-[#625BF6]">
                     {formatContextSummary(selected.context)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Validity</span>
-                  <span className="font-mono text-slate-200">
+                  <span className="text-[#5C635C]">Validity</span>
+                  <span className="font-mono text-[#202420]">
                     {selected.valid_from || '—'} → {selected.valid_until || '∞'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Confidence</span>
-                  <span className="font-mono text-slate-300">
+                  <span className="text-[#5C635C]">Confidence</span>
+                  <span className="font-mono font-semibold text-[#202420]">
                     {selected.confidence ?? 'null (Phase 4)'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Vector Index</span>
-                  <span className="font-mono text-amber-300">
+                  <span className="text-[#5C635C]">Vector Index</span>
+                  <span className="font-mono font-semibold text-[#625BF6]">
                     {selected.vector_status}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Record Origin</span>
-                  <span className="font-mono text-slate-200">
+                  <span className="text-[#5C635C]">Record Origin</span>
+                  <span className="font-mono text-[#202420]">
                     {selected.metadata?.synthetic || (selected.tags || []).includes('synthetic')
                       ? 'Demo / Synthetic'
                       : 'User Created'}
@@ -876,13 +870,13 @@ export default function MemoryExplorerPage({ systemState }) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
-                <div className="mb-2 flex items-center gap-1.5 font-semibold text-cyan-300">
+              <div className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3.5 text-xs">
+                <div className="mb-1.5 flex items-center gap-1.5 font-heading font-bold text-[#625BF6]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Source Provenance
                 </div>
-                <p className="text-white">{selected.source_name || selected.source_id}</p>
-                <p className="mt-1 text-slate-400">
+                <p className="font-semibold text-[#202420]">{selected.source_name || selected.source_id}</p>
+                <p className="mt-1 text-[#5C635C]">
                   {selected.source_type} ·{' '}
                   {selected.source_verified ? 'Verified' : 'Unverified'} · Reliability:{' '}
                   {selected.source_reliability ?? 'N/A'}
@@ -897,7 +891,7 @@ export default function MemoryExplorerPage({ systemState }) {
                     setEditingMeta((v) => !v);
                     setSuperseding(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-500/40 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-1.5 text-xs font-semibold text-[#202420] hover:bg-[#D5F24B] disabled:opacity-40"
                 >
                   <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                   Edit Metadata
@@ -912,7 +906,7 @@ export default function MemoryExplorerPage({ systemState }) {
                     setSuperseding((v) => !v);
                     setEditingMeta(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300 hover:bg-blue-500/20 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#625BF6]/35 bg-[#EEF0FF] px-3 py-1.5 text-xs font-semibold text-[#3F37C9] hover:bg-[#625BF6] hover:text-white disabled:opacity-40"
                 >
                   <GitCommitHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                   Supersede
@@ -921,7 +915,7 @@ export default function MemoryExplorerPage({ systemState }) {
                   type="button"
                   disabled={selected.status === 'archived' || actionBusy}
                   onClick={handleArchive}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E76F51]/45 bg-[#FDF0EC] px-3 py-1.5 text-xs font-semibold text-[#9F361C] hover:bg-[#E76F51] hover:text-white disabled:opacity-40"
                 >
                   <Archive className="h-3.5 w-3.5" aria-hidden="true" />
                   Archive
@@ -931,26 +925,26 @@ export default function MemoryExplorerPage({ systemState }) {
               {editingMeta && (
                 <form
                   onSubmit={handleSaveMetadata}
-                  className="space-y-2.5 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-3.5 text-xs"
+                  className="space-y-2.5 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] p-3.5 text-xs"
                 >
-                  <p className="font-medium text-cyan-300">Edit Tags</p>
+                  <p className="font-heading font-bold text-[#202420]">Edit Tags</p>
                   <input
                     value={editTags}
                     onChange={(e) => setEditTags(e.target.value)}
                     placeholder="Comma-separated tags"
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <input
                     required
                     value={editReason}
                     onChange={(e) => setEditReason(e.target.value)}
                     placeholder="Audit reason"
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="w-full rounded-lg bg-cyan-600 py-1.5 font-medium text-white hover:bg-cyan-500"
+                    className="atlas-pill-lime w-full rounded-xl py-1.5 font-bold"
                   >
                     Save Metadata
                   </button>
@@ -960,9 +954,9 @@ export default function MemoryExplorerPage({ systemState }) {
               {superseding && (
                 <form
                   onSubmit={handleSupersede}
-                  className="space-y-2.5 rounded-xl border border-blue-500/30 bg-slate-950/70 p-3.5 text-xs"
+                  className="space-y-2.5 rounded-xl border border-[#625BF6]/35 bg-[#EEF0FF]/60 p-3.5 text-xs"
                 >
-                  <p className="font-medium text-blue-300">
+                  <p className="font-heading font-bold text-[#3F37C9]">
                     Create Superseding Version
                   </p>
                   <input
@@ -972,7 +966,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       setSupersedeForm((p) => ({ ...p, value: e.target.value }))
                     }
                     placeholder="New value"
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <input
                     required
@@ -981,7 +975,7 @@ export default function MemoryExplorerPage({ systemState }) {
                       setSupersedeForm((p) => ({ ...p, raw_text: e.target.value }))
                     }
                     placeholder="New statement"
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <input
                     required
@@ -990,14 +984,14 @@ export default function MemoryExplorerPage({ systemState }) {
                     onChange={(e) =>
                       setSupersedeForm((p) => ({ ...p, valid_from: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <select
                     value={supersedeForm.source_id}
                     onChange={(e) =>
                       setSupersedeForm((p) => ({ ...p, source_id: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   >
                     {sources.map((src) => (
                       <option key={src.source_id} value={src.source_id}>
@@ -1012,37 +1006,37 @@ export default function MemoryExplorerPage({ systemState }) {
                       setSupersedeForm((p) => ({ ...p, reason: e.target.value }))
                     }
                     placeholder="Audit reason"
-                    className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-white"
+                    className="w-full rounded-xl border border-[#202420]/20 bg-white px-3 py-1.5 text-[#202420]"
                   />
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="w-full rounded-lg bg-blue-600 py-1.5 font-medium text-white hover:bg-blue-500"
+                    className="w-full rounded-xl border border-[#202420] bg-[#625BF6] py-1.5 font-bold text-white hover:bg-[#524BE5]"
                   >
                     Confirm Supersede
                   </button>
                 </form>
               )}
 
-              <div className="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
-                <div className="flex items-center gap-1.5 font-semibold text-white">
-                  <History className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
+              <div className="space-y-3 border-t border-[#202420]/10 pt-4 text-xs">
+                <div className="flex items-center gap-1.5 font-heading font-bold text-[#202420]">
+                  <History className="h-3.5 w-3.5 text-[#625BF6]" aria-hidden="true" />
                   Version Chain ({history?.versions?.length || 1})
                 </div>
                 {detailLoading ? (
-                  <p className="text-slate-500">Loading history...</p>
+                  <p className="text-[#5C635C]">Loading history...</p>
                 ) : (
                   <div className="space-y-2">
                     {(history?.versions || [selected]).map((ver) => (
                       <div
                         key={ver.memory_id}
-                        className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2"
+                        className="flex items-center justify-between rounded-xl border border-[#202420]/12 bg-[#F7F7F2] px-3 py-2"
                       >
                         <div>
-                          <span className="font-mono text-cyan-300">
+                          <span className="font-mono font-bold text-[#625BF6]">
                             v{ver.version} ({ver.memory_id})
                           </span>
-                          <p className="text-slate-300">
+                          <p className="text-[#3A3F3A]">
                             {ver.value} · {ver.valid_from || '—'} →{' '}
                             {ver.valid_until || '∞'}
                           </p>
@@ -1053,24 +1047,24 @@ export default function MemoryExplorerPage({ systemState }) {
                   </div>
                 )}
 
-                <div className="pt-2 font-semibold text-white">
+                <div className="pt-2 font-heading font-bold text-[#202420]">
                   Audit Events ({events.length})
                 </div>
                 <div className="max-h-44 space-y-1.5 overflow-y-auto pr-1">
                   {events.map((ev) => (
                     <div
                       key={ev.event_id}
-                      className="rounded-lg border border-slate-800/70 bg-slate-950/40 p-2"
+                      className="rounded-xl border border-[#202420]/10 bg-[#F7F7F2] p-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] text-cyan-300">
+                        <span className="font-mono text-[10px] font-bold text-[#625BF6]">
                           {ev.action}
                         </span>
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[10px] text-[#5C635C]">
                           {formatDateTime(ev.timestamp)}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[11px] text-slate-400">{ev.reason}</p>
+                      <p className="mt-0.5 text-[11px] text-[#4C524C]">{ev.reason}</p>
                     </div>
                   ))}
                 </div>

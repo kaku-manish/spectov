@@ -59,19 +59,18 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
   const isFinalized = conflict.status === 'resolved' || conflict.status === 'dismissed';
 
   return (
-    <div className="space-y-3 border-t border-slate-800/80 pt-4 text-xs">
-      {/* Recommended action & evaluation */}
+    <div className="space-y-3 border-t border-[#202420]/12 pt-4 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Cpu className="h-3.5 w-3.5 text-indigo-400" />
-          <span className="font-semibold text-slate-200">Phase 4 Conflict Analysis</span>
+          <Cpu className="h-3.5 w-3.5 text-[#625BF6]" />
+          <span className="font-heading font-bold text-[#202420]">Phase 4 Conflict Analysis</span>
           {recStyle && (
-            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${recStyle.badgeClass}`}>
+            <span className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${recStyle.badgeClass}`}>
               Recommended: {recAction}
             </span>
           )}
           {conflict.decision_id && (
-            <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+            <span className="rounded border border-[#202420]/15 bg-[#EFEFE8] px-2 py-0.5 font-mono text-[10px] text-[#4C524C]">
               {conflict.decision_id}
             </span>
           )}
@@ -82,7 +81,7 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
             type="button"
             onClick={handleEvaluate}
             disabled={evaluating}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/35 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-medium text-indigo-300 hover:bg-indigo-500/20 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#625BF6]/40 bg-[#625BF6]/10 px-3 py-1.5 text-[11px] font-semibold text-[#3F37C9] hover:bg-[#625BF6]/20 disabled:opacity-50"
           >
             {evaluating && <Loader2 className="h-3 w-3 animate-spin" />}
             Run Phase 4 Diagnosis
@@ -91,7 +90,7 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
       </div>
 
       {recExplanation && (
-        <p className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-slate-300 leading-relaxed">
+        <p className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3 leading-relaxed text-[#202420]">
           {recExplanation}
         </p>
       )}
@@ -101,31 +100,31 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
       )}
 
       {isFinalized ? (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-emerald-200 space-y-1">
+        <div className="space-y-1 rounded-xl border border-[#202420]/25 bg-[#D5F24B]/60 p-3 text-[#202420]">
           <div className="flex items-center gap-2 font-semibold">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 text-[#202420]" />
             <span>
               Conflict {conflict.status} ({conflict.resolution_action || 'resolved'})
             </span>
             {conflict.resolved_at && (
-              <span className="ml-auto font-mono text-[11px] text-emerald-300/80">
+              <span className="ml-auto font-mono text-[11px] text-[#4C524C]">
                 {formatDateTime(conflict.resolved_at)}
               </span>
             )}
           </div>
-          {conflict.resolution && <p className="text-slate-200">{conflict.resolution}</p>}
+          {conflict.resolution && <p className="text-[#3A3F3A]">{conflict.resolution}</p>}
         </div>
       ) : (
-        <form onSubmit={handleResolve} className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+        <form onSubmit={handleResolve} className="space-y-3 rounded-xl border border-[#202420]/15 bg-[#F7F7F2] p-3.5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-300">
+              <label className="mb-1 block text-[11px] font-semibold text-[#202420]">
                 Resolution Workflow Action
               </label>
               <select
                 value={selectedAction}
                 onChange={(e) => setSelectedAction(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white"
+                className="w-full rounded-xl border border-[#202420]/20 bg-white px-2.5 py-2 text-xs text-[#202420] focus:border-[#625BF6] focus:outline-none"
               >
                 {CONFLICT_RESOLUTION_ACTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -136,7 +135,7 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-300">
+              <label className="mb-1 block text-[11px] font-semibold text-[#202420]">
                 Resolution Justification (required)
               </label>
               <input
@@ -144,18 +143,18 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g., Confirmed against deployment log v2..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white"
+                className="w-full rounded-xl border border-[#202420]/20 bg-white px-2.5 py-2 text-xs text-[#202420] placeholder:text-[#6C726B] focus:border-[#625BF6] focus:outline-none"
               />
             </div>
           </div>
 
           {selectedAction === 'accept_incoming_correction' && (
-            <label className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-rose-200 cursor-pointer">
+            <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-[#E76F51]/50 bg-[#E76F51]/12 p-2.5 text-[#8C2D15]">
               <input
                 type="checkbox"
                 checked={confirmReplace}
                 onChange={(e) => setConfirmReplace(e.target.checked)}
-                className="mt-0.5 rounded border-rose-500 bg-slate-950"
+                className="mt-0.5 rounded border-[#E76F51] accent-[#E76F51]"
               />
               <span>
                 <strong>Confirm Replacement:</strong> Close existing memory historically and promote incoming record to{' '}
@@ -165,14 +164,14 @@ export default function ConflictResolutionPanel({ conflict, onResolved }) {
           )}
 
           {resolveError && (
-            <p className="text-[11px] text-rose-300">{resolveError}</p>
+            <p className="font-medium text-[11px] text-[#9F361C]">{resolveError}</p>
           )}
 
           <div className="flex items-center justify-end">
             <button
               type="submit"
               disabled={resolving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-cyan-500 disabled:opacity-50"
+              className="atlas-pill-lime inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-bold disabled:opacity-50"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               {resolving ? 'Applying Resolution...' : 'Resolve Conflict'}
