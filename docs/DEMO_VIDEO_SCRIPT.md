@@ -56,7 +56,7 @@ Open `http://localhost:5173/demo` (confirm fresh isolated session `DEMO-...`). E
 ### `[03:15 – 04:00]` Benchmarks, Exports & Clean Reset (`/evaluation`)
 - **Action:** Navigate to `http://localhost:5173/evaluation`.
 - **Narration & Visuals:**
-  - Highlight Forest Green (`#22c55e`) vs. Terracotta / Neutral metrics:
+  - Highlight Electric Lime (`#D5F24B`) MemoryMesh vs. Royal Indigo (`#625BF6`) Baseline Vector RAG and Burnt Orange (`#E76F51`) conflict/latency metrics:
     - **100.0% 8-Class Decision Accuracy (`held_out 44/44`)**, **1.000 Contradiction Binary F1 (`N=220`)**.
     - **MemoryMesh `100.0%` vs. Baseline Vector RAG `5.83%`** deterministic (`+94.17 pp`), and **`100.0%` (`10/10`) vs. `10.0%` (`1/10`)** in bounded live `gemini-3.5-flash-lite` runs (`100.0%` safe abstention).
     - `8x8` Decision Confusion Matrix, 6-Step Ablation (`9.17% -> 100.0%`), `2,500`-memory Scalability P95 (`114.78 ms`), and interactive `JSON` / `CSV` / `Markdown` benchmark export buttons.

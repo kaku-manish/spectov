@@ -1,37 +1,32 @@
-# MemoryMesh — Phase 6 UI/UX & Frontend Architecture Guide
+# MemoryMesh — UI/UX & Frontend Architecture Guide (Neural Atlas)
 
 **Problem Statement ID:** `SNH-AI-03`  
 **Version:** `0.1.0`  
-**Milestone:** Phase 6 — Professional Frontend, UX, Interactive Demonstration & Performance Optimization
+**Originating Milestone:** Phase 6 — Frontend & Interactive Demonstration *(Redesigned in Phase 8 UI Transformation to the **Neural Atlas** design system — see [FINAL_UI_TRANSFORMATION_REPORT.md](file:///d:/spectov/docs/FINAL_UI_TRANSFORMATION_REPORT.md))*
 
 ---
 
-## 1. Visual Design System & Dark Enterprise Palette
+## 1. Neural Atlas Visual Design System
 
-MemoryMesh standardizes all views atop CSS custom properties defined in `frontend/src/index.css`:
+MemoryMesh standardizes all views atop Tailwind CSS v4 `@theme` font tokens and CSS custom properties defined in [index.css](file:///d:/spectov/frontend/src/index.css) with bundled local `@fontsource` fonts (`Space Grotesk` headings, `Plus Jakarta Sans` UI body, `JetBrains Mono` technical metadata):
 
-| Token | Hex | Purpose |
+| Token | Value | Purpose |
 | --- | --- | --- |
-| `--mm-bg-primary` | `#080F1E` | Root page background canvas |
-| `--mm-bg-secondary` | `#0D1628` | Top bar, table headers, detail drawers |
-| `--mm-bg-card` | `#111D30` | Primary surface cards & interactive panels |
-| `--mm-bg-elevated` | `#172438` | Hover states, subtle buttons, active badges |
-| `--mm-border-subtle` | `#1E2D45` | Section dividers & table grid rows |
-| `--mm-border-default` | `#253247` | Default borders on cards, controls, inputs |
-| `--mm-text-primary` | `#F1F5F9` | Primary headings & data cells |
-| `--mm-text-secondary` | `#94A3B8` | Descriptions & column captions |
-| `--mm-accent` | `#22D3EE` | Primary cyan action focus & active nav states |
-| `--mm-info` | `#3B82F6` | Historical state & `UPDATE` / `SUPERSEDES` markers |
-| `--mm-success` | `#22C55E` | Verified `current` facts & `ADD` / passing states |
-| `--mm-warning` | `#F59E0B` | Open conflicts, `DISPUTE`, unverified warnings |
-| `--mm-danger` | `#EF4444` | `REJECT`, `REPLACE`, `CONTRADICTS`, hard failures |
-| `--mm-purple` | `#A855F7` | Decision nodes, context coexistence (`COEXIST`) |
+| `--atlas-bg` | `#F7F7F2` | Porcelain White dot-grid root background canvas |
+| `--atlas-surface` | `#FFFFFF` | Primary tactile surface cards & light graph canvases |
+| `--atlas-surface-alt` | `#EFEFE8` | Supporting panels, table headers, subtle strips |
+| `--atlas-surface-muted` | `#E6E6DE` | Dividers, inactive rails & muted containers |
+| `--atlas-ink` | `#202420` | Obsidian primary typography & tactile structural borders |
+| `--atlas-ink-secondary` | `#4C524C` | Supporting copy, table headers, secondary controls |
+| `--atlas-lime` | `#D5F24B` | Electric Lime primary CTAs, active workspace indicators & MemoryMesh benchmark series |
+| `--atlas-indigo` | `#625BF6` | Royal Indigo AI extraction, semantic search, ablation & Baseline RAG contrast |
+| `--atlas-orange` | `#E76F51` | Burnt Orange contradiction alerts, `DISPUTE` / `REPLACE` markers & error states |
 
 ---
 
-## 2. Grouped Navigation Architecture (`12` Routes)
+## 2. Contextual Top Navigation Architecture (`12` Routes)
 
-`frontend/src/utils/navigation.js` + `Sidebar.jsx` + `AppLayout.jsx` organize routes into 4 logical groups with desktop collapse toggle, mobile drawer, keyboard Escape dismissal, dynamic conflict counters, and top breadcrumbs:
+`frontend/src/utils/navigation.js` + `TopNavbar.jsx` + `AppLayout.jsx` (replacing the legacy Phase 6 `Sidebar.jsx`) organize all `12` routes into 4 top-level contextual zones (`Workspace`, `Intelligence`, `Benchmarks`, `System`) with a sibling sub-navigation strip, `ATLAS > ...` breadcrumb, dynamic conflict counter badge, Electric Lime `Live Demo Lab` CTA, responsive mobile drawer, and keyboard `Escape` dismissal:
 
 1. **Workspace**
    - `/` — **Dashboard**: Live system overview, Recharts **Decision Distribution** & **Memory Lifecycle** bar charts, AI/indexing metrics, quick CTAs (`Live Demo Lab`, `Analyze & Add Memory`, `Memory Graph`).
@@ -65,6 +60,6 @@ MemoryMesh standardizes all views atop CSS custom properties defined in `fronten
 
 ## 4. Accessibility & Build Performance Optimization
 
-- Keyboard navigation & visible focus outlines (`*:focus-visible` in `2px` `--mm-accent`).
+- Keyboard navigation & visible focus outlines (`*:focus-visible` in `2px` `--atlas-indigo`).
 - Motion-sensitivity support (`@media (prefers-reduced-motion: reduce)` and `isAnimationActive={false}` on dense chart bars).
 - Route-based `React.lazy` + `Suspense` splitting across all 12 routes and explicit Rollup `manualChunks` separating `vendor-react`, `vendor-utils`, `vendor-xyflow`, and `vendor-charts` (`recharts`), keeping the initial bootstrap `index` bundle compact (`239.32 kB` raw / `74.99 kB` gzip).

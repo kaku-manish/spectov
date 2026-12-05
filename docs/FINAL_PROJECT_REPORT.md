@@ -23,7 +23,7 @@ Developed across Phases 1–8, MemoryMesh implements:
 ## 2. System Architecture & Engineering Stack
 
 - **Backend:** Python `3.11.9`, FastAPI `0.165.0`, Uvicorn `0.54.0`, Pydantic `2.14.4`, Neo4j Driver `6.4.1`, ChromaDB `1.5.9`, `sentence-transformers` `6.3.0` (`all-MiniLM-L6-v2` CPU, 384-d), `google-genai` `3.6.1` (`gemini-3.5-flash-lite`).
-- **Frontend:** React `19.3.1`, Vite `6.4.6`, Tailwind CSS `4.3.5`, React Router `7.18.7`, `@xyflow/react` `13.0.3`, Recharts, Lucide React `0.475.0`.
+- **Frontend:** React `19` (`react` `^19.0.0`), Vite `6`, Tailwind CSS `4`, `@fontsource/{space-grotesk,plus-jakarta-sans,jetbrains-mono}`, React Router `7`, `@xyflow/react` `^13.0.3`, Recharts, Lucide React `^0.475.0`.
 - **Deployment & Ops:** Local-first Docker Compose ([docker-compose.yml](file:///d:/spectov/docker-compose.yml)) with Nginx reverse proxy and explicit `--profile local-neo4j`, native Windows PowerShell scripts under [scripts/](file:///d:/spectov/scripts/start.ps1), and safe CLI snapshot/isolated-restore tooling ([backup_restore.py](file:///d:/spectov/backend/scripts/backup_restore.py)).
 
 See full architecture guides:
@@ -31,6 +31,7 @@ See full architecture guides:
 - [Phase 5 Architecture](file:///d:/spectov/docs/PHASE_5_ARCHITECTURE.md)
 - [Database Schema](file:///d:/spectov/docs/DATABASE_SCHEMA.md)
 - [UI/UX & Frontend Guide](file:///d:/spectov/docs/PHASE_6_UI_UX_GUIDE.md)
+- [Final UI Transformation Report](file:///d:/spectov/docs/FINAL_UI_TRANSFORMATION_REPORT.md)
 
 ---
 
@@ -46,8 +47,8 @@ See full architecture guides:
 2. **Temporal & Context Eligibility Filtering:** Reconstructs point-in-time answers via `[valid_from, valid_until)`, suppresses `archived` / `rejected` claims from factual answers while surfacing `pending_review` / open conflict warnings transparently, and prompts clarification on multi-context collisions.
 3. **Strict Citation Verification & Abstention:** Every inline `[M...]` citation and `cited_memory_ids` list is validated against `permitted_memory_ids` with correction retry and deterministic fallback ([citation_validation_service.py](file:///d:/spectov/backend/services/citation_validation_service.py)).
 
-### 3.3 UI, Live Demo Lab & Evaluation Analytics (Phases 6–8)
-- **Visual Identity Note:** The production UI preserves the Phases 6–7 dark enterprise palette defined in [index.css](file:///d:/spectov/frontend/src/index.css) (`#080f1e`, `#0d1628`, `#111d30`, `#22d3ee`, `Inter`, `JetBrains Mono`) combined with Forest Green (`#22c55e` / `#15803d`), Neutral Gray (`#64748b`), and Terracotta (`#e07a5f` / `#c85a32`) indicators in [EvaluationPage.jsx](file:///d:/spectov/frontend/src/pages/EvaluationPage.jsx) (distinct from an earlier warm-ivory + Manrope/DM Sans/IBM Plex Mono design exploration).
+### 3.3 Neural Atlas UI, Live Demo Lab & Evaluation Analytics (Phases 6–8)
+- **Visual Identity & Navigation (`Neural Atlas`):** Redesigned across all `12` routes and shared primitives in [index.css](file:///d:/spectov/frontend/src/index.css) and [TopNavbar.jsx](file:///d:/spectov/frontend/src/components/TopNavbar.jsx) (replacing the earlier Phase 6–7 dark navy left sidebar): Porcelain White (`#F7F7F2`) dot-grid canvas, Electric Lime (`#D5F24B`) primary actions, Obsidian (`#202420`) ink & structural borders, Royal Indigo (`#625BF6`) AI highlights, Burnt Orange (`#E76F51`) contradiction markers, and bundled `Space Grotesk` / `Plus Jakarta Sans` / `JetBrains Mono` typography ([FINAL_UI_TRANSFORMATION_REPORT.md](file:///d:/spectov/docs/FINAL_UI_TRANSFORMATION_REPORT.md)).
 - **Isolated `/demo` Lab:** Dedicated per-session `InMemoryGraphState` + temporary ChromaDB directory supporting the 8-step guided scenario, custom multi-domain ingestion/QA (`Cold Vault Zurich`), live `@xyflow/react` inspection, and one-click session-scoped reset.
 
 ---
