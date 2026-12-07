@@ -16,6 +16,7 @@ import { fetchMemoryEvidence } from '../services/queryService';
 import {
   formatContextSummary,
   formatDateTime,
+  formatPropertyLabel,
   sanitizeClientError,
 } from '../utils/formatters';
 
@@ -69,36 +70,31 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#202420]/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C201C]/45 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="citation-modal-title"
       onClick={onClose}
     >
       <div
-        className="atlas-card-tactile flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden bg-[#F7F7F2]"
+        className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#1C201C]/15 bg-[#F8F8F5] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#202420]/15 bg-white px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#1C201C]/10 bg-white px-5 py-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2
               id="citation-modal-title"
-              className="font-mono text-sm font-bold text-[#625BF6]"
+              className="font-heading text-base font-bold text-[#1C201C]"
             >
-              Evidence · {memoryId}
+              Source Evidence · <span className="font-mono text-sm text-[#625BF6]">{memoryId}</span>
             </h2>
             {mem && <MemoryStatusBadge status={mem.status} size="sm" />}
-            {mem?.assertion_type && (
-              <span className="rounded border border-[#202420]/15 bg-[#EFEFE8] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#4C524C]">
-                {mem.assertion_type}
-              </span>
-            )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close evidence inspector"
-            className="rounded-lg border border-[#202420]/15 bg-[#F7F7F2] p-1.5 text-[#4C524C] hover:bg-[#D5F24B] hover:text-[#202420]"
+            className="rounded-lg border border-[#1C201C]/15 bg-[#F8F8F5] p-1.5 text-[#4B524B] hover:bg-[#F2F2ED] hover:text-[#1C201C]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -106,95 +102,95 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
           {loading ? (
-            <div className="atlas-card p-8 text-center text-[#5C635C]">
-              Loading full evidence provenance, history, conflicts, and dependencies...
+            <div className="mm-card p-8 text-center text-[#6B726B]">
+              Retrieving supporting evidence and provenance...
             </div>
           ) : error ? (
-            <div className="flex items-start gap-2 rounded-xl border border-[#E76F51]/50 bg-[#E76F51]/12 p-4 text-[#8C2D15]">
+            <div className="flex items-start gap-2 rounded-xl border border-[#E76F51]/40 bg-orange-50 p-4 text-[#9F361C]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E76F51]" />
               <span>{error}</span>
             </div>
           ) : mem ? (
             <>
-              <div className="atlas-card space-y-2 p-4">
+              <div className="mm-card space-y-2.5 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-heading text-sm font-bold text-[#202420]">
-                    {mem.entity} · <span className="font-medium text-[#5C635C]">{mem.property}</span> ={' '}
-                    <span className="font-mono text-[#625BF6]">{mem.value}</span>
+                  <p className="font-heading text-sm font-bold text-[#1C201C]">
+                    {mem.entity} · <span className="font-medium text-[#6B726B]">{formatPropertyLabel(mem.property)}</span>:{' '}
+                    <span className="text-[#625BF6]">{mem.value}</span>
                   </p>
                   {mem.previous_value && (
-                    <span className="text-[11px] text-[#5C635C]">
-                      Previous: <code className="text-[#9F361C]">{mem.previous_value}</code>
+                    <span className="text-[11px] text-[#6B726B]">
+                      Previous: <span className="font-mono text-[#9F361C]">{mem.previous_value}</span>
                     </span>
                   )}
                 </div>
-                <p className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-3 leading-relaxed text-[#202420]">
+                <p className="rounded-xl border border-[#1C201C]/10 bg-[#F8F8F5] p-3 leading-relaxed text-[#1C201C]">
                   “{mem.raw_text}”
                 </p>
 
-                <div className="grid grid-cols-1 gap-2 pt-2 text-[11px] text-[#4C524C] sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 pt-1 text-xs text-[#4B524B] sm:grid-cols-2">
                   <div>
-                    <span className="text-[#6C726B]">Context: </span>
-                    <span className="font-mono font-semibold text-[#625BF6]">
+                    <span className="text-[#6B726B]">Context: </span>
+                    <span className="font-medium text-[#1C201C]">
                       {formatContextSummary(mem.context)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#6C726B]">Recorded At: </span>
-                    <span className="font-mono text-[#202420]">
+                    <span className="text-[#6B726B]">Recorded: </span>
+                    <span className="font-mono text-[#1C201C]">
                       {formatDateTime(mem.recorded_at)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#6C726B]">Valid From: </span>
-                    <span className="font-mono text-[#202420]">
-                      {mem.valid_from || 'unspecified'}
+                    <span className="text-[#6B726B]">Valid From: </span>
+                    <span className="font-mono text-[#1C201C]">
+                      {mem.valid_from || 'Unspecified'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#6C726B]">Valid Until: </span>
-                    <span className="font-mono text-[#202420]">
-                      {mem.valid_until || 'present / open-ended'}
+                    <span className="text-[#6B726B]">Valid Until: </span>
+                    <span className="font-mono text-[#1C201C]">
+                      {mem.valid_until || 'Present'}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="atlas-card p-4">
+              <div className="mm-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-heading font-bold text-[#202420]">
+                  <div className="flex items-center gap-2 font-heading font-semibold text-[#1C201C]">
                     <ShieldCheck className="h-4 w-4 text-[#625BF6]" />
                     <span>Source Provenance</span>
                   </div>
                   {source && (
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                         source.verified
-                          ? 'border-[#202420]/25 bg-[#D5F24B]/80 text-[#202420]'
-                          : 'border-[#E76F51]/45 bg-[#E76F51]/12 text-[#9F361C]'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                          : 'border-[#E76F51]/40 bg-orange-50 text-[#9F361C]'
                       }`}
                     >
                       {source.verified ? 'Verified Source' : 'Unverified Source'}
                     </span>
                   )}
                 </div>
-                <div className="mt-2 grid grid-cols-1 gap-2 text-[11px] text-[#3A3F3A] sm:grid-cols-3">
+                <div className="mt-2 grid grid-cols-1 gap-2 text-xs text-[#4B524B] sm:grid-cols-3">
                   <div>
-                    <span className="text-[#6C726B]">Source Name: </span>
-                    <span className="font-medium text-[#202420]">
+                    <span className="text-[#6B726B]">Source: </span>
+                    <span className="font-medium text-[#1C201C]">
                       {source?.source_name || mem.source_name || mem.source_id}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#6C726B]">Type: </span>
-                    <span className="font-mono">{source?.source_type || mem.source_type || 'unknown'}</span>
+                    <span className="text-[#6B726B]">Type: </span>
+                    <span>{source?.source_type || mem.source_type || 'Unknown'}</span>
                   </div>
                   <div>
-                    <span className="text-[#6C726B]">Reliability: </span>
-                    <span className="font-mono font-bold text-[#625BF6]">
+                    <span className="text-[#6B726B]">Reliability: </span>
+                    <span className="font-mono font-semibold text-[#625BF6]">
                       {source?.reliability_score !== undefined
                         ? `${Math.round(source.reliability_score * 100)}%`
-                        : 'n/a'}
+                        : 'N/A'}
                     </span>
                   </div>
                 </div>
@@ -203,18 +199,18 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
               {confidence && <ConfidenceBreakdown confidence={confidence} />}
 
               {conflicts.length > 0 && (
-                <div className="space-y-2 rounded-2xl border border-[#E76F51]/45 bg-[#E76F51]/10 p-4">
+                <div className="space-y-2 rounded-xl border border-[#E76F51]/35 bg-orange-50 p-4">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 font-heading font-bold text-[#8C2D15]">
+                    <div className="flex items-center gap-2 font-heading font-semibold text-[#9F361C]">
                       <ShieldAlert className="h-4 w-4 text-[#E76F51]" />
-                      <span>Related Conflicts ({conflicts.length})</span>
+                      <span>Associated Conflicts ({conflicts.length})</span>
                     </div>
                     <Link
-                      to={`/conflicts?conflict_id=${encodeURIComponent(conflicts[0].conflict_id)}`}
+                      to={`/explorer?tab=conflicts&conflict_id=${encodeURIComponent(conflicts[0].conflict_id)}`}
                       onClick={onClose}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#625BF6] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#625BF6] hover:underline"
                     >
-                      Inspect in Conflict Center
+                      Review in Explorer
                       <ExternalLink className="h-3 w-3" />
                     </Link>
                   </div>
@@ -222,13 +218,13 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
                     {conflicts.map((cnf) => (
                       <div
                         key={cnf.conflict_id}
-                        className="rounded-xl border border-[#202420]/15 bg-white p-2.5 text-[11px]"
+                        className="rounded-lg border border-[#1C201C]/10 bg-white p-2.5 text-xs"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-bold text-[#625BF6]">{cnf.conflict_id}</span>
-                          <span className="font-mono uppercase text-[#9F361C]">{cnf.status}</span>
+                          <span className="font-mono font-semibold text-[#625BF6]">{cnf.conflict_id}</span>
+                          <span className="font-mono text-[11px] uppercase text-[#9F361C]">{cnf.status}</span>
                         </div>
-                        <p className="mt-1 text-[#3A3F3A]">{cnf.description}</p>
+                        <p className="mt-1 text-[#4B524B]">{cnf.description}</p>
                       </div>
                     ))}
                   </div>
@@ -238,22 +234,22 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
               {(versionChain.length > 0 || decisions.length > 0 || downstream.length > 0) && (
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {versionChain.length > 0 && (
-                    <div className="atlas-card space-y-2 p-3.5">
-                      <p className="font-heading font-bold text-[#202420]">
-                        Version Chain ({versionChain.length})
+                    <div className="mm-card space-y-2 p-3.5">
+                      <p className="font-heading font-semibold text-[#1C201C]">
+                        Version History ({versionChain.length})
                       </p>
                       <div className="space-y-1.5">
                         {versionChain.map((item) => (
                           <div
                             key={item.memory_id}
-                            className={`flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-[11px] ${
+                            className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${
                               item.memory_id === mem.memory_id
-                                ? 'border-[#202420] bg-[#D5F24B]/60'
-                                : 'border-[#202420]/12 bg-[#F7F7F2]'
+                                ? 'border-[#625BF6]/40 bg-[#625BF6]/5'
+                                : 'border-[#1C201C]/10 bg-[#F8F8F5]'
                             }`}
                           >
-                            <span className="truncate font-mono text-[#202420]">
-                              {item.memory_id}: {item.value}
+                            <span className="truncate font-medium text-[#1C201C]">
+                              {item.value}
                             </span>
                             <MemoryStatusBadge status={item.status} size="sm" />
                           </div>
@@ -263,25 +259,22 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
                   )}
 
                   {(decisions.length > 0 || downstream.length > 0) && (
-                    <div className="atlas-card space-y-2 p-3.5">
+                    <div className="mm-card space-y-2 p-3.5">
                       {decisions.length > 0 && (
                         <>
-                          <p className="font-heading font-bold text-[#202420]">
-                            Phase 4 Decision Logs ({decisions.length})
+                          <p className="font-heading font-semibold text-[#1C201C]">
+                            Decision Log ({decisions.length})
                           </p>
                           <div className="space-y-1.5">
                             {decisions.slice(0, 3).map((dec) => (
                               <div
                                 key={dec.decision_id}
-                                className="rounded-xl border border-[#202420]/12 bg-[#F7F7F2] p-2 text-[11px]"
+                                className="rounded-lg border border-[#1C201C]/10 bg-[#F8F8F5] p-2 text-xs"
                               >
-                                <div className="flex items-center justify-between">
-                                  <span className="font-mono font-bold text-[#625BF6]">
-                                    {dec.selected_action || dec.recommended_action}
-                                  </span>
-                                  <span className="font-mono text-[#5C635C]">{dec.decision_id}</span>
-                                </div>
-                                <p className="mt-1 text-[#4C524C]">{dec.explanation}</p>
+                                <span className="font-mono font-semibold text-[#625BF6]">
+                                  {dec.selected_action || dec.recommended_action}
+                                </span>
+                                <p className="mt-1 text-[#4B524B]">{dec.explanation}</p>
                               </div>
                             ))}
                           </div>
@@ -290,14 +283,14 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
 
                       {downstream.length > 0 && (
                         <div className="pt-1">
-                          <p className="mb-1 font-heading font-bold text-[#202420]">
-                            Downstream Dependencies ({downstream.length})
+                          <p className="mb-1 font-heading font-semibold text-[#1C201C]">
+                            Dependent Systems ({downstream.length})
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {downstream.map((dep) => (
                               <span
                                 key={`${dep.entity_id}-${dep.depth}`}
-                                className="rounded-full border border-[#625BF6]/30 bg-[#625BF6]/10 px-2 py-0.5 text-[10px] font-semibold text-[#3F37C9]"
+                                className="rounded-full border border-[#625BF6]/25 bg-[#625BF6]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#4338CA]"
                               >
                                 {dep.canonical_name} (hop {dep.depth})
                               </span>
@@ -314,47 +307,37 @@ export default function CitationEvidenceModal({ memoryId, onClose }) {
         </div>
 
         {mem && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#202420]/15 bg-white px-5 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1C201C]/10 bg-white px-5 py-3 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to={`/explorer?memory_id=${encodeURIComponent(mem.memory_id)}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-1.5 font-semibold text-[#202420] hover:bg-[#D5F24B]"
+                className="mm-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium"
               >
                 <Search className="h-3.5 w-3.5" />
                 Open in Memory Explorer
               </Link>
               <Link
-                to={`/graph?entity_id=${encodeURIComponent(mem.entity_id)}`}
+                to={`/explorer?tab=graph&entity_id=${encodeURIComponent(mem.entity_id)}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-1.5 font-semibold text-[#202420] hover:bg-[#D5F24B]"
+                className="mm-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium"
               >
                 <GitBranch className="h-3.5 w-3.5" />
-                View Entity Graph
+                View Knowledge Graph
               </Link>
               <Link
-                to={`/timeline?entity_id=${encodeURIComponent(mem.entity_id)}`}
+                to={`/explorer?tab=timeline&entity_id=${encodeURIComponent(mem.entity_id)}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#202420]/20 bg-[#F7F7F2] px-3 py-1.5 font-semibold text-[#202420] hover:bg-[#D5F24B]"
+                className="mm-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium"
               >
                 <History className="h-3.5 w-3.5" />
-                View Timeline
+                Timeline
               </Link>
-              {conflicts.length > 0 && (
-                <Link
-                  to={`/conflicts?conflict_id=${encodeURIComponent(conflicts[0].conflict_id)}`}
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E76F51]/45 bg-[#E76F51]/14 px-3 py-1.5 font-semibold text-[#9F361C] hover:bg-[#E76F51]/25"
-                >
-                  <ShieldAlert className="h-3.5 w-3.5" />
-                  Conflict Center
-                </Link>
-              )}
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#202420]/20 bg-[#EFEFE8] px-3.5 py-1.5 font-semibold text-[#202420] hover:bg-[#E6E6DE]"
+              className="mm-btn-secondary rounded-lg px-3.5 py-1.5 font-medium"
             >
               Close
             </button>

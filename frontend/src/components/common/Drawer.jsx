@@ -29,7 +29,7 @@ export default function Drawer({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <aside
-        className={`relative z-10 flex h-full w-full ${widthClass} flex-col border-l-2 border-[#202420] bg-[#F7F7F2] shadow-2xl`}
+        className={`relative z-10 flex h-full w-full ${widthClass} flex-col border-l border-[#1C201C]/15 bg-[#F8F8F5] shadow-2xl`}
       >
         <div className="flex items-start justify-between gap-3 border-b border-[#202420]/15 bg-white px-6 py-4">
           <div className="min-w-0">

@@ -1,51 +1,59 @@
 export const DECISION_ACTION_STYLES = {
   ADD: {
     label: 'ADD',
-    badgeClass: 'border-[#202420]/30 bg-[#D5F24B]/80 text-[#202420]',
-    badge: 'border-[#202420]/30 bg-[#D5F24B]/80 text-[#202420]',
-    description: 'Create new memory cleanly',
+    summary: 'Store as new memory',
+    badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    badge: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    description: 'Stores this fact as a new active memory.',
   },
   UPDATE: {
     label: 'UPDATE',
-    badgeClass: 'border-[#625BF6]/35 bg-[#625BF6]/12 text-[#3F37C9]',
-    badge: 'border-[#625BF6]/35 bg-[#625BF6]/12 text-[#3F37C9]',
-    description: 'Supersede prior version historically',
+    summary: 'Update & preserve history',
+    badgeClass: 'border-[#625BF6]/30 bg-[#625BF6]/10 text-[#4338CA]',
+    badge: 'border-[#625BF6]/30 bg-[#625BF6]/10 text-[#4338CA]',
+    description: 'Stores the newer version as current and preserves the prior version as historical.',
   },
   MERGE: {
     label: 'MERGE',
-    badgeClass: 'border-[#202420]/25 bg-[#E0F2FE] text-[#075985]',
-    badge: 'border-[#202420]/25 bg-[#E0F2FE] text-[#075985]',
-    description: 'Attach corroborating provenance without duplicate row',
+    summary: 'Corroborate existing memory',
+    badgeClass: 'border-sky-200 bg-sky-50 text-sky-800',
+    badge: 'border-sky-200 bg-sky-50 text-sky-800',
+    description: 'Attaches corroborating source evidence to the matching memory without creating a duplicate.',
   },
   COEXIST: {
     label: 'COEXIST',
-    badgeClass: 'border-[#625BF6]/40 bg-[#625BF6] text-white',
-    badge: 'border-[#625BF6]/40 bg-[#625BF6] text-white',
-    description: 'Keep distinct context / multi-valued facts active',
+    summary: 'Keep active in distinct context',
+    badgeClass: 'border-[#625BF6] bg-[#625BF6] text-white',
+    badge: 'border-[#625BF6] bg-[#625BF6] text-white',
+    description: 'Keeps both memories active because they apply to different contexts or multi-valued attributes.',
   },
   REPLACE: {
     label: 'REPLACE',
-    badgeClass: 'border-[#E76F51]/45 bg-[#E76F51] text-white',
-    badge: 'border-[#E76F51]/45 bg-[#E76F51] text-white',
-    description: 'Authorized factual correction (requires explicit confirmation)',
+    summary: 'Correct inaccurate memory',
+    badgeClass: 'border-red-300 bg-red-600 text-white',
+    badge: 'border-red-300 bg-red-600 text-white',
+    description: 'Replaces an inaccurate active memory after explicit user confirmation.',
   },
   REJECT: {
     label: 'REJECT',
-    badgeClass: 'border-[#C84A2A] bg-[#E76F51]/20 text-[#8C2D15]',
-    badge: 'border-[#C84A2A] bg-[#E76F51]/20 text-[#8C2D15]',
-    description: 'Record claim as rejected while preserving authoritative state',
+    summary: 'Reject low-authority claim',
+    badgeClass: 'border-red-200 bg-red-50 text-red-800',
+    badge: 'border-red-200 bg-red-50 text-red-800',
+    description: 'Records the claim as rejected while keeping existing authoritative memory untouched.',
   },
   DISPUTE: {
     label: 'DISPUTE',
-    badgeClass: 'border-[#E76F51]/50 bg-[#E76F51]/15 text-[#9F361C]',
-    badge: 'border-[#E76F51]/50 bg-[#E76F51]/15 text-[#9F361C]',
-    description: 'Preserve active state and register unresolved Conflict',
+    summary: 'Flag contradiction for review',
+    badgeClass: 'border-[#E76F51]/40 bg-orange-50 text-[#9F361C]',
+    badge: 'border-[#E76F51]/40 bg-orange-50 text-[#9F361C]',
+    description: 'Preserves the existing memory and opens a conflict record for review.',
   },
   FLAG: {
     label: 'FLAG',
-    badgeClass: 'border-[#202420]/25 bg-[#EFEFE8] text-[#4C524C]',
-    badge: 'border-[#202420]/25 bg-[#EFEFE8] text-[#4C524C]',
-    description: 'Flag ambiguous claim as pending_review',
+    summary: 'Hold for human review',
+    badgeClass: 'border-slate-200 bg-slate-100 text-slate-700',
+    badge: 'border-slate-200 bg-slate-100 text-slate-700',
+    description: 'Holds an ambiguous or uncertain claim as pending review.',
   },
 };
 
@@ -78,5 +86,6 @@ export const CONFLICT_RESOLUTION_ACTIONS = [
 ];
 
 export function getDecisionStyle(action) {
-  return DECISION_ACTION_STYLES[action] || DECISION_ACTION_STYLES.FLAG;
+  const key = String(action || 'FLAG').toUpperCase();
+  return DECISION_ACTION_STYLES[key] || DECISION_ACTION_STYLES.FLAG;
 }

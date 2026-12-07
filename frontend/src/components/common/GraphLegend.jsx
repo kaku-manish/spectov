@@ -1,43 +1,41 @@
 export default function GraphLegend() {
   const nodes = [
-    { label: 'Entity', dot: 'bg-[#202420]' },
-    { label: 'Current Memory', dot: 'bg-[#D5F24B] border border-[#202420]' },
-    { label: 'Historical Memory', dot: 'bg-[#94A3B8]' },
-    { label: 'Disputed / Conflict', dot: 'bg-[#E76F51]' },
-    { label: 'Decision / AI', dot: 'bg-[#625BF6]' },
-    { label: 'Source', dot: 'bg-white border border-[#202420]' },
+    { label: 'Entity', dot: 'bg-[#1C201C]' },
+    { label: 'Current', dot: 'bg-emerald-500' },
+    { label: 'Historical', dot: 'bg-slate-400' },
+    { label: 'Conflict / Disputed', dot: 'bg-[#E76F51]' },
+    { label: 'Decision / Context', dot: 'bg-[#625BF6]' },
+    { label: 'Source', dot: 'bg-white border border-slate-400' },
   ];
 
   const edges = [
-    { label: 'HAS_MEMORY', tone: 'text-[#202420]' },
-    { label: 'SUPERSEDES', tone: 'text-[#625BF6]' },
-    { label: 'CONTRADICTS', tone: 'text-[#C84A2A]' },
-    { label: 'SUPPORTS', tone: 'text-[#15803D]' },
-    { label: 'DEPENDS_ON', tone: 'text-[#3F37C9]' },
-    { label: 'VALID_IN / DERIVED_FROM', tone: 'text-[#4C524C]' },
+    { label: 'supersedes', tone: 'text-[#625BF6]' },
+    { label: 'contradicts', tone: 'text-[#C84A2A]' },
+    { label: 'depends on', tone: 'text-[#4338CA]' },
+    { label: 'supports', tone: 'text-emerald-700' },
   ];
 
   return (
-    <div className="atlas-card flex flex-wrap items-center justify-between gap-4 px-4 py-3 text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1C201C]/10 bg-[#F8F8F5] px-3.5 py-2.5 text-xs">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
-          Nodes:
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B726B]">
+          Nodes
         </span>
         {nodes.map((n) => (
-          <span key={n.label} className="inline-flex items-center gap-1.5 font-medium text-[#202420]">
+          <span key={n.label} className="inline-flex items-center gap-1.5 text-[#1C201C]">
             <span className={`h-2.5 w-2.5 rounded-full ${n.dot}`} aria-hidden="true" />
             <span>{n.label}</span>
           </span>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C635C]">
-          Edges:
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B726B]">
+          Relationships
         </span>
         {edges.map((e) => (
           <span
             key={e.label}
-            className={`rounded-md border border-[#202420]/15 bg-[#F7F7F2] px-2 py-0.5 font-mono text-[10px] font-semibold ${e.tone}`}
+            className={`rounded-md border border-[#1C201C]/10 bg-white px-2 py-0.5 text-[11px] font-medium ${e.tone}`}
           >
             {e.label}
           </span>

@@ -5,22 +5,22 @@ const ToastContext = createContext(null);
 
 const TONE_STYLES = {
   success: {
-    box: 'border-[#202420] bg-[#D5F24B] text-[#202420]',
+    box: 'border-emerald-200 bg-white text-[#1C201C]',
     icon: CheckCircle2,
-    iconColor: 'text-[#202420]',
+    iconColor: 'text-emerald-600',
   },
   error: {
-    box: 'border-[#202420] bg-[#E76F51] text-white',
+    box: 'border-red-200 bg-white text-[#1C201C]',
     icon: AlertCircle,
-    iconColor: 'text-white',
+    iconColor: 'text-red-600',
   },
   warning: {
-    box: 'border-[#202420] bg-[#FEF3C7] text-[#78350F]',
+    box: 'border-amber-200 bg-white text-[#1C201C]',
     icon: AlertCircle,
-    iconColor: 'text-[#D97706]',
+    iconColor: 'text-amber-600',
   },
   info: {
-    box: 'border-[#202420] bg-white text-[#202420]',
+    box: 'border-[#625BF6]/25 bg-white text-[#1C201C]',
     icon: Info,
     iconColor: 'text-[#625BF6]',
   },
@@ -34,9 +34,9 @@ export function ToastProvider({ children }) {
   }, []);
 
   const pushToast = useCallback(
-    ({ title, description = '', tone = 'info', duration = 4500 }) => {
+    ({ title, description = '', tone = 'info', duration = 4000 }) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      setToasts((prev) => [...prev.slice(-3), { id, title, description, tone }]);
+      setToasts((prev) => [...prev.slice(-2), { id, title, description, tone }]);
       if (duration > 0) {
         window.setTimeout(() => dismissToast(id), duration);
       }
@@ -59,19 +59,19 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border-2 px-4 py-3 shadow-[4px_4px_0px_0px_#202420] ${style.box}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg ${style.box}`}
             >
               <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`} aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <p className="font-heading text-xs font-bold tracking-tight">{toast.title}</p>
+                <p className="font-heading text-xs font-semibold text-[#1C201C]">{toast.title}</p>
                 {toast.description && (
-                  <p className="mt-0.5 text-xs opacity-90">{toast.description}</p>
+                  <p className="mt-0.5 text-xs text-[#4B524B]">{toast.description}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded p-0.5 opacity-70 hover:bg-black/10 hover:opacity-100"
+                className="rounded p-0.5 text-[#6B726B] hover:bg-[#F2F2ED] hover:text-[#1C201C]"
                 aria-label="Dismiss notification"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />

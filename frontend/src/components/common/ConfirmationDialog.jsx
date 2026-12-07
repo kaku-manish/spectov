@@ -25,19 +25,19 @@ export default function ConfirmationDialog({
 
   const confirmStyle =
     tone === 'danger'
-      ? 'bg-[#E76F51] hover:bg-[#D85C3E] text-white border border-[#202420] font-bold'
+      ? 'bg-red-600 hover:bg-red-700 text-white font-semibold'
       : tone === 'primary'
-      ? 'atlas-pill-lime font-bold'
-      : 'bg-[#D5F24B] hover:bg-[#C8E933] text-[#202420] border border-[#202420] font-bold';
+      ? 'mm-btn-primary font-semibold'
+      : 'bg-[#E76F51] hover:bg-[#d65f42] text-white font-semibold';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#202420]/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C201C]/45 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="atlas-card-tactile w-full max-w-md p-6">
+      <div className="mm-card-elevated w-full max-w-md p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#202420]/25 bg-[#E76F51]/15 text-[#E76F51]">

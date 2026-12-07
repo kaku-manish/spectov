@@ -8,32 +8,32 @@
 }
 
 :root {
-  --atlas-bg: #F7F7F2;
-  --atlas-surface: #FFFFFF;
-  --atlas-surface-alt: #EFEFE8;
-  --atlas-surface-muted: #E6E6DE;
-  --atlas-border: rgba(32, 36, 32, 0.16);
-  --atlas-border-strong: rgba(32, 36, 32, 0.34);
-  --atlas-ink: #202420;
-  --atlas-ink-secondary: #4C524C;
-  --atlas-ink-muted: #6C726B;
-  --atlas-lime: #D5F24B;
-  --atlas-lime-hover: #C8E933;
-  --atlas-indigo: #625BF6;
-  --atlas-indigo-soft: rgba(98, 91, 246, 0.1);
-  --atlas-orange: #E76F51;
-  --atlas-orange-soft: rgba(231, 111, 81, 0.12);
-  --atlas-font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --atlas-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --atlas-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mm-bg: #F8F8F5;
+  --mm-surface: #FFFFFF;
+  --mm-surface-subtle: #F2F2ED;
+  --mm-border: rgba(28, 32, 28, 0.12);
+  --mm-border-strong: rgba(28, 32, 28, 0.24);
+  --mm-ink: #1C201C;
+  --mm-ink-secondary: #4B524B;
+  --mm-ink-muted: #6B726B;
+  --mm-purple: #625BF6;
+  --mm-purple-hover: #5048E5;
+  --mm-purple-soft: rgba(98, 91, 246, 0.08);
+  --mm-lime: #D5F24B;
+  --mm-lime-soft: rgba(213, 242, 75, 0.28);
+  --mm-green: #15803D;
+  --mm-orange: #E76F51;
+  --mm-font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mm-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --mm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
     color-scheme: light;
-    background-color: var(--atlas-bg);
-    color: var(--atlas-ink);
-    font-family: var(--atlas-font-body);
+    background-color: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: var(--mm-font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -41,12 +41,9 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--atlas-bg);
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(32, 36, 32, 0.08) 1px, transparent 0);
-    background-size: 24px 24px;
-    color: var(--atlas-ink);
-    font-family: var(--atlas-font-body);
+    background-color: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: var(--mm-font-body);
     font-size: 14px;
     line-height: 1.55;
   }
@@ -57,7 +54,7 @@
   h4,
   .font-heading,
   .font-display {
-    font-family: var(--atlas-font-heading);
+    font-family: var(--mm-font-heading);
     letter-spacing: -0.02em;
   }
 
@@ -65,60 +62,87 @@
   pre,
   kbd,
   .font-mono {
-    font-family: var(--atlas-font-mono);
+    font-family: var(--mm-font-mono);
   }
 
   *:focus-visible {
-    outline: 2px solid var(--atlas-indigo);
+    outline: 2px solid var(--mm-purple);
     outline-offset: 2px;
   }
 }
 
+/* Clean minimalist card primitives */
+.mm-card,
 .atlas-card {
-  background-color: var(--atlas-surface);
-  border: 1px solid rgba(32, 36, 32, 0.15);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(32, 36, 32, 0.04);
+  background-color: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 16, 0.04);
 }
 
+.mm-card-elevated,
 .atlas-card-tactile {
-  background-color: var(--atlas-surface);
-  border: 1.5px solid var(--atlas-ink);
+  background-color: var(--mm-surface);
+  border: 1px solid rgba(28, 32, 28, 0.14);
   border-radius: 1rem;
-  box-shadow: 4px 4px 0px 0px rgba(32, 36, 32, 0.9);
+  box-shadow: 0 4px 16px -4px rgba(16, 24, 16, 0.06), 0 1px 3px rgba(16, 24, 16, 0.04);
 }
 
+.mm-btn-primary {
+  background-color: var(--mm-purple);
+  color: #FFFFFF;
+  border: 1px solid var(--mm-purple);
+  box-shadow: 0 1px 2px rgba(98, 91, 246, 0.25);
+  transition: background-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.mm-btn-primary:hover:not(:disabled) {
+  background-color: var(--mm-purple-hover);
+  box-shadow: 0 2px 6px rgba(98, 91, 246, 0.32);
+}
+
+.mm-btn-secondary {
+  background-color: var(--mm-surface);
+  color: var(--mm-ink);
+  border: 1px solid var(--mm-border-strong);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mm-btn-secondary:hover:not(:disabled) {
+  background-color: var(--mm-surface-subtle);
+  border-color: rgba(28, 32, 28, 0.36);
+}
+
+/* Restrained lime accent button/pill for subtle highlights */
 .atlas-pill-lime {
-  background-color: var(--atlas-lime);
-  color: var(--atlas-ink);
-  border: 1.5px solid var(--atlas-ink);
-  box-shadow: 2px 2px 0px 0px var(--atlas-ink);
-  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  background-color: var(--mm-purple);
+  color: #FFFFFF;
+  border: 1px solid var(--mm-purple);
+  box-shadow: 0 1px 2px rgba(98, 91, 246, 0.22);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .atlas-pill-lime:hover:not(:disabled) {
-  background-color: var(--atlas-lime-hover);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px 0px var(--atlas-ink);
+  background-color: var(--mm-purple-hover);
 }
 
-/* Porcelain & Obsidian Scrollbars */
+/* Clean Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--atlas-surface-alt);
+  background: var(--mm-surface-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(32, 36, 32, 0.25);
+  background: rgba(28, 32, 28, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(32, 36, 32, 0.45);
+  background: rgba(28, 32, 28, 0.36);
 }
 
 @media (prefers-reduced-motion: reduce) {

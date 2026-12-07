@@ -74,8 +74,8 @@ export default function DataTable({
                   key={id}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={`transition-colors ${
-                    onRowClick ? 'cursor-pointer hover:bg-[#F7F7F2]' : 'hover:bg-[#F7F7F2]/80'
-                  } ${isSelected ? 'bg-[#D5F24B]/35' : ''}`}
+                    onRowClick ? 'cursor-pointer hover:bg-[#F8F8F5]' : 'hover:bg-[#F8F8F5]/80'
+                  } ${isSelected ? 'bg-[#625BF6]/8' : ''}`}
                 >
                   {columns.map((col) => (
                     <td key={col.key} className={`px-4 py-3 align-middle text-[#202420] ${col.cellClass || ''}`}>

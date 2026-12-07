@@ -10,37 +10,37 @@ export function getStatusTheme(status) {
   switch (status) {
     case SERVICE_STATUS.CONNECTED:
       return {
-        badge: 'bg-[#D5F24B] text-[#202420] border-[#202420]/35 font-semibold',
-        dot: 'bg-[#202420]',
-        ring: 'border-[#202420]/20',
-        accentText: 'text-[#202420]',
-        glow: 'shadow-[3px_3px_0px_0px_rgba(32,36,32,0.14)]',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200 font-medium',
+        dot: 'bg-emerald-600',
+        ring: 'border-emerald-200',
+        accentText: 'text-emerald-800',
+        glow: '',
       };
     case SERVICE_STATUS.NOT_CONFIGURED:
       return {
-        badge: 'bg-[#EFEFE8] text-[#4C524C] border-[#202420]/25',
-        dot: 'bg-[#6C726B]',
-        ring: 'border-[#202420]/20',
-        accentText: 'text-[#4C524C]',
-        glow: 'shadow-xs',
+        badge: 'bg-slate-100 text-slate-700 border-slate-200',
+        dot: 'bg-slate-500',
+        ring: 'border-slate-200',
+        accentText: 'text-slate-700',
+        glow: '',
       };
     case SERVICE_STATUS.CHECKING:
       return {
-        badge: 'bg-[#625BF6]/12 text-[#4338CA] border-[#625BF6]/35',
+        badge: 'bg-[#625BF6]/10 text-[#4338CA] border-[#625BF6]/25',
         dot: 'bg-[#625BF6]',
         ring: 'border-[#625BF6]/25',
         accentText: 'text-[#625BF6]',
-        glow: 'shadow-xs',
+        glow: '',
       };
     case SERVICE_STATUS.DISCONNECTED:
     case SERVICE_STATUS.ERROR:
     default:
       return {
-        badge: 'bg-[#E76F51]/14 text-[#A93B1F] border-[#E76F51]/45 font-semibold',
+        badge: 'bg-orange-50 text-[#9F361C] border-[#E76F51]/40 font-medium',
         dot: 'bg-[#E76F51]',
         ring: 'border-[#E76F51]/35',
         accentText: 'text-[#C84A2A]',
-        glow: 'shadow-[3px_3px_0px_0px_rgba(231,111,81,0.18)]',
+        glow: '',
       };
   }
 }
@@ -50,66 +50,66 @@ export function getMemoryStatusTheme(status) {
     case 'current':
       return {
         label: 'Current',
-        badge: 'bg-[#D5F24B]/80 text-[#202420] border-[#202420]/30 font-semibold',
-        dot: 'bg-[#202420]',
-        nodeBg: '#F4FBE0',
-        nodeBorder: '#202420',
-        nodeText: '#202420',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200 font-medium',
+        dot: 'bg-emerald-600',
+        nodeBg: '#ECFDF5',
+        nodeBorder: '#15803D',
+        nodeText: '#065F46',
       };
     case 'historical':
       return {
         label: 'Historical',
-        badge: 'bg-[#EFEFE8] text-[#4C524C] border-[#202420]/25',
-        dot: 'bg-[#6C726B]',
-        nodeBg: '#EFEFE8',
-        nodeBorder: '#5C635C',
-        nodeText: '#202420',
+        badge: 'bg-slate-100 text-slate-700 border-slate-200 font-medium',
+        dot: 'bg-slate-500',
+        nodeBg: '#F1F5F9',
+        nodeBorder: '#64748B',
+        nodeText: '#334155',
       };
     case 'disputed':
       return {
         label: 'Disputed',
-        badge: 'bg-[#E76F51]/16 text-[#9F361C] border-[#E76F51]/45 font-semibold',
+        badge: 'bg-orange-50 text-[#9F361C] border-[#E76F51]/40 font-medium',
         dot: 'bg-[#E76F51]',
-        nodeBg: '#FDF0EC',
+        nodeBg: '#FFF7ED',
         nodeBorder: '#E76F51',
-        nodeText: '#8C2D15',
+        nodeText: '#9A3412',
       };
     case 'pending_review':
       return {
         label: 'Pending Review',
-        badge: 'bg-[#FDE68A]/70 text-[#78350F] border-[#D97706]/40 font-semibold',
-        dot: 'bg-[#D97706]',
-        nodeBg: '#FEF7DF',
+        badge: 'bg-amber-50 text-amber-800 border-amber-200 font-medium',
+        dot: 'bg-amber-600',
+        nodeBg: '#FFFBEB',
         nodeBorder: '#D97706',
-        nodeText: '#78350F',
+        nodeText: '#92400E',
       };
     case 'scheduled':
       return {
         label: 'Scheduled',
-        badge: 'bg-[#625BF6]/12 text-[#3F37C9] border-[#625BF6]/35 font-semibold',
+        badge: 'bg-[#625BF6]/10 text-[#4338CA] border-[#625BF6]/25 font-medium',
         dot: 'bg-[#625BF6]',
-        nodeBg: '#EEF0FF',
+        nodeBg: '#EEF2FF',
         nodeBorder: '#625BF6',
-        nodeText: '#2E27A6',
+        nodeText: '#3730A3',
       };
     case 'rejected':
       return {
         label: 'Rejected',
-        badge: 'bg-[#E76F51]/22 text-[#8C2D15] border-[#E76F51]/55 font-semibold',
-        dot: 'bg-[#C84A2A]',
-        nodeBg: '#FCE7E1',
-        nodeBorder: '#C84A2A',
-        nodeText: '#7C2410',
+        badge: 'bg-red-50 text-red-800 border-red-200 font-medium',
+        dot: 'bg-red-600',
+        nodeBg: '#FEF2F2',
+        nodeBorder: '#DC2626',
+        nodeText: '#991B1B',
       };
     case 'archived':
     default:
       return {
         label: 'Archived',
-        badge: 'bg-[#E6E6DE] text-[#5C635C] border-[#202420]/20',
-        dot: 'bg-[#6C726B]',
-        nodeBg: '#E6E6DE',
-        nodeBorder: '#717871',
-        nodeText: '#4C524C',
+        badge: 'bg-slate-100 text-slate-600 border-slate-200 font-medium',
+        dot: 'bg-slate-400',
+        nodeBg: '#F8FAFC',
+        nodeBorder: '#94A3B8',
+        nodeText: '#475569',
       };
   }
 }
@@ -117,14 +117,14 @@ export function getMemoryStatusTheme(status) {
 export function getConflictStatusTheme(status) {
   switch (status) {
     case 'open':
-      return 'bg-[#E76F51]/16 text-[#9F361C] border-[#E76F51]/45 font-semibold';
+      return 'bg-orange-50 text-[#9F361C] border-[#E76F51]/40 font-medium';
     case 'under_review':
-      return 'bg-[#625BF6]/12 text-[#3F37C9] border-[#625BF6]/35 font-semibold';
+      return 'bg-[#625BF6]/10 text-[#4338CA] border-[#625BF6]/25 font-medium';
     case 'resolved':
-      return 'bg-[#D5F24B]/80 text-[#202420] border-[#202420]/30 font-semibold';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200 font-medium';
     case 'dismissed':
     default:
-      return 'bg-[#E6E6DE] text-[#4C524C] border-[#202420]/20';
+      return 'bg-slate-100 text-slate-600 border-slate-200';
   }
 }
 
@@ -173,11 +173,22 @@ export function formatDateTime(isoString) {
 
 export function formatContextSummary(context) {
   if (!context || typeof context !== 'object' || Object.keys(context).length === 0) {
-    return 'global';
+    return 'General';
   }
   return Object.entries(context)
-    .map(([k, v]) => `${k}: ${v}`)
+    .map(([k, v]) => {
+      const valStr = String(v);
+      const formattedVal = valStr.charAt(0).toUpperCase() + valStr.slice(1);
+      return k === 'environment' ? formattedVal : `${k}: ${formattedVal}`;
+    })
     .join(' · ');
+}
+
+export function formatPropertyLabel(prop) {
+  if (!prop) return '—';
+  return String(prop)
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function sanitizeClientError(error, fallbackMessage) {
