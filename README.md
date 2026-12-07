@@ -120,13 +120,10 @@ spectov/ (MemoryMesh root)
 │   │   ├── backup_restore.py           # Safe JSON snapshot backup, integrity verify & isolated restore CLI
 │   │   ├── security_secret_scan.py     # Repository & Git history secret scan CLI
 │   │   └── run_phase7_evaluation.py    # Phase 7 benchmark harness (220 ingests, 120 QA, scaling, load, security)
-│   ├── Dockerfile                      # Non-root FastAPI container build
 │   ├── .env.local-neo4j.example        # Explicit local Neo4j Community Edition fallback template
 │   ├── utils/                          # Structured logger, exception handlers, status helpers
 │   └── tests/                          # Unit, integration, security, held-out & Phase 8 E2E tests
 ├── frontend/
-│   ├── Dockerfile                      # Multi-stage React/Vite + Nginx container build
-│   ├── nginx.conf                      # SPA routing & /api/* reverse proxy config
 │   ├── public/favicon.svg
 │   ├── .env.example
 │   ├── package.json
@@ -152,8 +149,6 @@ spectov/ (MemoryMesh root)
 │   ├── datasets/                       # Frozen 60/20/20 split datasets (phase7-v1.0)
 │   └── results/                        # Persisted Phase 7 benchmark & baseline comparison JSON/CSV artifacts
 ├── docs/                               # Phase 3.1 - Phase 8 architecture, test & deployment reports + screenshots
-├── docker-compose.yml                  # Local-first Compose stack + explicit local-neo4j profile
-├── .dockerignore
 ├── .gitignore
 └── README.md
 ```
@@ -255,7 +250,7 @@ cd d:\spectov
 
 ---
 
-## 6. Running the Application (One-Command Startup & Docker)
+## 6. Running the Application (One-Command Startup)
 
 ### One-Command Windows Native Startup (Verified Live)
 ```powershell
@@ -284,16 +279,6 @@ cd d:\spectov
 
 # Terminal 2 — React + Vite Frontend
 npm.cmd --prefix frontend run dev
-```
-
-### Docker Compose Deployment (Configuration Ready; Unverified on Local Host Without Docker CLI)
-```powershell
-# Standard deployment reading backend/.env (e.g., AuraDB):
-docker compose up -d --build
-
-# Explicit local Neo4j Community Edition fallback profile (127.0.0.1:7687 only):
-$env:LOCAL_NEO4J_PASSWORD = "<SET_STRONG_LOCAL_PASSWORD>"
-docker compose --profile local-neo4j up -d --build
 ```
 
 - Frontend UI: `http://localhost:5173`
@@ -437,5 +422,5 @@ npm.cmd --prefix frontend run build
 - **Final Submission & UI Transformation Reports:** [Final UI Transformation Report](file:///d:/spectov/docs/FINAL_UI_TRANSFORMATION_REPORT.md), [Phase 8 Final Report](file:///d:/spectov/docs/PHASE_8_FINAL_REPORT.md), [Final Project Report](file:///d:/spectov/docs/FINAL_PROJECT_REPORT.md), [Database Schema](file:///d:/spectov/docs/DATABASE_SCHEMA.md), [Hackathon Presentation](file:///d:/spectov/docs/HACKATHON_PRESENTATION.md), [Demo Video Script](file:///d:/spectov/docs/DEMO_VIDEO_SCRIPT.md), [Submission Checklist](file:///d:/spectov/docs/SUBMISSION_CHECKLIST.md), [Phase 8 Deployment Guide](file:///d:/spectov/docs/PHASE_8_DEPLOYMENT_GUIDE.md), [Phase 8 Final Validation & Security Report](file:///d:/spectov/docs/PHASE_8_FINAL_VALIDATION_AND_SECURITY_REPORT.md).
 - **Phase 7 Engineering Reports:** [Test Strategy](file:///d:/spectov/docs/PHASE_7_TEST_STRATEGY.md), [Dataset Documentation](file:///d:/spectov/docs/PHASE_7_DATASET_DOCUMENTATION.md), [Evaluation Report](file:///d:/spectov/docs/PHASE_7_EVALUATION_REPORT.md), [Baseline Comparison](file:///d:/spectov/docs/PHASE_7_BASELINE_COMPARISON.md), [Performance Report](file:///d:/spectov/docs/PHASE_7_PERFORMANCE_REPORT.md), [Security Report](file:///d:/spectov/docs/PHASE_7_SECURITY_REPORT.md), [Defect Log](file:///d:/spectov/docs/PHASE_7_DEFECT_LOG.md), and [Phase 7 Progress & Readiness Report](file:///d:/spectov/docs/PHASE_7_PROGRESS_REPORT.md).
 - **Captured Application Screenshots:** [Before Dashboard](file:///d:/spectov/docs/screenshots/before_dashboard.png), [Dashboard](file:///d:/spectov/docs/screenshots/after_dashboard.png), [System Status](file:///d:/spectov/docs/screenshots/after_status.png), [Evaluation](file:///d:/spectov/docs/screenshots/after_evaluation.png), [Live Demo Lab](file:///d:/spectov/docs/screenshots/after_demo_lab.png).
-- **External AuraDB & Docker Boundaries:** Configured AuraDB host `a8592f19.databases.neo4j.io:7687` returned `DNS NXDOMAIN`; Neo4j-backed endpoints cleanly return redacted `503 Service Unavailable` (`***:7687`) while isolated Demo Lab, Evaluation, and isolated backup/restore operate independently. Docker (`docker compose up -d --build` and `--profile local-neo4j`) manifests are provided and audited for secret exclusions, but runtime container execution could not be executed locally because Docker CLI is not installed on this Windows machine.
+- **External AuraDB Boundaries:** Configured AuraDB host `a8592f19.databases.neo4j.io:7687` returned `DNS NXDOMAIN`; Neo4j-backed endpoints cleanly return redacted `503 Service Unavailable` (`***:7687`) while isolated Demo Lab, Evaluation, and isolated backup/restore operate independently.
 - **Trusted Single-User Demonstration Scope:** Authentication/RBAC, multi-tenant partitioning, and GPU/batched embedding workers (beyond synchronous CPU concurrency tiers) are scoped outside this trusted local prototype.

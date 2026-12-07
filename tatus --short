@@ -1,0 +1,68 @@
+warning: in the working copy of 'frontend/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/BrandLogo.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/CitationEvidenceModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/ConfidenceBreakdown.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/ConflictResolutionPanel.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/PageHeader.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/TopNavbar.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/ConfirmationDialog.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/DataTable.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/DecisionBadge.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/Drawer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/GraphLegend.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/SourceBadge.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/components/common/ToastContext.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/layouts/AppLayout.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/AddMemoryPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/AskMemoryMeshPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/DashboardPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/EvaluationPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/LiveDemoPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/pages/MemoryExplorerPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/utils/formatters.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/utils/navigation.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/utils/phase4Formatters.js', LF will be replaced by CRLF the next time Git touches it
+ frontend/index.html                                |    4 [32m+[m[31m-[m
+ frontend/src/App.jsx                               |   43 [32m+[m[31m-[m
+ frontend/src/components/BrandLogo.jsx              |   34 [32m+[m[31m-[m
+ frontend/src/components/CitationEvidenceModal.jsx  |  175 [32m+[m[31m-[m
+ frontend/src/components/ConfidenceBreakdown.jsx    |   46 [32m+[m[31m-[m
+ .../src/components/ConflictResolutionPanel.jsx     |   74 [32m+[m[31m-[m
+ frontend/src/components/FactDecisionPanel.jsx      |  171 [31m--[m
+ frontend/src/components/MetricCard.jsx             |   55 [31m-[m
+ frontend/src/components/PageHeader.jsx             |    8 [32m+[m[31m-[m
+ frontend/src/components/Phase4DashboardSection.jsx |  200 [31m---[m
+ frontend/src/components/Phase5DashboardSection.jsx |  156 [31m--[m
+ .../src/components/RelatedMemoryComparison.jsx     |  127 [31m--[m
+ frontend/src/components/ServiceCard.jsx            |   97 [31m-[m
+ frontend/src/components/StatusBadge.jsx            |   43 [31m-[m
+ frontend/src/components/TopNavbar.jsx              |  362 [32m++[m[31m--[m
+ .../src/components/common/ConfirmationDialog.jsx   |   10 [32m+[m[31m-[m
+ frontend/src/components/common/DataTable.jsx       |    4 [32m+[m[31m-[m
+ frontend/src/components/common/DecisionBadge.jsx   |   26 [32m+[m[31m-[m
+ frontend/src/components/common/Drawer.jsx          |    2 [32m+[m[31m-[m
+ frontend/src/components/common/EvidenceCard.jsx    |   83 [31m-[m
+ frontend/src/components/common/GraphLegend.jsx     |   36 [32m+[m[31m-[m
+ frontend/src/components/common/SourceBadge.jsx     |   10 [32m+[m[31m-[m
+ frontend/src/components/common/TimelineEvent.jsx   |   92 [31m-[m
+ frontend/src/components/common/ToastContext.jsx    |   26 [32m+[m[31m-[m
+ frontend/src/index.css                             |  126 [32m+[m[31m-[m
+ frontend/src/layouts/AppLayout.jsx                 |   26 [32m+[m[31m-[m
+ frontend/src/pages/AddMemoryPage.jsx               | 1836 [32m+++++++++[m[31m----------[m
+ frontend/src/pages/AskMemoryMeshPage.jsx           | 1240 [32m+++++[m[31m--------[m
+ frontend/src/pages/ConflictCenterPage.jsx          |  410 [31m-----[m
+ frontend/src/pages/DashboardPage.jsx               |  738 [32m++[m[31m------[m
+ frontend/src/pages/DecisionHistoryPage.jsx         |  398 [31m----[m
+ frontend/src/pages/EvaluationPage.jsx              | 1238 [32m++++++++[m[31m-----[m
+ frontend/src/pages/LiveDemoPage.jsx                | 1894 [32m+++++++++++++[m[31m-------[m
+ frontend/src/pages/MemoryExplorerPage.jsx          | 1438 [32m++++++[m[31m---------[m
+ frontend/src/pages/MemoryGraphPage.jsx             |  642 [31m-------[m
+ frontend/src/pages/MemoryTimelinePage.jsx          |  355 [31m----[m
+ frontend/src/pages/SettingsPage.jsx                |  262 [31m---[m
+ frontend/src/pages/SystemStatusPage.jsx            |  290 [31m---[m
+ frontend/src/utils/formatters.js                   |  111 [32m+[m[31m-[m
+ frontend/src/utils/navigation.js                   |  139 [32m+[m[31m-[m
+ frontend/src/utils/phase4Formatters.js             |   59 [32m+[m[31m-[m
+ 41 files changed, 4767 insertions(+), 8319 deletions(-)
